@@ -7,7 +7,7 @@ import ContactForm from './ContactForm';
 export const dynamic = 'force-static';
 
 export const metadata = {
-  title: 'Contact',
+  title: { absolute: 'Contact Kevin Arthur | Design Engineer & Product Designer' },
   description: 'Contact Kevin Arthur in Vancouver about design engineer, frontend, and product designer roles or project work. Available for project work now, full-time from January 2027.',
   alternates: {
     canonical: '/contact',

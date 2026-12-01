@@ -14,7 +14,7 @@ import PageBackdrop from '@/components/PageBackdrop';
 export const dynamic = 'force-static';
 
 export const metadata = {
-  title: 'About',
+  title: { absolute: 'About Kevin Arthur | Design Engineer & Product Designer in Vancouver' },
   description: "Design engineer and product designer in Vancouver. Kevin Arthur's path from clinical-AI product design at minoHealth AI Labs in Accra to founding Varve, a local-first design suite.",
   alternates: {
     canonical: '/about',

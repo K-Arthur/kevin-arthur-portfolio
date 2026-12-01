@@ -6,14 +6,14 @@ import { FaBriefcase } from 'react-icons/fa';
 export const dynamic = 'force-static';
 
 export const metadata = {
-  title: 'Case Studies',
-  description: 'Design engineering and product design case studies: Varve, a local-first design suite; clinical-AI product design at minoHealth; and OpenCode Harness.',
+  title: { absolute: 'Case Studies | Kevin Arthur Design' },
+  description: 'Design engineering and product design case studies: Varve, a local-first design suite; Scent Cousin, a privacy-first fragrance companion; clinical-AI product design at minoHealth; and OpenCode Harness.',
   alternates: {
     canonical: '/case-studies',
   },
   openGraph: {
     title: 'Case Studies | Kevin Arthur Design',
-    description: 'Varve, clinical-AI product design, and a deterministic VS Code client — design and code side by side.',
+    description: 'Varve, Scent Cousin, clinical-AI product design, and a deterministic VS Code client: design and code side by side.',
   },
 };
 

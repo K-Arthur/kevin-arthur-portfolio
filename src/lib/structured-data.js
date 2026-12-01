@@ -23,6 +23,7 @@ export const personSchema = {
         "https://www.linkedin.com/in/kevinoarthur/",
         "https://www.behance.net/arthurkevin",
         "https://github.com/K-Arthur",
+        "https://varve.studio",
         "https://scentcousin.com"
     ],
     "founder": [

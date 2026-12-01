@@ -26,6 +26,14 @@ const industryContent = {
         headline: "Designing AI-powered experiences?",
         subtext: "I bridge the gap between complex AI and human intuition.",
     },
+    'developer-tools': {
+        headline: "Building developer tools or AI interfaces?",
+        subtext: "I built OpenCode Harness, a VS Code client with 13,378 downloads on Open VSX, and I design and ship tools like it in React and TypeScript.",
+    },
+    'creative-tools': {
+        headline: "Building a creative tool or design product?",
+        subtext: "I designed and shipped Varve, a free local-first design suite now in public beta, end to end in React, TypeScript, and Rust.",
+    },
     general: {
         headline: "Open to design engineer and frontend roles",
         subtext: "If you're hiring a designer who ships in React and TypeScript, get in touch.",
