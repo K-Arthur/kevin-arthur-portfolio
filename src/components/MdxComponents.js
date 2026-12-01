@@ -54,8 +54,18 @@ const MdxImage = (props) => (
   />
 );
 
+// Wrap tables in a horizontally scrollable container so wide tables
+// do not squeeze or clip on narrow screens. The case study stylesheet's
+// table styles still apply to the table inside the wrapper.
+const MdxTable = (props) => (
+  <div className="overflow-x-auto">
+    <table {...props} />
+  </div>
+);
+
 export const mdxComponents = {
   img: MdxImage,
+  table: MdxTable,
   ResultsHighlight,
   ReadabilityChart,
   PaperToggle,
