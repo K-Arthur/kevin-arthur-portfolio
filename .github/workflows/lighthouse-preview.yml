@@ -81,7 +81,7 @@ jobs:
           retention-days: 14
 
       - name: Comment PR with median scores
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         if: always()
         continue-on-error: true
         with:
