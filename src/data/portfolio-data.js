@@ -105,6 +105,18 @@ export const professionalExperience = [
     ],
   },
   {
+    role: 'Designer & Developer',
+    company: 'Scent Cousin',
+    location: 'Vancouver, Canada',
+    period: 'Nov 2026 – Present',
+    description: 'I am designing and building Scent Cousin, a privacy-first fragrance companion: a public editorial catalogue and a personal wardrobe that stays on the device, with no accounts and no tracking. Similarity is shown as family bands (close, near, and distant cousin) with the reasoning shown, never as a score. In development at scentcousin.com.',
+    highlights: [
+      'Brand, design system, product design, and frontend build, end to end',
+      'Catalogue of 150+ fragrance records built from openly licensed sources',
+      'No accounts or trackers; personal data never leaves the device',
+    ],
+  },
+  {
     role: 'Product Designer',
     company: 'minoHealth AI Labs',
     location: 'Accra, Ghana',
