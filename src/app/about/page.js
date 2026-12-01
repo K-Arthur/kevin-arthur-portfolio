@@ -13,6 +13,18 @@ import PageBackdrop from '@/components/PageBackdrop';
 
 export const dynamic = 'force-static';
 
+export const metadata = {
+  title: 'About',
+  description: "Design engineer and product designer in Vancouver. Kevin Arthur's path from clinical-AI product design at minoHealth AI Labs in Accra to founding Varve, a local-first design suite.",
+  alternates: {
+    canonical: '/about',
+  },
+  openGraph: {
+    title: 'About Kevin Arthur | Design Engineer & Product Designer in Vancouver',
+    description: 'From clinical-AI product design at minoHealth AI Labs to founding Varve, a local-first design suite. Design and production code, side by side.',
+  },
+};
+
 function Section({ children, reveal = true }) {
   return (
     <section className={reveal ? 'animate-fade-in-up' : undefined} style={{ contain: 'layout' }}>
