@@ -16,19 +16,27 @@ export const personSchema = {
     "givenName": "Kevin",
     "familyName": "Arthur",
     "jobTitle": "Design Engineer & Product Designer",
-    "description": "Design Engineer and Product Designer who ships product interfaces in React and TypeScript. Founder of Varve. Based in Vancouver, Canada.",
+    "description": "Design Engineer and Product Designer who ships product interfaces in React and TypeScript. Founder of Varve and Scent Cousin. Based in Vancouver, Canada.",
     "url": BASE_URL,
     "image": toAbsoluteUrl('/images/profile-image.jpg'),
     "sameAs": [
         "https://www.linkedin.com/in/kevinoarthur/",
         "https://www.behance.net/arthurkevin",
-        "https://github.com/K-Arthur"
+        "https://github.com/K-Arthur",
+        "https://scentcousin.com"
     ],
-    "founder": {
-        "@type": "Organization",
-        "name": "Varve",
-        "url": "https://varve.studio"
-    },
+    "founder": [
+        {
+            "@type": "Organization",
+            "name": "Varve",
+            "url": "https://varve.studio"
+        },
+        {
+            "@type": "Organization",
+            "name": "Scent Cousin",
+            "url": "https://scentcousin.com"
+        }
+    ],
     "worksFor": {
         "@type": "Organization",
         "name": "Varve",
