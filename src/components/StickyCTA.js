@@ -96,7 +96,7 @@ export default function StickyCTA({
             {isVisible && (
                 <motion.div
                     id="sticky-cta-container"
-                    className="fixed bottom-0 left-0 right-0 z-50 p-4 md:hidden"
+                    className="fixed bottom-0 left-0 right-0 z-50 px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:hidden"
                     initial={{ y: 100, opacity: 0 }}
                     animate={{
                         y: isFormVisible ? 100 : 0,
