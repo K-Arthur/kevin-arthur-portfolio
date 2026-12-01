@@ -27,11 +27,16 @@ function SceneLoadingFallback() {
 }
 
 const SELECTED_WORK_IDS = [
+  'scent-cousin',
   'moremi-ai-multimodal-medical-platform',
   'opencode-harness',
 ];
 
 const CARD_EXTRAS = {
+  'scent-cousin': {
+    summary: 'Scent Cousin is a privacy-first fragrance companion I am designing and building: a public editorial catalogue, and a personal wardrobe that stays on the device. No accounts, no tracking.',
+    proof: 'Similarity shown as family bands (close, near, distant cousin) with the reasoning shown, never a score dressed up as fact.',
+  },
   varve: {
     summary: 'I designed and engineered Varve, a free local-first design suite now in public beta. React/TypeScript editor on a Rust/WASM engine. Six workspaces, no account.',
     proof: 'DTCG tokens become CSS and React — the inspector and the canvas share one source of truth.',
@@ -195,7 +200,7 @@ export default function HomeClient({ posts }) {
                 More <span className="gradient-text-brand">work</span>
               </h2>
               <p className="text-base md:text-lg text-muted-enhanced max-w-xl leading-relaxed">
-                Clinical-AI product design at minoHealth, then a VS Code client where stale UI is a product failure.
+                A fragrance companion of my own, clinical-AI product design at minoHealth, and a VS Code client where stale UI is a product failure.
               </p>
             </div>
 
