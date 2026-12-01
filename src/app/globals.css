@@ -979,3 +979,17 @@
     scrollbar-color: hsl(var(--muted-foreground) / 0.3) transparent;
   }
 }
+
+/* Print: clean document view (site chrome hidden, light background) */
+@media print {
+  header[role="banner"],
+  footer,
+  #sticky-cta-container {
+    display: none !important;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+}
