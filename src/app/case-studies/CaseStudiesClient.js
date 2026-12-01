@@ -4,7 +4,7 @@ import { FaRocket } from '@/lib/icons';
 import CaseStudyList from '@/components/CaseStudyList';
 
 export default function CaseStudiesClient({ posts }) {
-  const shippedPosts = posts.filter(post => post.status === 'shipped' || !post.status);
+  const shippedPosts = posts.filter(post => post.status === 'shipped' || post.status === 'in-progress' || !post.status);
   const conceptPosts = posts.filter(post => post.status === 'concept');
 
   return (
