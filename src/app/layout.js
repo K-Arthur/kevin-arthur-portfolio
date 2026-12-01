@@ -30,7 +30,7 @@ export const metadata = {
     default: 'Kevin Arthur | Design Engineer & Product Designer',
     template: '%s | Kevin Arthur Design'
   },
-  description: 'Kevin Arthur, Design Engineer in Vancouver, Canada. I design product interfaces and ship them in React and TypeScript. Founder of Varve, a local-first design suite.',
+  description: 'Product designer and frontend engineer in Vancouver. I design and build web products end to end: Varve, and OpenCode Harness (13,000+ downloads). Project work now, full-time from January 2027.',
   keywords: ['Design Engineer', 'Product Designer', 'Frontend Engineer', 'React', 'TypeScript', 'Next.js', 'Vancouver', 'Canada', 'Varve'],
   metadataBase: new URL(siteUrl),
   alternates: {
@@ -38,7 +38,7 @@ export const metadata = {
   },
   openGraph: {
     title: 'Kevin Arthur | Design Engineer & Product Designer',
-    description: 'I design product interfaces and ship them in code. Design Engineer and Product Designer in Vancouver, Canada.',
+    description: 'Product designer and frontend engineer in Vancouver. I design and build web products end to end: Varve, and OpenCode Harness (13,000+ downloads). Project work now, full-time from January 2027.',
     url: '/',
     siteName: 'Kevin Arthur Design',
     locale: 'en_US',
