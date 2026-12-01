@@ -1,6 +1,7 @@
 import { Suspense } from 'react';
 import { FaLinkedin, FaEnvelope, FaPhone, FaMapMarkerAlt, FaGithub, FaArrowRight } from 'react-icons/fa';
 import { personalInfo, socialProfiles } from '@/data/portfolio-data';
+import { workingWithMeFaq, workingWithMeFaqSchema } from '@/lib/structured-data';
 import PageBackdrop from '@/components/PageBackdrop';
 import ContactForm from './ContactForm';
 
@@ -147,6 +148,22 @@ export default function ContactPage() {
             <ContactForm />
           </Suspense>
         </div>
+
+        <section aria-labelledby="working-with-me">
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(workingWithMeFaqSchema) }}
+          />
+          <h2 id="working-with-me" className="text-3xl font-bold text-foreground mb-8">Working with me</h2>
+          <div className="grid md:grid-cols-2 gap-x-12 gap-y-8">
+            {workingWithMeFaq.map((item) => (
+              <div key={item.question}>
+                <h3 className="text-lg font-semibold text-foreground mb-2">{item.question}</h3>
+                <p className="text-muted-foreground leading-relaxed">{item.answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
       </div>
     </div>
   );

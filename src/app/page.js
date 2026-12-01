@@ -6,10 +6,10 @@ export const dynamic = 'force-static';
 
 export const metadata = {
   title: 'Kevin Arthur | Design Engineer & Product Designer',
-  description: 'Kevin Arthur, Design Engineer in Vancouver, Canada. I design product interfaces and ship them in React and TypeScript. Founder of Varve, a local-first design suite.',
+  description: 'Product designer and frontend engineer in Vancouver. I design and build web products end to end: Varve, and OpenCode Harness (13,000+ downloads). Project work now, full-time from January 2027.',
   openGraph: {
     title: 'Kevin Arthur | Design Engineer & Product Designer',
-    description: 'Kevin Arthur, Design Engineer in Vancouver, Canada. I design product interfaces and ship them in React and TypeScript. Founder of Varve, a local-first design suite.',
+    description: 'Product designer and frontend engineer in Vancouver. I design and build web products end to end: Varve, and OpenCode Harness (13,000+ downloads). Project work now, full-time from January 2027.',
     url: '/',
     type: 'website',
     siteName: 'Kevin Arthur Design',

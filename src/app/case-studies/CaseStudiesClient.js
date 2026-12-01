@@ -13,7 +13,7 @@ export default function CaseStudiesClient({ posts }) {
         <div className="flex items-center gap-2 sm:gap-3 mb-6 sm:mb-8">
           <FaRocket className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-500" />
           <h2 className="text-base sm:text-lg font-semibold text-foreground uppercase tracking-wider">
-            Shipped Products
+            Selected Work
           </h2>
           <div className="flex-1 h-px bg-border/50" />
         </div>

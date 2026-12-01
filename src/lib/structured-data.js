@@ -195,3 +195,42 @@ export const varveSoftwareSchema = {
         "description": "Community Edition — free, no subscription, source-available (FSL-1.1-MIT)"
     }
 };
+
+// "Working with me" Q and A for the contact page: one source for the visible
+// block and the FAQPage schema below. Facts only, all stated elsewhere on the site.
+export const workingWithMeFaq = [
+    {
+        question: 'What roles are you looking for?',
+        answer: 'Product Designer, Design Engineer, and Frontend Engineer roles, including full-stack product work where I design the interface and write the production code.',
+    },
+    {
+        question: 'Where are you based, and do you work remotely?',
+        answer: 'I am based in Vancouver, BC, Canada, and remote roles are welcome.',
+    },
+    {
+        question: 'When are you available?',
+        answer: 'I am available for project and contract work now, and for full-time roles from January 2027.',
+    },
+    {
+        question: 'What do you build?',
+        answer: 'I design product interfaces and build them as production frontend, mainly React, TypeScript, and Next.js. My own products are the proof: Varve, a free local-first design suite, and OpenCode Harness, a VS Code client with 13,000+ downloads.',
+    },
+    {
+        question: 'How do we start?',
+        answer: 'Email hello@kevinarthur.design or send the form on this page, and I will take it from there.',
+    },
+];
+
+export const workingWithMeFaqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${BASE_URL}/contact#faq`,
+    "mainEntity": workingWithMeFaq.map((item) => ({
+        "@type": "Question",
+        "name": item.question,
+        "acceptedAnswer": {
+            "@type": "Answer",
+            "text": item.answer,
+        },
+    })),
+};
