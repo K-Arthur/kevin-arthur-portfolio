@@ -41,8 +41,13 @@ export function FeaturedProjects({ posts = [], titleAs: TitleTag = 'h2', priorit
                                             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 750px"
                                         />
                                     ) : (
-                                        <div className="w-full h-full flex items-center justify-center bg-muted/20">
-                                            <span className="text-muted-foreground">Image unavailable</span>
+                                        <div className="w-full h-full flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-primary/10 via-muted/20 to-secondary/10 px-8 text-center">
+                                            <span className="text-3xl md:text-5xl font-bold tracking-tight text-foreground/50 text-balance">
+                                                {post.title.split(':')[0]}
+                                            </span>
+                                            <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                                                {post.role}
+                                            </span>
                                         </div>
                                     )}
 
