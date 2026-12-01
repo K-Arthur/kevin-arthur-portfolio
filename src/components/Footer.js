@@ -57,7 +57,7 @@ const Footer = ({ transparent = false, showLeadMagnet = false }) => {
         <FooterLeadMagnet />
       )}
 
-      <div className="container-responsive py-12">
+      <div className="container-responsive py-12 pb-36 md:pb-12">
         <div className="flex flex-col items-center gap-6">
           {/* Social Links */}
           <nav aria-label="Social media links" className="flex gap-6">
