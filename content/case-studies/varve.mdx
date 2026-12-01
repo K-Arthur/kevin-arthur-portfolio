@@ -1,9 +1,9 @@
 ---
-title: "Varve v0.5.0: Designing a Local-First Suite and Shipping the Editor in Code"
+title: "Varve: Designing a Local-First Suite and Shipping the Editor in Code"
 publishedAt: "2026-10-09"
-updatedAt: "2026-10-09"
+updatedAt: "2026-12-01"
 role: "Founder, Designer & Engineer"
-duration: "Jun 2026 – Present · Public beta v0.5.0"
+duration: "Jun 2026 – Present · Public beta v0.6.0"
 status: "shipped"
 industry: "creative-tools"
 tools:
@@ -16,12 +16,12 @@ tools:
   - Canvas2D
 heroImage: "/images/case-studies/varve/workspace-light.png"
 heroImageAlt: "Varve editor in light mode: Layers of time poster on the canvas, layers list on the left, typography inspector on the right"
-summary: "I designed and engineered Varve, a free, local-first design suite now in public beta (v0.5.0, released 9 Oct 2026). A React/TypeScript editor sits on a Rust/WASM engine. Six task workspaces share one document. No account. Source-available under FSL-1.1-MIT."
-metaDescription: "Design engineering case study: Varve v0.5.0 — a local-first design suite I designed and shipped. React/TypeScript editor, Rust/WASM engine, DTCG tokens, six workspaces, Linux/macOS/Windows, browser demo. 25 GitHub stars (Oct 2026)."
+summary: "I designed and engineered Varve, a free, local-first design suite now in public beta (v0.6.0, released 3 Nov 2026). A React/TypeScript editor sits on a Rust/WASM engine. Six task workspaces share one document. No account. Source-available under FSL-1.1-MIT."
+metaDescription: "Design engineering case study: Varve v0.6.0 — a local-first design suite I designed and shipped. React/TypeScript editor, Rust/WASM engine, DTCG tokens, six workspaces, Linux/macOS/Windows, browser demo. 25 GitHub stars (Oct 2026)."
 results:
-  - value: "v0.5.0"
+  - value: "v0.6.0"
     label: "Public beta"
-    context: "Released 9 Oct 2026 — Linux, macOS, Windows"
+    context: "Released 3 Nov 2026 — Linux, macOS, Windows"
   - value: "6"
     label: "Task workspaces"
     context: "Design, Print, Draw, Photo, Motion, Email — one document"
@@ -34,7 +34,7 @@ results:
 ---
 
 <ResultsHighlight results={[
-  { value: "v0.5.0", label: "Public beta", context: "Released 9 Oct 2026 — Linux, macOS, Windows" },
+  { value: "v0.6.0", label: "Public beta", context: "Released 3 Nov 2026 — Linux, macOS, Windows" },
   { value: "6", label: "Task workspaces", context: "Design, Print, Draw, Photo, Motion, Email — one document" },
   { value: "25", label: "GitHub stars (Oct 2026)", context: "As of Oct 2026" },
   { value: "1,903", label: "Browser tests", context: "0.5.0 checkpoint — docs/how-varve-is-built.md" }
@@ -44,14 +44,14 @@ results:
   problem="Creative work crosses vector, layout, type, photo, motion, and print — and each tool boundary leaks design intent. On Linux, most professional suites are late, reduced, or missing. Subscription tools also assume an account and a cloud."
   solution="Built Varve: six task workspaces on one document model. A React/TypeScript editor on a Rust/WASM engine, with its own DTCG token design system. Local-first, no account. Desktop builds for Linux, macOS, and Windows, plus a bounded browser demo."
   role="Founder, Designer & Engineer — product direction, interface design, design tokens, editor architecture, and the production code that ships."
-  impact="Public beta v0.5.0 (9 Oct 2026). 25 GitHub stars as of Oct 2026. Source-available under FSL-1.1-MIT. Community Edition is free."
+  impact="Public beta v0.6.0 (3 Nov 2026). 25 GitHub stars as of Oct 2026. Source-available under FSL-1.1-MIT. Community Edition is free."
 />
 
 Varve is a local-first design suite for vector, layout, typography, motion, prototyping, print, photo, and email — one application, no subscription, no cloud account. I designed the product and I ship the editor in code.
 
-> **Source-available** — read the code on [GitHub](https://github.com/K-Arthur/varve) or download the beta from [varve.studio](https://varve.studio). Licensed **FSL-1.1-MIT** (not OSI-approved open source; each release converts to MIT two years after it ships).
+> **Source-available** — read the code on [GitHub](https://github.com/varvedesign/varve) or download the beta from [varve.studio](https://varve.studio). Licensed **FSL-1.1-MIT** (not OSI-approved open source; each release converts to MIT two years after it ships).
 
-> **Current status (v0.5.0, 9 Oct 2026)** — Public beta. Six task workspaces. Linux, macOS (Apple Silicon), and Windows installers. An experimental browser demo at [varve.studio/try](https://varve.studio/try/). 25 GitHub stars (Oct 2026). Installers are unsigned. The `.varve` format can still change.
+> **Current status (v0.6.0, 3 Nov 2026)** — Public beta. Six task workspaces. Linux, macOS (Apple Silicon), and Windows installers. An experimental browser demo at [varve.studio/try](https://varve.studio/try/). 25 GitHub stars (Oct 2026). Installers are unsigned. The `.varve` format can still change.
 
 ---
 
@@ -78,7 +78,7 @@ These were product constraints, not just engineering ones:
 - **Local-first, no account.** Core editing works offline. Files live on disk as `.varve`. Network is opt-in (model downloads, font/icon search, update checks).
 - **Linux is first-class, not a port.** WebKitGTK does not give you WebGPU for free. The renderer has to work today on the platform I develop on.
 - **One document, six jobs.** Design, Print, Draw, Photo, Motion, and Email share a scene — they cannot be six apps that happen to share a window.
-- **I am a solo founder.** Scope, interface, and what ships are my calls. I build with AI coding assistants and I am accountable for every change. That is documented in [how Varve is built](https://github.com/K-Arthur/varve/blob/master/docs/how-varve-is-built.md).
+- **I am a solo founder.** Scope, interface, and what ships are my calls. I build with AI coding assistants and I am accountable for every change. That is documented in [how Varve is built](https://github.com/varvedesign/varve/blob/master/docs/how-varve-is-built.md).
 - **Honest beta.** Interfaces and the document schema can still change. Signing is not done yet. The browser demo is bounded; the full product is the desktop app.
 
 ---
@@ -223,7 +223,7 @@ v0.5.0 widened what those workspaces can hold: illustration and tablet controls,
 
 ## Testing
 
-Nothing is trusted just because a tool wrote it. [How Varve is built](https://github.com/K-Arthur/varve/blob/master/docs/how-varve-is-built.md) states the 0.5.0 checkpoint:
+Nothing is trusted just because a tool wrote it. [How Varve is built](https://github.com/varvedesign/varve/blob/master/docs/how-varve-is-built.md) states the 0.5.0 checkpoint:
 
 - **1,903 browser test cases** against the real canvas
 - **1,909 unit test files**
@@ -241,7 +241,7 @@ Nothing is trusted just because a tool wrote it. [How Varve is built](https://gi
 
 I make Varve on my own. I decide what it should be, design it, direct the work, review and test it, and I am responsible for every change that ships. AI coding assistants — Claude Code, Codex, Cursor, Devin, opencode, Windsurf — draft a large share of the TypeScript editor, the Rust engine, the desktop shell, tests, scripts, and docs. I review, rework, and test on my Linux machine (CachyOS).
 
-That disclosure lives in the repo: [docs/how-varve-is-built.md](https://github.com/K-Arthur/varve/blob/master/docs/how-varve-is-built.md). Commits do not carry AI co-author tags; the page is the disclosure instead.
+That disclosure lives in the repo: [docs/how-varve-is-built.md](https://github.com/varvedesign/varve/blob/master/docs/how-varve-is-built.md). Commits do not carry AI co-author tags; the page is the disclosure instead.
 
 Varve's *product* AI is separate: optional, on-device (background removal, enhancement, object selection, generative edit). There is no Varve-hosted inference service. v0.5.0 does not generate images from a text prompt.
 
@@ -285,6 +285,6 @@ Breadth still taxes consistency. Each new workspace touches every existing one. 
 The hardest part of a creative tool is not any single feature — it is keeping architecture and interaction design as one problem. IR-replay is a UX decision. The scene graph is a product opinion. Local-first is a privacy decision. I designed those surfaces and I shipped them in code.
 </PrincipleCallout>
 
-**Explore the project:** [varve.studio](https://varve.studio) · [github.com/K-Arthur/varve](https://github.com/K-Arthur/varve) (FSL-1.1-MIT, source-available).
+**Explore the project:** [varve.studio](https://varve.studio) · [github.com/varvedesign/varve](https://github.com/varvedesign/varve) (FSL-1.1-MIT, source-available).
 
 **Related work:** [OpenCode Harness](/case-studies/opencode-harness) — a deterministic AI development interface, where state correctness is the design problem. [Moremi AI](/case-studies/moremi-ai-multimodal-medical-platform) — the clinical product-design work that came before Varve.
