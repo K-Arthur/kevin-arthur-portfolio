@@ -53,6 +53,14 @@ export async function generateMetadata({ params }) {
         ? [{ url: toAbsoluteUrl(postData.heroImage), alt: postData.heroImageAlt || postData.title }]
         : [{ url: toAbsoluteUrl('/images/og-default.png'), alt: postData.title }],
     },
+    twitter: {
+      card: 'summary_large_image',
+      title: postData.title,
+      description: postData.metaDescription || postData.summary,
+      images: postData.heroImage
+        ? [{ url: toAbsoluteUrl(postData.heroImage), alt: postData.heroImageAlt || postData.title }]
+        : [{ url: toAbsoluteUrl('/images/og-default.png'), alt: postData.title }],
+    },
   };
 }
 
@@ -69,6 +77,12 @@ export default async function CaseStudyPage({ params }) {
   const postData = await getCaseStudyData(id);
 
   if (!postData) {
+    notFound();
+  }
+
+  // Draft and noindex studies stay previewable in development but
+  // return a real 404 in production builds
+  if (process.env.NODE_ENV === 'production' && isDraftOrNoindex(postData)) {
     notFound();
   }
 
