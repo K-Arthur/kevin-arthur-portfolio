@@ -27,7 +27,7 @@ export default async function sitemap() {
     const allPostsData = getListedCaseStudiesData().filter((post) => !isDraftOrNoindex(post));
     caseStudies = allPostsData.map((post) => ({
       url: `${baseUrl}/case-studies/${post.id}`,
-      lastModified: new Date(),
+      lastModified: new Date(post.updatedAt || post.publishedAt),
       changeFrequency: 'monthly',
       priority: 0.7,
     }));
