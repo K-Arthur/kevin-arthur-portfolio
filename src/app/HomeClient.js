@@ -34,24 +34,24 @@ const SELECTED_WORK_IDS = [
 
 const CARD_EXTRAS = {
   'scent-cousin': {
-    summary: 'Scent Cousin is a privacy-first fragrance companion I am designing and building: a public editorial catalogue, and a personal wardrobe that stays on the device. No accounts, no tracking.',
-    proof: 'Similarity shown as family bands (close, near, distant cousin) with the reasoning shown, never a score dressed up as fact.',
+    summary: 'Scent Cousin is a privacy-first fragrance companion I am designing and building: a public editorial catalogue, and a personal wardrobe that stays on the device.',
+    proof: 'Every catalogue record is licence-checked and keeps its source, so anything a page claims can be traced back to where it came from.',
   },
   varve: {
-    summary: 'I designed and engineered Varve, a free local-first design suite now in public beta. React/TypeScript editor on a Rust/WASM engine. Six workspaces, no account.',
-    proof: 'DTCG tokens become CSS and React — the inspector and the canvas share one source of truth.',
+    summary: 'I designed and engineered Varve end to end: a React/TypeScript editor on a Rust/WASM engine, running on Linux, macOS, and Windows. No account, and your files never leave your machine.',
+    proof: 'DTCG tokens become CSS and React, so the inspector and the canvas share one source of truth.',
     extraLinks: [
-      { href: 'https://github.com/K-Arthur/varve', label: 'Source' },
+      { href: 'https://github.com/varvedesign/varve', label: 'Source' },
       { href: 'https://varve.studio/try/', label: 'Try it' },
     ],
   },
   'moremi-ai-multimodal-medical-platform': {
-    summary: 'I owned product design for Moremi AI: clinical workflows, explicit uncertainty states, and a system clinicians could use on phones and desktops.',
-    proof: 'Clinical IA around patients → diagnose → review → report, with uncertainty as a first-class UI state.',
+    summary: 'I designed the clinical workflows for Moremi AI: explicit uncertainty states, and a system clinicians could use on phones and desktops.',
+    proof: 'One flow in the order clinicians work: patients → diagnose → review → report.',
   },
   'opencode-harness': {
     summary: 'A VS Code client I built for the opencode agent. Silent Staleness meant the UI trusted cached values; I rebuilt it so the interface re-derives from live state on every change.',
-    proof: 'Active re-derivation plus a test wall — stale UI fails the build.',
+    proof: 'Multi-tab sessions, side-by-side diff review, and checkpoint rollback, so agent work gets reviewed in the editor instead of the terminal.',
   },
 };
 
@@ -141,10 +141,10 @@ export default function HomeClient({ posts }) {
 
             <div className="space-y-6 animate-hero-fade" style={{ animationDelay: '0.1s' }}>
               <p className="text-lg md:text-xl lg:text-2xl text-muted-enhanced max-w-3xl mx-auto leading-relaxed font-light">
-                I founded Varve, a free, local-first design suite, and built its React/TypeScript editor — now in public beta (v0.6.0, Nov 2026). Before that I owned product design for clinical-AI tools at minoHealth AI Labs.
+                I founded Varve, a free, local-first design suite, and built its React/TypeScript editor, now in public beta. Before that I owned product design for clinical-AI tools at minoHealth AI Labs.
               </p>
               <p className="text-base md:text-lg text-muted-enhanced max-w-3xl mx-auto leading-relaxed">
-                Open to remote roles.
+                Open to remote roles, full-time from January 2027.
               </p>
             </div>
           </div>
@@ -224,10 +224,10 @@ export default function HomeClient({ posts }) {
           <div className="max-w-3xl">
             <p className="text-sm font-semibold tracking-widest text-primary uppercase mb-4">About</p>
             <h2 id="about-teaser-heading" className="text-3xl md:text-5xl font-bold text-foreground mb-6">
-              Design engineer and product designer
+              How I work
             </h2>
             <p className="text-base md:text-lg text-muted-enhanced leading-relaxed mb-8">
-              Kevin Arthur is a design engineer and product designer. He founded Varve, a free, local-first design suite (public beta v0.6.0, November 2026), and designed and built its React and TypeScript editor. From 2023 to 2025 he was a product designer for clinical-AI tools at minoHealth AI Labs.
+              I work where design meets the build. At minoHealth AI Labs I worked in two-week sprints with the ML and engineering teams, turning model output into screens clinicians could act on. I have taken client work since 2018 the same way: research first, then Figma, then production code I write and test myself.
             </p>
             <Link
               href="/about"
