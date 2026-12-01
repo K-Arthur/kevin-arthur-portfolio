@@ -1,0 +1,221 @@
+---
+title: "Scent Cousin: Designing and Building a Fragrance Companion That Keeps Personal Data on the Device"
+publishedAt: "2026-12-01"
+updatedAt: "2026-12-01"
+role: "Designer & Developer"
+duration: "Nov 2026 – Present · In development"
+status: "in-progress"
+industry: "fragrance"
+tools:
+  - TypeScript
+  - React
+  - Playwright
+# heroImage: pending manual screenshot at /images/case-studies/scent-cousin/catalogue.png (1600x1000 or larger, 16:10)
+heroImageAlt: "Scent Cousin catalogue page in development: an editorial fragrance listing with a serif headline, warm paper background, and note details laid out like a magazine article"
+summary: "Scent Cousin is a privacy-first fragrance companion I am designing and building. It helps people keep track of the fragrances they own, find scents that smell similar for less, plan what to wear, and choose gifts. There are no accounts and no tracking; the catalogue is public reading, and the wardrobe stays on the person's own device. The product is in development and has not launched yet."
+metaDescription: "Design and engineering case study, in progress: Scent Cousin, a privacy-first fragrance companion. Editorial catalogue built from openly licensed data, similarity shown as family bands instead of scores, and a personal wardrobe that never leaves the device."
+results:
+  - value: "150+"
+    label: "Fragrance records"
+    context: "Catalogue built so far from openly licensed sources, and growing"
+  - value: "84"
+    label: "Pull requests merged"
+    context: "Design, data, and build work during development"
+  - value: "3"
+    label: "Similarity bands"
+    context: "Close cousin, near cousin, distant cousin"
+  - value: "0"
+    label: "Accounts or trackers"
+    context: "No sign-up; personal data stays on the device"
+---
+
+<ResultsHighlight results={[
+  { value: "150+", label: "Fragrance records", context: "Catalogue built so far from openly licensed sources, and growing" },
+  { value: "84", label: "Pull requests merged", context: "Design, data, and build work during development" },
+  { value: "3", label: "Similarity bands", context: "Close cousin, near cousin, distant cousin" },
+  { value: "0", label: "Accounts or trackers", context: "No sign-up; personal data stays on the device" }
+]} />
+
+<CaseStudySummary
+  problem="Fragrance is expensive, hard to judge before you buy, and the information about it is scattered across retailer pages, forums, and review sites that mostly exist to sell something. People end up owning bottles they rarely wear, and buying a fragrance as a gift is close to guesswork."
+  solution="I am building Scent Cousin: a web companion with a public, editorial catalogue and a private wardrobe. It tracks what you own, suggests what to wear, finds scents that smell similar for less, and guides gift buying. Similarity is shown as family, in bands, not as a score dressed up as fact. Nothing personal leaves the device."
+  role="Designer & Developer, end to end: brand and design system, product design, frontend build, the data pipeline behind the catalogue, and the editorial layer."
+  impact="In development, not yet released. The brand system, the catalogue pipeline, and the core app are built; the catalogue holds more than 150 records so far. A first release is being prepared. There are no users yet, and this page will be updated when that changes."
+/>
+
+Scent Cousin is a fragrance companion I am designing and building on my own. It is not launched. The domain, scentcousin.com, is mine, the brand is set, the catalogue pipeline works, and the core app is built. What follows is a case study of the work so far: the problem, the decisions, and the hard parts, written while the product is still in development rather than after the fact.
+
+> **Current status (Dec 2026)**: In development. Not yet released. The brand system, the data pipeline, and the main parts of the app (Today, Collection, Plan, Finder, Gift, Fit and Scent) are built. The catalogue stands at more than 150 fragrance records and is growing. A first release is being prepared; there is no public launch date on this page because I would rather publish one when it is real.
+
+---
+
+## Problem
+
+Fragrance is a strange thing to buy. A bottle can cost well over a hundred dollars, you cannot judge it from a description, and it changes on skin over the hours after you spray it. The information that should help is scattered and compromised:
+
+- **Retailer pages** repeat the brand's own marketing copy, written to sell that bottle, not to inform you.
+- **Review sites and forums** hold real experience, but it is buried in threads, mixed with hype, and hard to search by what you already own and like.
+- **Similarity advice**, the thing most people actually want ("I like this, what else is like it, for less?"), is usually a listicle with no reasoning shown.
+- **Your own collection** lives in your head. People forget what they own, buy near-duplicates of bottles they already have, and let good fragrances sit unworn because nothing reminds them at the right moment.
+
+The result is money spent on bottles that gather dust, and gifts chosen by guessing. I wanted a tool that treats fragrance the way a thoughtful friend would: it knows what you have, it is honest about how similar two scents really are, and it has nothing to sell you.
+
+> **The core insight:** The valuable thing is not another store or another review pile. It is a trustworthy catalogue joined to your own wardrobe, with the reasoning shown and your data kept to yourself.
+
+<PrincipleCallout>
+A recommendation you cannot inspect is just advertising with better manners. Every suggestion Scent Cousin makes has to show why it was made.
+</PrincipleCallout>
+
+---
+
+## Constraints
+
+These shaped the product from the start, and they are product constraints, not only technical ones:
+
+- **No accounts, no tracking.** There is no sign-up. A person's wardrobe, wear history, and plans live on their own device. The catalogue is public; the personal layer never leaves the browser it was created in.
+- **The catalogue has to be earned, not taken.** Fragrance data online is messy and much of it belongs to someone. The catalogue is assembled from openly licensed sources, with provenance recorded per record, and the presentation, the writing, layout, and structure, is my own work. No single source's pages are reproduced.
+- **Honesty about similarity.** Two fragrances can share a family resemblance without being the same thing. The product shows bands and reasons, never a precision score presented as measured fact.
+- **Money must not bend the advice.** Where a shop link can earn a commission, the disclosure sits beside the link, and commission plays no part in what gets recommended or how results are ranked.
+- **One person.** I am the designer, the developer, and the data team. Scope has to stay honest, and anything the product claims has to be something I can actually maintain.
+
+---
+
+## What I set out to build
+
+Scent Cousin has two halves that meet in the middle.
+
+**The catalogue** is public reading. Each fragrance gets a proper page: what it smells like, its notes, when it suits, and its relatives. It is designed like a magazine, not a store grid, because people read about fragrance the way they read about food or music: for pleasure and understanding first, buying second, if at all.
+
+**The wardrobe** is private and personal, with six parts:
+
+- **Today**: what to wear, taking the weather and the day into account.
+- **Collection**: the wardrobe itself: what you own, in what size, and how it is going.
+- **Plan**: lining up what to wear across days and occasions.
+- **Finder**: scents similar to one you name, grouped by how close the resemblance is.
+- **Gift**: a guided finder that works from the person you are buying for, not from a price list.
+- **Fit and Scent**: how a fragrance sits with an outfit or an occasion.
+
+The join between the halves is the point. The catalogue knows fragrance; the wardrobe knows you; Today and Finder are where that knowledge becomes useful.
+
+---
+
+## Design decisions
+
+### Similarity as family, not as a score
+
+<DecisionStory
+  title="How to say two scents are alike"
+  constraint="People want to know how close a cheaper or different fragrance sits to one they love. A single percentage looks precise and is not; it hides the difference between sharing an opening, sharing a drydown, and sharing only a mood."
+  options={[
+    'Show a match percentage for every pair',
+    'Show a ranked list with no reasoning',
+    'Group matches into bands, close cousin, near cousin, distant cousin, with the shared notes and the differences named',
+  ]}
+  choice="Bands, with reasons. Close cousin means the resemblance is strong across the life of the scent. Near cousin means a real family likeness with clear differences. Distant cousin means a shared direction worth knowing about, nothing more."
+  why="The language does work a number cannot. Cousin says family, resemblance, and difference in one word, and it never promises sameness. The bands also force the data to be honest: a pair only earns a close band when the evidence supports it."
+  tradeoff="Bands say less than a number appears to. Some visitors will want a score. I would rather be roughly honest than precisely wrong."
+  lesson="Confidence is a design material. Showing how sure you are is part of the information."
+/>
+
+The word cousin runs through the whole product for the same reason. These scents are relatives, not copies, and the copy never calls them anything else.
+
+### Public catalogue, private wardrobe
+
+<DecisionStory
+  title="Where personal data lives"
+  constraint="A wardrobe is personal: what you own, what you wear, what you plan to give. The usual answer is an account and a database, which makes the product simpler to build and the user the thing being stored."
+  options={[
+    'Accounts with cloud sync, the standard model',
+    'Everything local, including the catalogue',
+    'Split it: the catalogue is public web, the wardrobe lives on the device',
+  ]}
+  choice="The split. Catalogue pages are ordinary public web pages anyone can read and share. The wardrobe, wear log, and plans are stored on the device, with export and import for backup and moving devices."
+  why="It keeps the promise simple enough to say in one sentence: what is yours stays on your device. It also removes a whole class of problems: no passwords, no breach surface for personal data, no account recovery flows."
+  tradeoff="No automatic sync between devices, and if someone clears their browser data without an export, the wardrobe is gone. I accept that, and the product has to make exporting easy and remind people at the right moments."
+  lesson="Privacy is easiest to keep when it is architecture, not a policy page."
+/>
+
+### A catalogue that reads like a magazine
+
+<DecisionStory
+  title="Editorial catalogue instead of a store grid"
+  constraint="Most fragrance catalogues are store grids: a photo, a price, a buy button. That layout answers a shopping question. The questions people bring to Scent Cousin are reading questions first: what is this like, when would I wear it, what is it related to."
+  options={[
+    'Retailer-style grid with prices forward',
+    'Database-style tables with filters forward',
+    'Editorial pages: a real article per fragrance, with structure underneath for search and filtering',
+  ]}
+  choice="Editorial pages on a structured base. Every record has the same underlying fields, so search, filtering, and the Finder work properly, but what a person sees is a composed page with a headline, a point of view, and the facts in a humane order."
+  why="Fragrance is sensory and cultural, not a spec sheet. Editorial treatment is also where a small catalogue beats a big one: 150 records written and structured with care are worth more than thousands of scraped rows nobody has read."
+  tradeoff="Editorial pages cost more per record, so the catalogue grows slower than a bulk import would. Growth has to come from a pipeline that keeps the standard, not from lowering it."
+  lesson="Layout is a claim about what the reader is there to do."
+/>
+
+---
+
+## The hard problems
+
+### Building a catalogue from messy open data
+
+Fragrance data in the open is genuinely untidy. Sources disagree about note lists for the same bottle. Names vary by market and year. Launch years are missing or wrong. Some sources have depth on older fragrances and nothing recent; others are the reverse.
+
+The pipeline I built takes openly licensed sources, normalizes names and notes into one schema, and records where each record came from, field by field, so a claim on a page can be traced back. Where sources disagree, the record keeps the disagreement visible in the data rather than silently picking a winner, and the page copy is written from the reconciled record, in my own words and structure. Nothing is lifted from another site's presentation.
+
+The honest cost of doing it this way is speed. The catalogue is at more than 150 records, not thousands, and it grows in reviewed batches. I have made my peace with that: a catalogue people can trust is the product, and trust does not bulk-import.
+
+### Honest confidence
+
+Similarity is the feature people will judge the product by, and it is the easiest place to lie by accident. A tidy score implies measurement where there is mostly judgment and partial data.
+
+So the Finder works in the three bands, and every match carries its reasoning: the notes and accords the two scents share, and where they part. Where community voting data exists in the sources, it is shown labelled as community votes, which is what it is, and kept separate from the banding. Where the data behind a record is thin, the page says the record is thin rather than padding it out with confident filler. Performance claims are limited to what brands themselves state; the product does not invent longevity or projection numbers.
+
+### Fast and accessible, with a data-heavy catalogue
+
+A catalogue wants to be a database; readers want pages that open instantly. The build treats catalogue pages as documents first: server-rendered, light, and readable with scripts off, with the interactive layer added on top. Images go through a strict pipeline with size budgets, because fragrance pages tempt you toward heavy photography. Accessibility is a gate, not a pass at the end: keyboard paths, focus states, contrast pairs, and reflow at small widths are checked as part of the definition of done for each release candidate, in both light and dark themes.
+
+### Money that does not bend the advice
+
+Scent Cousin will carry shop links, and some of them can earn a commission. That is a normal way for a free product to survive, and it is also exactly how recommendation sites rot. The design rule is structural: the disclosure sits beside the link, in the same visual weight as the price, not in a footer. Ranking in the Finder comes from resemblance data only; commission is not a field the ranking can read. If a scent has no shop link at all, it is recommended on the same terms as one that does.
+
+---
+
+## Brand and design system
+
+Fragrance branding usually goes one of two ways: clinical minimalism or heavy luxury. Scent Cousin takes a third route, warm and editorial, closer to a well-made food magazine than to a perfume counter.
+
+- **Type:** Mazius Display for headings, a serif with real character, and Plus Jakarta Sans for body text, which stays friendly at small sizes.
+- **Colour:** a warm palette built on a deep ink brown (#221A17), oxblood (#7A2418), brass (#9C7A2A), and warm paper (#F1E6C8). It reads like print, and it keeps the product out of the black-and-gold luxury cliché.
+- **Language:** the cousin metaphor sets the copy. Scents are relatives. Resemblance is described the way you would describe family: shared traits, different temperaments.
+- **Marks:** a wax seal and an accord seal carry the brand in small places, the way a stamp carries a letter.
+
+The system is token-based, so the catalogue, the app, and the marketing pages draw from the same source and do not drift apart.
+
+---
+
+## Current status
+
+**Built:** the brand and design system; the data pipeline and the first catalogue of more than 150 records; the core app, Today, Collection, Plan, Finder, Gift, and Fit and Scent; the disclosure pattern for shop links. Development so far runs to 84 merged pull requests across design, data, and build.
+
+**Still to do before a first release:** growing the catalogue in reviewed batches; the final accessibility and performance gates across every route; the legal pages, including the privacy page, which is short because the architecture makes it short; and the last pass on the gift finder with real buying occasions in mind.
+
+**Not claimed:** users, traffic, revenue, or results. None exist yet. This page will be rewritten with real numbers after release, and the in-development framing will come off when the product is actually live.
+
+---
+
+## What I am learning
+
+**Data work is product work.** Half of building Scent Cousin has been deciding what a record is allowed to claim. That is not preparation for design; it is design, done in a schema instead of a layout.
+
+**Honesty scales better than confidence.** Bands instead of scores, provenance instead of silent merging, disclosure beside the link instead of in the footer. Each of these costs a little apparent polish and buys trust that compounds.
+
+**A small catalogue, kept well, is a position.** The temptation is always to import everything and tidy later. Building slowly, in the open, with the standard visible, is the version of this product I want to stand behind.
+
+---
+
+<PrincipleCallout title="The core lesson so far">
+The hardest part of Scent Cousin is not any single screen. It is keeping three kinds of honesty at once: honesty about the data, honesty about how sure the product is, and honesty with the reader about money. I designed those rules and I am building the product that has to live by them.
+</PrincipleCallout>
+
+**Explore the project:** [scentcousin.com](https://scentcousin.com) (in development; a first release is being prepared).
+
+**Related work:** [Varve](/case-studies/varve): a local-first design suite, shipped as a public beta. [OpenCode Harness](/case-studies/opencode-harness): a VS Code client where state correctness is the design problem.
