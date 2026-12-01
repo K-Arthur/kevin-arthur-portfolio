@@ -128,7 +128,7 @@ export const professionalExperience = [
     ],
   },
   {
-    role: 'Freelance UI/UX Designer',
+    role: 'Product Designer',
     company: 'Self Employed',
     location: 'Remote',
     period: 'April 2018 – Current',
