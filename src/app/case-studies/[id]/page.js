@@ -4,7 +4,7 @@ import { CloudinaryImage } from '@/components/OptimizedImage';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import { mdxComponents } from '@/components/MdxComponents';
 import remarkGfm from 'remark-gfm';
-import { FaUserTie, FaTools, FaChartLine, FaArrowLeft, FaRocket, FaFlask } from 'react-icons/fa';
+import { FaUserTie, FaTools, FaChartLine, FaArrowLeft, FaRocket, FaFlask, FaHammer } from 'react-icons/fa';
 import Link from 'next/link';
 import contentStyles from './CaseStudyContent.module.css';
 import { getCaseStudySchema } from '@/lib/structured-data';
@@ -88,6 +88,7 @@ export default async function CaseStudyPage({ params }) {
 
   const caseStudySchema = isDraftOrNoindex(postData) ? null : getCaseStudySchema(postData);
   const isConcept = postData.status === 'concept';
+  const isInProgress = postData.status === 'in-progress';
 
   return (
     <>
@@ -146,6 +147,11 @@ export default async function CaseStudyPage({ params }) {
                       <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 rounded-full">
                         <FaFlask className="w-3.5 h-3.5" />
                         Concept Project
+                      </span>
+                    ) : isInProgress ? (
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 rounded-full">
+                        <FaHammer className="w-3.5 h-3.5" />
+                        In Development
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 rounded-full">
