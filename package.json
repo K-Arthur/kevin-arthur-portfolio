@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/generate-static-pdf.js",
+    "prebuild": "node scripts/generate-static-pdf.js && node scripts/generate-resume-pdf.js",
     "build": "next build",
     "start": "next start",
     "lint": "eslint --config eslint.config.mjs src/",
