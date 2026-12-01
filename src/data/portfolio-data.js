@@ -34,15 +34,15 @@ export const recognition = [
 export const featuredCaseStudy = {
   id: 'varve',
   title: 'Varve: a local-first design suite I designed and shipped in code',
-  summary: 'Founder and designer-engineer of Varve, a free, local-first design suite in public beta (v0.5.0) — six task workspaces on a React/TypeScript editor and a Rust/WASM engine.',
+  summary: 'Founder and designer-engineer of Varve, a free, local-first design suite in public beta (v0.6.0) — six task workspaces on a React/TypeScript editor and a Rust/WASM engine.',
   heroImage: '/images/case-studies/varve/workspace-light.png',
   heroImageAlt: 'Varve editor in light mode: Layers of time poster on the canvas, layers list on the left, typography inspector on the right',
   role: 'Founder, Designer & Engineer',
   industry: 'creative-tools',
   results: [
-    { value: 'v0.5.0', label: 'Public beta' },
+    { value: 'v0.6.0', label: 'Public beta' },
     { value: '6', label: 'Task workspaces' },
-    { value: '25', label: 'GitHub stars' },
+    { value: '25', label: 'GitHub stars (Oct 2026)' },
   ],
   href: '/case-studies/varve',
 };
@@ -97,7 +97,7 @@ export const professionalExperience = [
     company: 'Varve',
     location: 'Vancouver, Canada',
     period: 'Jun 2026 – Present',
-    description: 'I design and ship Varve, a free, local-first design suite: a React/TypeScript editor on a Rust/WASM engine, its own DTCG token design system, and six task workspaces. Public beta v0.5.0 on Linux, macOS and Windows. Source-available under FSL-1.1-MIT.',
+    description: 'I design and ship Varve, a free, local-first design suite: a React/TypeScript editor on a Rust/WASM engine, its own DTCG token design system, and six task workspaces. Public beta v0.6.0 on Linux, macOS and Windows. Source-available under FSL-1.1-MIT.',
     highlights: [
       'Product direction, interface design, and production editor code',
       'Local-first desktop app — no account required',
