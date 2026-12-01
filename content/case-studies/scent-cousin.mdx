@@ -3,13 +3,15 @@ title: "Scent Cousin: Designing and Building a Fragrance Companion That Keeps Pe
 publishedAt: "2026-12-01"
 updatedAt: "2026-12-01"
 role: "Designer & Developer"
-duration: "Nov 2026 – Present · In development"
+duration: "Nov 2026 - Present · In development"
 status: "in-progress"
 industry: "fragrance"
 tools:
   - TypeScript
+  - Astro
   - React
   - Playwright
+  - Vitest
 # heroImage: pending manual screenshot at /images/case-studies/scent-cousin/catalogue.png (1600x1000 or larger, 16:10)
 heroImageAlt: "Scent Cousin catalogue page in development: an editorial fragrance listing with a serif headline, warm paper background, and note details laid out like a magazine article"
 summary: "Scent Cousin is a privacy-first fragrance companion I am designing and building. It helps people keep track of the fragrances they own, find scents that smell similar for less, plan what to wear, and choose gifts. There are no accounts and no tracking; the catalogue is public reading, and the wardrobe stays on the person's own device. The product is in development and has not launched yet."
@@ -17,23 +19,25 @@ metaDescription: "Design and engineering case study, in progress: Scent Cousin, 
 results:
   - value: "150+"
     label: "Fragrance records"
-    context: "Catalogue built so far from openly licensed sources, and growing"
-  - value: "84"
-    label: "Pull requests merged"
-    context: "Design, data, and build work during development"
-  - value: "3"
-    label: "Similarity bands"
-    context: "Close cousin, near cousin, distant cousin"
+    context: "Curated and licence-checked, not scraped. Scope, not a user number."
   - value: "0"
     label: "Accounts or trackers"
-    context: "No sign-up; personal data stays on the device"
+    context: "Privacy enforced in the architecture, not promised in a policy."
+  - value: "3"
+    label: "Similarity bands, not a score"
+    context: "A deliberate choice: Close, near, and distant cousin instead of a false-precision percentage."
+  - value: "1 system"
+    label: "Brand, design system, and product"
+    context: "Designed, built, and tested together. Automated checks guard the catalogue pipeline and the core flows, and the design answers for disagreeing sources, thin records, and missing data instead of padding them out."
 ---
 
+In development, pre-launch. Solo design and build. No users or revenue yet.
+
 <ResultsHighlight results={[
-  { value: "150+", label: "Fragrance records", context: "Catalogue built so far from openly licensed sources, and growing" },
-  { value: "84", label: "Pull requests merged", context: "Design, data, and build work during development" },
-  { value: "3", label: "Similarity bands", context: "Close cousin, near cousin, distant cousin" },
-  { value: "0", label: "Accounts or trackers", context: "No sign-up; personal data stays on the device" }
+  { value: "150+", label: "Fragrance records", context: "Curated and licence-checked, not scraped. Scope, not a user number." },
+  { value: "0", label: "Accounts or trackers", context: "Privacy enforced in the architecture, not promised in a policy." },
+  { value: "3", label: "Similarity bands, not a score", context: "A deliberate choice: Close, near, and distant cousin instead of a false-precision percentage." },
+  { value: "1 system", label: "Brand, design system, and product", context: "Designed, built, and tested together. Automated checks guard the catalogue pipeline and the core flows, and the design answers for disagreeing sources, thin records, and missing data instead of padding them out." }
 ]} />
 
 <CaseStudySummary
@@ -194,11 +198,19 @@ The system is token-based, so the catalogue, the app, and the marketing pages dr
 
 ## Current status
 
-**Built:** the brand and design system; the data pipeline and the first catalogue of more than 150 records; the core app, Today, Collection, Plan, Finder, Gift, and Fit and Scent; the disclosure pattern for shop links. Development so far runs to 84 merged pull requests across design, data, and build.
+**Built:** the brand and design system; the data pipeline and the first catalogue of more than 150 records; the core app, Today, Collection, Plan, Finder, Gift, and Fit and Scent; the disclosure pattern for shop links.
+
+Build log: 84 pull requests merged so far, across design, data, and build.
 
 **Still to do before a first release:** growing the catalogue in reviewed batches; the final accessibility and performance gates across every route; the legal pages, including the privacy page, which is short because the architecture makes it short; and the last pass on the gift finder with real buying occasions in mind.
 
 **Not claimed:** users, traffic, revenue, or results. None exist yet. This page will be rewritten with real numbers after release, and the in-development framing will come off when the product is actually live.
+
+---
+
+## What I have not proven yet
+
+Plenty. There are no users, so nothing about how people actually use Scent Cousin is known yet. The similarity bands are careful judgment applied to the data I have; they have not been measured against how wearers themselves judge two scents, and that comparison is the first thing I want to test once real people are using the Finder. There is no revenue, and no evidence yet that the gift finder helps anyone buy a better gift. The first things I will look at after a release are whether the bands match what wearers say, whether the Today suggestions actually get worn, and whether gift picks land with the people receiving them. Until then, this page describes a build, not a result.
 
 ---
 
