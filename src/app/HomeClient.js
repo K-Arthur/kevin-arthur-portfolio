@@ -33,7 +33,7 @@ const SELECTED_WORK_IDS = [
 
 const CARD_EXTRAS = {
   varve: {
-    summary: 'I designed and engineered Varve, a free local-first design suite now in public beta (v0.5.0). React/TypeScript editor on a Rust/WASM engine. Six workspaces, no account.',
+    summary: 'I designed and engineered Varve, a free local-first design suite now in public beta. React/TypeScript editor on a Rust/WASM engine. Six workspaces, no account.',
     proof: 'DTCG tokens become CSS and React — the inspector and the canvas share one source of truth.',
     extraLinks: [
       { href: 'https://github.com/K-Arthur/varve', label: 'Source' },
@@ -136,7 +136,7 @@ export default function HomeClient({ posts }) {
 
             <div className="space-y-6 animate-hero-fade" style={{ animationDelay: '0.1s' }}>
               <p className="text-lg md:text-xl lg:text-2xl text-muted-enhanced max-w-3xl mx-auto leading-relaxed font-light">
-                I founded Varve, a free, local-first design suite, and built its React/TypeScript editor — now in public beta (v0.5.0, Oct 2026). Before that I owned product design for clinical-AI tools at minoHealth AI Labs.
+                I founded Varve, a free, local-first design suite, and built its React/TypeScript editor — now in public beta (v0.6.0, Nov 2026). Before that I owned product design for clinical-AI tools at minoHealth AI Labs.
               </p>
               <p className="text-base md:text-lg text-muted-enhanced max-w-3xl mx-auto leading-relaxed">
                 Open to remote roles.
@@ -222,7 +222,7 @@ export default function HomeClient({ posts }) {
               Design engineer and product designer
             </h2>
             <p className="text-base md:text-lg text-muted-enhanced leading-relaxed mb-8">
-              Kevin Arthur is a design engineer and product designer. He founded Varve, a free, local-first design suite (public beta v0.5.0, October 2026), and designed and built its React and TypeScript editor. From 2023 to 2025 he was a product designer for clinical-AI tools at minoHealth AI Labs.
+              Kevin Arthur is a design engineer and product designer. He founded Varve, a free, local-first design suite (public beta v0.6.0, November 2026), and designed and built its React and TypeScript editor. From 2023 to 2025 he was a product designer for clinical-AI tools at minoHealth AI Labs.
             </p>
             <Link
               href="/about"
