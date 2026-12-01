@@ -44,6 +44,10 @@ export const personSchema = {
         {
             "@type": "CollegeOrUniversity",
             "name": "Kwame Nkrumah University of Science And Technology"
+        },
+        {
+            "@type": "CollegeOrUniversity",
+            "name": "Fairleigh Dickinson University"
         }
     ],
     "knowsAbout": [
