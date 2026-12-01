@@ -181,8 +181,8 @@ export const varveSoftwareSchema = {
     "applicationCategory": "DesignApplication",
     "operatingSystem": "Linux, macOS, Windows",
     "url": "https://varve.studio",
-    "license": "https://github.com/K-Arthur/varve/blob/master/LICENSE.md",
-    "softwareVersion": "0.5.0",
+    "license": "https://github.com/varvedesign/varve/blob/master/LICENSE",
+    "softwareVersion": "0.6.0",
     "description": "Free, local-first design suite. Source-available under FSL-1.1-MIT. React/TypeScript editor on a Rust/WASM engine.",
     "author": {
         "@id": `${BASE_URL}/#person`
