@@ -15,7 +15,9 @@ const CometCard = dynamic(
 const CaseStudyList = ({ posts }) => {
   return (
     <div className="space-y-8 md:space-y-12">
-      {posts.map(({ id, title, summary, role, duration, industry, status, results, heroImage }, index) => {
+      {posts.map(({ id, title, summary, role, duration, industry, status, results, heroImage, cardImage, cardImageAlt }, index) => {
+        const cardSrc = cardImage || heroImage;
+        const cardAlt = cardImage ? (cardImageAlt || title) : title;
         const isConcept = status === 'concept';
         const primaryMetric = results?.[0];
         const secondaryMetrics = results?.slice(1, 3);
@@ -31,11 +33,11 @@ const CaseStudyList = ({ posts }) => {
                 <CursorTrigger type="view" text="View">
                   <Link href={`/case-studies/${id}`} className="block">
                     {/* Hero Image */}
-                    {heroImage && (
+                    {cardSrc && (
                       <div className="relative w-full aspect-[16/9] overflow-hidden">
                         <CloudinaryImage
-                          src={heroImage}
-                          alt={title}
+                          src={cardSrc}
+                          alt={cardAlt}
                           fill
                           preset="caseStudy"
                           priority={index === 0}
