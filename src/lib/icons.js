@@ -22,6 +22,7 @@ export {
   FaBehanceSquare,
   FaRocket,
   FaFlask,
+  FaHammer,
   FaEnvelope,
   FaCalendarAlt,
   FaTimes,
