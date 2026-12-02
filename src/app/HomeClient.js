@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { Suspense, useState, useEffect, useRef } from 'react';
 import { useMounted } from '@/lib/use-mounted';
-import { FaArrowRight, FaDownload } from 'react-icons/fa';
+import { FaArrowRight, FaDownload, FaGithub } from 'react-icons/fa';
 import MagneticButton from '@/components/MagneticButton';
 import Footer from '@/components/Footer';
 import { FeaturedProjects } from '@/components/FeaturedProjects';
@@ -168,14 +168,16 @@ export default function HomeClient({ posts }) {
               <FaDownload className="w-4 h-4 sm:w-5 sm:h-5" />
               <span>Download resume</span>
             </MagneticButton>
-            <a
+            <MagneticButton
               href="https://github.com/K-Arthur"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center min-h-[44px] text-sm font-medium text-muted-foreground hover:text-primary underline-offset-4 hover:underline"
+              strength={0.25}
+              className="group inline-flex items-center justify-center gap-2 btn-secondary-enhanced btn-interactive font-semibold px-6 py-3.5 sm:px-8 sm:py-4 text-base sm:text-lg rounded-xl w-full sm:w-auto min-h-[52px]"
             >
-              GitHub
-            </a>
+              <FaGithub className="w-4 h-4 sm:w-5 sm:h-5" />
+              <span>GitHub</span>
+            </MagneticButton>
           </div>
         </div>
       </div>
