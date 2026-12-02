@@ -1,6 +1,6 @@
 import { CloudinaryImage } from './OptimizedImage';
 import Link from 'next/link';
-import { FaArrowRight, FaLock } from '@/lib/icons';
+import { FaArrowRight, FaHammer, FaLock } from '@/lib/icons';
 import { cn } from '@/lib/utils';
 import ScrollRevealContainer, { ScrollRevealItem } from './ui/ScrollRevealContainer';
 
@@ -31,6 +31,16 @@ export function FeaturedProjects({ posts = [], titleAs: TitleTag = 'h2', priorit
                             <div className="w-full lg:w-3/5 relative">
                                 <Link href={`/case-studies/${post.id}`} className="block relative w-full aspect-[4/3] md:aspect-[16/10] overflow-hidden rounded-2xl md:rounded-[2rem] bg-card border border-white/5 transition-[border-color,box-shadow] duration-500 group-hover:border-primary/30 group-hover:shadow-2xl group-hover:shadow-primary/10">
                                     <div className="absolute inset-0 z-10 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-40" />
+
+                                    {/* Status Badge */}
+                                    {post.status === 'in-progress' && (
+                                        <div className="absolute top-4 left-4 md:top-6 md:left-6 z-20">
+                                            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 rounded-full backdrop-blur-sm shadow-sm">
+                                                <FaHammer className="w-3.5 h-3.5" />
+                                                In Development
+                                            </span>
+                                        </div>
+                                    )}
 
                                     {tileImage ? (
                                         <CloudinaryImage
