@@ -31,18 +31,28 @@ const quickActions = [
     description: 'Open to design engineer and frontend roles.',
     href: 'mailto:hello@kevinarthur.design',
     primary: true,
+    cta: 'Email me',
+  },
+  {
+    label: 'Book a call',
+    description: 'A 15 minute intro call. Pick a time that works for you.',
+    href: 'https://calendly.com/arthurkevin27/15min',
+    external: true,
+    cta: 'Book a time',
   },
   {
     label: 'GitHub',
     description: 'github.com/K-Arthur',
     href: socialProfiles.github,
     external: true,
+    cta: 'Open profile',
   },
   {
     label: 'Connect on LinkedIn',
     description: "Let's connect professionally",
     href: socialProfiles.linkedin,
     external: true,
+    cta: 'Open profile',
   },
 ];
 
@@ -62,7 +72,7 @@ export default function ContactPage() {
         </header>
 
         <h2 className="sr-only">Ways to Connect</h2>
-        <div className="grid sm:grid-cols-3 gap-4 md:gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
           {quickActions.map((action) => (
             <a
               key={action.label}
@@ -80,7 +90,7 @@ export default function ContactPage() {
               </h3>
               <p className="text-sm text-muted-foreground flex-1">{action.description}</p>
               <span className={`inline-flex items-center gap-2 font-medium text-sm mt-4 ${action.primary ? 'text-primary' : 'text-muted-foreground group-hover:text-primary'}`}>
-                {action.primary ? 'Email me' : 'Open profile'}
+                {action.cta}
                 <FaArrowRight className="w-3 h-3 transition-transform duration-300 group-hover:translate-x-1" />
               </span>
             </a>
