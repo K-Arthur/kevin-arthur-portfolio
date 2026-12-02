@@ -8,9 +8,9 @@ const postsDirectory = path.join(process.cwd(), 'content', 'case-studies');
 // Strategic ordering: Flagship work first, then supporting, then concepts
 const STRATEGIC_ORDER = [
   'varve',                                   // Featured: design-engineering flagship, public beta v0.5.0
-  'scent-cousin',                            // Own product: privacy-first fragrance companion, in development
   'moremi-ai-multimodal-medical-platform',  // Product design for clinical-AI tools
   'opencode-harness',                        // Engineering flagship: deterministic AI dev tool
+  'scent-cousin',                            // Own product: privacy-first fragrance companion, in development
   'moremi-collaborate',                      // Strong follow-up: shipped feature
   'minohealth-ai-blog',                      // Supporting: content design
   'snackbox-404',                            // Micro-project: shipped
