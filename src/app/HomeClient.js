@@ -27,9 +27,9 @@ function SceneLoadingFallback() {
 }
 
 const SELECTED_WORK_IDS = [
-  'scent-cousin',
   'moremi-ai-multimodal-medical-platform',
   'opencode-harness',
+  'scent-cousin',
 ];
 
 const CARD_EXTRAS = {
@@ -197,10 +197,10 @@ export default function HomeClient({ posts }) {
             <div className="mb-12 md:mb-16 animate-fade-in-up text-center lg:text-left">
               <p className="text-sm font-semibold tracking-widest text-primary uppercase mb-4">Selected work</p>
               <h2 id="selected-work-heading" className="text-3xl md:text-5xl font-bold text-foreground mb-4">
-                More <span className="gradient-text-brand">work</span>
+                Shipped work, and one in the making
               </h2>
               <p className="text-base md:text-lg text-muted-enhanced max-w-xl leading-relaxed">
-                A fragrance companion of my own, clinical-AI product design at minoHealth, and a VS Code client where stale UI is a product failure.
+                Product design for clinical AI at minoHealth, and a VS Code client for the opencode agent, downloaded more than 13,000 times. Both are finished and in use. The third is my own and still in development: Scent Cousin, a privacy-first fragrance companion.
               </p>
             </div>
 
