@@ -11,6 +11,10 @@ export function FeaturedProjects({ posts = [], titleAs: TitleTag = 'h2', priorit
         <div className="w-full space-y-24 md:space-y-32">
             {posts.map((post, index) => {
                 const isEven = index % 2 === 0;
+                const tileImage = post.cardImage || post.heroImage;
+                const tileImageAlt = post.cardImage
+                    ? (post.cardImageAlt || post.title)
+                    : (post.heroImageAlt || post.title);
 
                 return (
                     <ScrollRevealContainer
@@ -28,10 +32,10 @@ export function FeaturedProjects({ posts = [], titleAs: TitleTag = 'h2', priorit
                                 <Link href={`/case-studies/${post.id}`} className="block relative w-full aspect-[4/3] md:aspect-[16/10] overflow-hidden rounded-2xl md:rounded-[2rem] bg-card border border-white/5 transition-[border-color,box-shadow] duration-500 group-hover:border-primary/30 group-hover:shadow-2xl group-hover:shadow-primary/10">
                                     <div className="absolute inset-0 z-10 bg-gradient-to-t from-background/80 via-transparent to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-40" />
 
-                                    {post.heroImage ? (
+                                    {tileImage ? (
                                         <CloudinaryImage
-                                            src={post.heroImage}
-                                            alt={post.heroImageAlt || post.title}
+                                            src={tileImage}
+                                            alt={tileImageAlt}
                                             fill
                                             preset="featured"
                                             priority={priorityFirst && index === 0}
