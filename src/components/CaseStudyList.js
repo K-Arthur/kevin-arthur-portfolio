@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { CloudinaryImage } from './OptimizedImage';
 import dynamic from 'next/dynamic';
 import { CursorTrigger } from '@/components/CursorProvider';
-import { FaArrowRight, FaRocket, FaFlask } from '@/lib/icons';
+import { FaArrowRight, FaRocket, FaFlask, FaHammer } from '@/lib/icons';
 
 // Lazy load CometCard - requires JS for mouse-tracking 3D tilt, loads after LCP
 const CometCard = dynamic(
@@ -19,6 +19,7 @@ const CaseStudyList = ({ posts }) => {
         const cardSrc = cardImage || heroImage;
         const cardAlt = cardImage ? (cardImageAlt || title) : title;
         const isConcept = status === 'concept';
+        const isInProgress = status === 'in-progress';
         const primaryMetric = results?.[0];
         const secondaryMetrics = results?.slice(1, 3);
         
@@ -55,6 +56,12 @@ const CaseStudyList = ({ posts }) => {
                               <FaFlask className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
                               <span className="hidden sm:inline">Concept</span>
                               <span className="sm:hidden">Concept</span>
+                            </span>
+                          ) : isInProgress ? (
+                            <span className="inline-flex items-center gap-1 px-2 py-1 sm:px-3 sm:py-1.5 text-xs font-semibold bg-sky-500/90 text-sky-950 rounded-full backdrop-blur-sm shadow-sm">
+                              <FaHammer className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+                              <span className="hidden sm:inline">In Development</span>
+                              <span className="sm:hidden">In Dev</span>
                             </span>
                           ) : (
                             <span className="inline-flex items-center gap-1 px-2 py-1 sm:px-3 sm:py-1.5 text-xs font-semibold bg-emerald-500/90 text-emerald-950 rounded-full backdrop-blur-sm shadow-sm">
