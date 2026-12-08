@@ -193,15 +193,20 @@ From the public README:
 ```
 Desktop shell (Tauri)
         ↓
-Editor / scene model  (@varve/editor, @varve/scene)
+Editor / scene model
+  (@varve/editor, @varve/scene)
         ↓
-Engine abstraction     (@varve/engine — Tauri / WASM / in-memory)
+Engine abstraction
+  (@varve/engine: Tauri / WASM / in-memory)
         ↓
-Rust native ⇄ WASM     (crates/varve-core, varve-layout, varve-effects, …)
+Rust native ⇄ WASM
+  (crates/varve-core, varve-layout,
+   varve-effects, …)
         ↓
 Render IR
         ↓
-Canvas2D (default) / WebGPU and WebGL2 (experimental, opt-in)
+Canvas2D (default)
+WebGPU and WebGL2 (experimental, opt-in)
 ```
 
 | Package | Purpose |
