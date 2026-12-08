@@ -45,7 +45,7 @@ const Footer = ({ transparent = false, showLeadMagnet = false }) => {
 
   return (
     <footer
-      className={`${transparent ? 'bg-transparent border-t-0 mt-0 relative z-10' : 'glass-premium border-t border-border/50 mt-24'} ${footerHeight}`}
+      className={`${transparent ? 'bg-transparent border-t-0 mt-0 relative z-10' : 'glass-premium border-t border-border/50 mt-24'} ${footerHeight} prevent-sticky-cta`}
       aria-label="Footer"
       style={{ 
         contain: 'layout style',
