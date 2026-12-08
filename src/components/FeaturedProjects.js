@@ -27,7 +27,7 @@ export function FeaturedProjects({ posts = [], titleAs: TitleTag = 'h2', priorit
                         )}>
                             {/* Image Side (Massive, Edge-to-Edge feel) */}
                             <div className="w-full lg:w-3/5 relative">
-                                <Link href={`/case-studies/${post.id}`} className="block relative w-full aspect-[16/10] overflow-hidden rounded-2xl md:rounded-[2rem] bg-card border border-white/5 transition-[border-color,box-shadow] duration-500 group-hover:border-primary/30 group-hover:shadow-2xl group-hover:shadow-primary/10">
+                                <Link href={`/case-studies/${post.id}`} className="block relative w-full overflow-hidden rounded-2xl md:rounded-[2rem] bg-card border border-white/5 transition-[border-color,box-shadow] duration-500 group-hover:border-primary/30 group-hover:shadow-2xl group-hover:shadow-primary/10 p-2 sm:p-3">
 
                                     {/* Status Badge */}
                                     {post.status === 'in-progress' && (
@@ -40,7 +40,7 @@ export function FeaturedProjects({ posts = [], titleAs: TitleTag = 'h2', priorit
                                     )}
 
                                     {tileImage ? (
-                                        <div className="absolute inset-2 sm:inset-3 overflow-hidden rounded-xl md:rounded-3xl">
+                                        <div className="relative w-full aspect-[16/10] overflow-hidden rounded-xl md:rounded-3xl">
                                         <CloudinaryImage
                                             src={tileImage}
                                             alt={tileImageAlt}
@@ -54,7 +54,7 @@ export function FeaturedProjects({ posts = [], titleAs: TitleTag = 'h2', priorit
                                         />
                                         </div>
                                     ) : (
-                                        <div className="w-full h-full flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-primary/10 via-muted/20 to-secondary/10 px-8 text-center">
+                                        <div className="w-full aspect-[16/10] flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-primary/10 via-muted/20 to-secondary/10 px-8 text-center">
                                             <span className="text-3xl md:text-5xl font-bold tracking-tight text-foreground/50 text-balance">
                                                 {post.title.split(':')[0]}
                                             </span>
