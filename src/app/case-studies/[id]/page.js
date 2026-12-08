@@ -11,7 +11,6 @@ import { getCaseStudySchema } from '@/lib/structured-data';
 import { toAbsoluteUrl } from '@/lib/site-url';
 import dynamic from 'next/dynamic';
 import {
-  DottedGlowBackgroundWrapper,
   CaseStudyLightboxWrapper,
   ReadingProgressWrapper,
 } from './ClientComponentsWrapper';
@@ -115,25 +114,6 @@ export default async function CaseStudyPage({ params }) {
             <span>Back to Case Studies</span>
           </Link>
 
-          {/* Dotted Glow Background Effect - WCAG Compliant: Visible but subtle */}
-          <DottedGlowBackgroundWrapper
-            className="pointer-events-none"
-            style={{
-              maskImage: "radial-gradient(ellipse 60% 50% at 50% 40%, black 0%, transparent 100%)",
-              WebkitMaskImage: "radial-gradient(ellipse 60% 50% at 50% 40%, black 0%, transparent 100%)",
-            }}
-            opacity={0.12}
-            gap={24}
-            radius={1.2}
-            color="hsl(220, 15%, 55%)"
-            darkColor="hsl(240, 10%, 40%)"
-            glowColor="hsl(220, 70%, 75%)"
-            darkGlowColor="hsl(217, 80%, 55%)"
-            backgroundOpacity={0}
-            speedMin={0.2}
-            speedMax={0.6}
-            speedScale={0.4}
-          />
           <div className="relative z-10 max-w-6xl mx-auto px-4 py-16 md:py-24">
             <div className="flex flex-col md:flex-row gap-8 items-center">
               <div className="w-full md:w-2/3 text-left">
