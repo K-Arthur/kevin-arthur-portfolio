@@ -9,10 +9,10 @@ import { cn } from '@/lib/utils';
 export default function ScrollRevealContainer({
     children,
     variant = "slideUp",
-    duration = 0.6,
+    duration = 0.35,
     delay = 0,
     staggerChildren = 0,
-    viewportMargin = "-100px",
+    viewportMargin = "0px 0px 120px 0px",
     once = true,
     className = "",
     as: Tag = "div",
