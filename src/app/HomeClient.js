@@ -34,7 +34,7 @@ const SELECTED_WORK_IDS = [
 
 const CARD_EXTRAS = {
   'scent-cousin': {
-    summary: 'Scent Cousin is a privacy-first fragrance companion I am designing and building: a public editorial catalogue, and a personal wardrobe that stays on the device.',
+    summary: 'Scent Cousin is a privacy-first fragrance companion I designed and built, live at scentcousin.com: a public editorial catalogue of 139,638 records, and a personal wardrobe that stays on the device.',
     proof: 'Every catalogue record is licence-checked and keeps its source, so anything a page claims can be traced back to where it came from.',
   },
   varve: {
