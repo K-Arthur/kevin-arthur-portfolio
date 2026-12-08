@@ -2,7 +2,7 @@ import { CloudinaryImage } from './OptimizedImage';
 import Link from 'next/link';
 import { FaArrowRight, FaHammer, FaLock } from '@/lib/icons';
 import { cn } from '@/lib/utils';
-import ScrollRevealContainer, { ScrollRevealItem } from './ui/ScrollRevealContainer';
+
 
 export function FeaturedProjects({ posts = [], titleAs: TitleTag = 'h2', priorityFirst = false }) {
     if (!posts || posts.length === 0) return null;
@@ -17,10 +17,8 @@ export function FeaturedProjects({ posts = [], titleAs: TitleTag = 'h2', priorit
                     : (post.heroImageAlt || post.title);
 
                 return (
-                    <ScrollRevealContainer
+                    <div
                         key={post.id}
-                        variant="fadeUp"
-                        immediate={priorityFirst && index === 0}
                         className="group relative w-full transition-transform duration-300 hover:-translate-y-1"
                     >
                         <div className={cn(
@@ -42,6 +40,7 @@ export function FeaturedProjects({ posts = [], titleAs: TitleTag = 'h2', priorit
                                     )}
 
                                     {tileImage ? (
+                                        <div className="absolute inset-2 sm:inset-3 overflow-hidden rounded-xl md:rounded-3xl">
                                         <CloudinaryImage
                                             src={tileImage}
                                             alt={tileImageAlt}
@@ -53,6 +52,7 @@ export function FeaturedProjects({ posts = [], titleAs: TitleTag = 'h2', priorit
                                             className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-105"
                                             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 750px"
                                         />
+                                        </div>
                                     ) : (
                                         <div className="w-full h-full flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-primary/10 via-muted/20 to-secondary/10 px-8 text-center">
                                             <span className="text-3xl md:text-5xl font-bold tracking-tight text-foreground/50 text-balance">
@@ -162,7 +162,7 @@ export function FeaturedProjects({ posts = [], titleAs: TitleTag = 'h2', priorit
 
                             </div>
                         </div>
-                    </ScrollRevealContainer>
+                    </div>
                 );
             })}
         </div>
