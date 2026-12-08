@@ -160,6 +160,10 @@
     .glass-premium {
       @apply backdrop-blur-none bg-background/95;
     }
+
+    .glass-premium::after {
+      display: none;
+    }
   }
   
   .glass-premium::after {
