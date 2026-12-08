@@ -295,6 +295,18 @@
   .caseStudyContent blockquote {
     padding: 1.25rem 1.5rem;
   }
+
+  .caseStudyContent pre {
+    padding: 1rem;
+    margin-left: -1.25rem;
+    margin-right: -1.25rem;
+    border-radius: 0.5rem;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .caseStudyContent pre code {
+    font-size: 0.75rem;
+  }
 }
 
 /* High contrast mode support - Enhanced for accessibility */
