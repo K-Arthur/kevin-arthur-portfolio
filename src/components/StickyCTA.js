@@ -96,7 +96,7 @@ export default function StickyCTA({
             {isVisible && (
                 <motion.div
                     id="sticky-cta-container"
-                    className="fixed bottom-0 left-0 right-0 z-50 px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] md:hidden"
+                    className="fixed bottom-0 left-0 right-0 z-50 px-3 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))] md:hidden"
                     initial={{ y: 100, opacity: 0 }}
                     animate={{
                         y: isFormVisible ? 100 : 0,
@@ -105,7 +105,7 @@ export default function StickyCTA({
                     exit={{ y: 100, opacity: 0 }}
                     transition={{ type: 'spring', stiffness: 300, damping: 30 }}
                 >
-                    <div className="relative bg-card/90 backdrop-blur-xl border border-border/50 rounded-2xl shadow-2xl p-4">
+                    <div className="relative bg-card/90 backdrop-blur-xl border border-border/50 rounded-2xl shadow-2xl p-3">
                         {/* Dismiss Button */}
                         <button
                             onClick={handleDismiss}
@@ -118,7 +118,7 @@ export default function StickyCTA({
                         {/* CTA Button */}
                         <a
                             href={schedulingUrl}
-                            className="group flex w-full shadow-lg items-center justify-center gap-3 btn-primary-enhanced font-bold text-lg px-6 py-4 rounded-xl transition-all duration-300 transform hover:scale-[1.02]"
+                            className="group flex w-full shadow-lg items-center justify-center gap-3 btn-primary-enhanced font-bold text-base px-5 py-3 rounded-xl transition-all duration-300 transform hover:scale-[1.02]"
                         >
                             <FaEnvelope className="w-5 h-5" />
                             Get in touch
