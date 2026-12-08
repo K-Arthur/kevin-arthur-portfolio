@@ -10,7 +10,7 @@ const STRATEGIC_ORDER = [
   'varve',                                   // Featured: design-engineering flagship, public beta v0.5.0
   'moremi-ai-multimodal-medical-platform',  // Product design for clinical-AI tools
   'opencode-harness',                        // Engineering flagship: deterministic AI dev tool
-  'scent-cousin',                            // Own product: privacy-first fragrance companion, in development
+  'scent-cousin',                            // Own product: privacy-first fragrance companion, live at scentcousin.com
   'moremi-collaborate',                      // Strong follow-up: shipped feature
   'minohealth-ai-blog',                      // Supporting: content design
   'snackbox-404',                            // Micro-project: shipped
