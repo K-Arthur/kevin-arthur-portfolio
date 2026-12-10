@@ -141,7 +141,7 @@ export default function HomeClient({ posts }) {
 
             <div className="space-y-6 animate-hero-fade" style={{ animationDelay: '0.1s' }}>
               <p className="text-lg md:text-xl lg:text-2xl text-muted-enhanced max-w-3xl mx-auto leading-relaxed font-light">
-                I founded Varve in June 2026: a free, local-first design suite, source-available (FSL-1.1-MIT). Its React/TypeScript editor runs on a Rust/WebAssembly engine, and the public beta is v0.6.0. I also built Scent Cousin, live in active buildout at scentcousin.com — the core catalogue (139,638 records) and architecture are up, and affiliate integrations and product imagery are still being completed. Before that I owned product design for clinical-AI tools at minoHealth AI Labs.
+                I created Varve in June 2026: a free, local-first design suite, source-available (FSL-1.1-MIT). Its React/TypeScript editor runs on a Rust/WebAssembly engine, and the public beta is v0.6.0. I also built Scent Cousin, live in active buildout at scentcousin.com — the core catalogue (139,638 records) and architecture are up, and affiliate integrations and product imagery are still being completed. Before that I owned product design for clinical-AI tools at minoHealth AI Labs.
               </p>
               <p className="text-base md:text-lg text-muted-enhanced max-w-3xl mx-auto leading-relaxed">
                 Open to remote roles.

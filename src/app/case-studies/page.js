@@ -36,7 +36,7 @@ export default function CaseStudiesPage() {
 
           <p className="text-base sm:text-lg md:text-xl text-muted-enhanced max-w-3xl mx-auto leading-relaxed font-light px-4 sm:px-0">
             Software developer and product engineer — I take complex products from research and Figma to production React and TypeScript.
-            Featured work: Varve, a local-first design suite I founded and shipped; Scent Cousin, live in active buildout; clinical-AI product design at minoHealth; and OpenCode Harness.
+            Featured work: Varve, a local-first design suite I created and shipped; Scent Cousin, live in active buildout; clinical-AI product design at minoHealth; and OpenCode Harness.
           </p>
         </header>
 

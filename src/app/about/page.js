@@ -15,13 +15,13 @@ export const dynamic = 'force-static';
 
 export const metadata = {
   title: { absolute: 'About Kevin Arthur | Software Developer & Product Engineer in Vancouver' },
-  description: "Software developer and product engineer in Vancouver, Canada. From clinical-AI product design at minoHealth AI Labs to founding Varve, and Scent Cousin, live in active buildout.",
+  description: "Software developer and product engineer in Vancouver, Canada. From clinical-AI product design at minoHealth AI Labs to creating Varve, and Scent Cousin, live in active buildout.",
   alternates: {
     canonical: '/about',
   },
   openGraph: {
     title: 'About Kevin Arthur | Software Developer & Product Engineer in Vancouver',
-    description: 'From clinical-AI product design at minoHealth AI Labs to founding Varve and Scent Cousin. Software and production code, side by side. Vancouver, Canada.',
+    description: 'From clinical-AI product design at minoHealth AI Labs to creating Varve and Scent Cousin. Software and production code, side by side. Vancouver, Canada.',
   },
 };
 

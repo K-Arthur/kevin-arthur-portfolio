@@ -34,10 +34,10 @@ export const recognition = [
 export const featuredCaseStudy = {
   id: 'varve',
   title: 'Varve: a local-first design suite I designed and shipped in code',
-  summary: 'Founder and designer-engineer of Varve, a free, local-first design suite in public beta (v0.6.0) — six task workspaces on a React/TypeScript editor and a Rust/WASM engine.',
+  summary: 'Creator of Varve, a free, local-first design suite in public beta (v0.6.0) — six task workspaces on a React/TypeScript editor and a Rust/WASM engine.',
   heroImage: '/images/case-studies/varve/workspace-light.png',
   heroImageAlt: 'Varve editor in light mode: Layers of time poster on the canvas, layers list on the left, typography inspector on the right',
-  role: 'Founder, Designer & Engineer',
+  role: 'Creator & Software Developer',
   industry: 'creative-tools',
   results: [
     { value: 'v0.6.0', label: 'Public beta' },
@@ -93,11 +93,11 @@ export const education = [
 
 export const professionalExperience = [
   {
-    role: 'Founder, Designer & Engineer',
+    role: 'Creator & Software Developer',
     company: 'Varve',
     location: 'Vancouver, Canada',
     period: 'Jun 2026 – Present',
-    description: 'I founded and build Varve, a free, local-first design suite: a React/TypeScript editor on a Rust/WASM engine, its own DTCG token design system, and six task workspaces. Public beta v0.6.0 on Linux, macOS and Windows. Source-available (FSL-1.1-MIT).',
+    description: 'I created and build Varve, a free, local-first design suite: a React/TypeScript editor on a Rust/WASM engine, its own DTCG token design system, and six task workspaces. Public beta v0.6.0 on Linux, macOS and Windows. Source-available (FSL-1.1-MIT).',
     highlights: [
       'Product direction, interface design, and production editor code',
       'Local-first desktop app — no account required',
@@ -105,7 +105,7 @@ export const professionalExperience = [
     ],
   },
   {
-    role: 'Founder, Designer & Developer',
+    role: 'Creator & Software Developer',
     company: 'Scent Cousin',
     location: 'Vancouver, Canada',
     period: 'Nov 2026 – Present',
