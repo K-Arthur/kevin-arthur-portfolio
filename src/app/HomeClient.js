@@ -27,14 +27,14 @@ function SceneLoadingFallback() {
 }
 
 const SELECTED_WORK_IDS = [
+  'scent-cousin',
   'moremi-ai-multimodal-medical-platform',
   'opencode-harness',
-  'scent-cousin',
 ];
 
 const CARD_EXTRAS = {
   'scent-cousin': {
-    summary: 'Scent Cousin is a privacy-first fragrance companion I designed and built, live at scentcousin.com: a public editorial catalogue of 139,638 records, and a personal wardrobe that stays on the device.',
+    summary: 'Scent Cousin is a privacy-first fragrance companion I designed and built. Live in active buildout at scentcousin.com: the core catalogue (139,638 records) and architecture are up, while affiliate integrations and product imagery are still being completed.',
     proof: 'Every catalogue record is licence-checked and keeps its source, so anything a page claims can be traced back to where it came from.',
   },
   varve: {
@@ -133,7 +133,7 @@ export default function HomeClient({ posts }) {
         <div className="relative z-10 container-responsive space-y-12">
           <div className="space-y-8 animate-hero-fade">
             <p className="text-xs sm:text-sm font-medium tracking-wide text-muted-enhanced max-w-3xl mx-auto leading-relaxed px-2">
-              Kevin Arthur · Design Engineer &amp; Product Designer · Vancouver, Canada
+              Kevin Arthur · Software Developer &amp; Product Engineer · Vancouver, Canada
             </p>
             <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-foreground text-balance">
               I design product interfaces and <span className="gradient-text-brand">ship them in code.</span>
@@ -141,7 +141,7 @@ export default function HomeClient({ posts }) {
 
             <div className="space-y-6 animate-hero-fade" style={{ animationDelay: '0.1s' }}>
               <p className="text-lg md:text-xl lg:text-2xl text-muted-enhanced max-w-3xl mx-auto leading-relaxed font-light">
-                I founded Varve, a free, local-first design suite, and built its React/TypeScript editor, now in public beta. Before that I owned product design for clinical-AI tools at minoHealth AI Labs.
+                I founded Varve in June 2026: a free, local-first design suite, source-available (FSL-1.1-MIT). Its React/TypeScript editor runs on a Rust/WebAssembly engine, and the public beta is v0.6.0. I also built Scent Cousin, live in active buildout at scentcousin.com — the core catalogue (139,638 records) and architecture are up, and affiliate integrations and product imagery are still being completed. Before that I owned product design for clinical-AI tools at minoHealth AI Labs.
               </p>
               <p className="text-base md:text-lg text-muted-enhanced max-w-3xl mx-auto leading-relaxed">
                 Open to remote roles, full-time from January 2027.
@@ -199,10 +199,10 @@ export default function HomeClient({ posts }) {
             <div className="mb-12 md:mb-16 animate-fade-in-up text-center lg:text-left">
               <p className="text-sm font-semibold tracking-widest text-primary uppercase mb-4">Selected work</p>
               <h2 id="selected-work-heading" className="text-3xl md:text-5xl font-bold text-foreground mb-4">
-                Shipped work, and one in the making
+                Shipped work, one in active buildout
               </h2>
-              <p className="text-base md:text-lg text-muted-enhanced max-w-xl leading-relaxed">
-                Product design for clinical AI at minoHealth, and a VS Code client for the opencode agent, downloaded more than 13,000 times. Both are finished and in use. The third is my own and still in development: Scent Cousin, a privacy-first fragrance companion.
+              <p className="text-base md:text-lg text-muted-enhanced max-w-3xl leading-relaxed">
+                Scent Cousin is my own fragrance product, live in active buildout at scentcousin.com: the core catalogue (139,638 records) and architecture are up, while affiliate integrations and product imagery are still being completed. Product design for clinical AI at minoHealth came from my time there as Product Designer. A VS Code client for the opencode agent has been downloaded more than 13,000 times.
               </p>
             </div>
 
@@ -255,10 +255,10 @@ export default function HomeClient({ posts }) {
               id="cta-heading"
               className="text-4xl md:text-5xl font-bold text-foreground mb-4"
             >
-              Open to design engineer and <span className="text-primary">frontend roles</span>
+              Hiring a software developer or <span className="text-primary">product engineer?</span>
             </h2>
             <p className="text-lg text-muted-enhanced max-w-3xl mx-auto mb-10">
-              If you&apos;re hiring a designer who ships in React and TypeScript, get in touch.
+              If you need someone who builds React and TypeScript products end to end, get in touch.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center px-4 sm:px-0 flex-wrap w-full sm:w-auto">
               <MagneticButton

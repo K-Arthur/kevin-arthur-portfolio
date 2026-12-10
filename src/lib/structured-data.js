@@ -15,8 +15,8 @@ export const personSchema = {
     "name": "Kevin Arthur",
     "givenName": "Kevin",
     "familyName": "Arthur",
-    "jobTitle": "Design Engineer & Product Designer",
-    "description": "Design Engineer and Product Designer who ships product interfaces in React and TypeScript. Founder of Varve and Scent Cousin. Based in Vancouver, Canada.",
+    "jobTitle": "Software Developer & Product Engineer",
+    "description": "Software developer and product engineer who builds React and TypeScript products end to end. Founder of Varve and Scent Cousin. Based in Vancouver, Canada.",
     "url": BASE_URL,
     "image": toAbsoluteUrl('/images/profile-image.jpg'),
     "sameAs": [
@@ -60,6 +60,9 @@ export const personSchema = {
         }
     ],
     "knowsAbout": [
+        "Software Development",
+        "Product Engineering",
+        "Full-Stack Development",
         "Design Engineering",
         "Product Design",
         "React",
@@ -145,7 +148,7 @@ export const websiteSchema = {
     "@type": "WebSite",
     "@id": `${BASE_URL}/#website`,
     "name": "Kevin Arthur Design",
-    "description": "Design Engineer and Product Designer in Vancouver, Canada. I design product interfaces and ship them in React and TypeScript.",
+    "description": "Software developer and product engineer in Vancouver, Canada. I build React and TypeScript products end to end.",
     "url": BASE_URL,
     "inLanguage": "en-US",
     "author": {
@@ -164,7 +167,7 @@ export const profilePageSchema = {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     "@id": `${BASE_URL}/#profile`,
-    "name": "Kevin Arthur | Design Engineer & Product Designer",
+    "name": "Kevin Arthur | Software Developer & Product Engineer",
     "url": BASE_URL,
     "mainEntity": {
         "@id": `${BASE_URL}/#person`
@@ -201,11 +204,11 @@ export const varveSoftwareSchema = {
 export const workingWithMeFaq = [
     {
         question: 'What roles are you looking for?',
-        answer: 'Product Designer, Design Engineer, and Frontend Engineer roles, including full-stack product work where I design the interface and write the production code.',
+        answer: 'Software Developer, Full-Stack, Frontend and Product Engineer roles, including work where I design the interface and write the production code.',
     },
     {
-        question: 'Where are you based, and do you work remotely?',
-        answer: 'I am based in Vancouver, BC, Canada, and remote roles are welcome.',
+        question: 'Where are you based?',
+        answer: 'I am based in Vancouver, BC, Canada.',
     },
     {
         question: 'When are you available?',
@@ -213,7 +216,7 @@ export const workingWithMeFaq = [
     },
     {
         question: 'What do you build?',
-        answer: 'I design product interfaces and build them as production frontend, mainly React, TypeScript, and Next.js. My own products are the proof: Varve, a free local-first design suite, and OpenCode Harness, a VS Code client with 13,000+ downloads.',
+        answer: 'I build production software, mainly React, TypeScript, and Next.js, and I design the interface when the product needs it. My own products are the proof: Varve, a free local-first design suite, source-available (FSL-1.1-MIT), public beta v0.6.0; Scent Cousin, a fragrance companion live in active buildout with a 139,638-record catalogue; and OpenCode Harness, a VS Code client with 13,000+ downloads.',
     },
     {
         question: 'How do we start?',

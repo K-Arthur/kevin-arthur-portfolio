@@ -1,16 +1,16 @@
 # Kevin Arthur
 
-Kevin Arthur is a design engineer and product designer based in Vancouver, Canada. He designs product interfaces and ships them in React and TypeScript. He is available for project work now, and for full-time roles from January 2027.
+Kevin Arthur is a software developer and product engineer based in Vancouver, Canada. He designs, builds, and ships products in React and TypeScript. He is available for project work now, and for full-time roles from January 2027.
 
 ## Products
 
-- Varve (https://varve.studio): free, local-first design suite. Public beta v0.6.0, November 2026. React/TypeScript editor on a Rust/WASM engine. Source-available under FSL-1.1-MIT. Source: https://github.com/varvedesign/varve - Try: https://varve.studio/try/
-- Scent Cousin (https://scentcousin.com): privacy-first fragrance companion, in development. Public editorial catalogue, similarity shown as family bands instead of scores, and a personal wardrobe that stays on the device. No accounts, no tracking.
+- Varve (https://varve.studio): free, local-first design suite, started June 2026. Public beta v0.6.0, November 2026. React/TypeScript editor on a Rust/WASM engine. Source-available (FSL-1.1-MIT). Source: https://github.com/varvedesign/varve - Try: https://varve.studio/try/
+- Scent Cousin (https://scentcousin.com): privacy-first fragrance companion, live in active buildout. The core catalogue (139,638 records) and architecture are live. Affiliate integrations and product imagery are still being completed. Similarity shown as family bands instead of scores, and a personal wardrobe that stays on the device. No accounts, no tracking.
 
 ## Work
 
-- 2026 to present: Founder, designer and engineer, Varve
-- 2026 to present: Designer and developer, Scent Cousin
+- June 2026 to present: Founder, designer and engineer, Varve
+- November 2026 to present: Founder, designer and developer, Scent Cousin
 - 2023 to 2025: Product designer for clinical-AI tools at minoHealth AI Labs (Moremi AI, Moremi Collaborate)
 
 ## Site

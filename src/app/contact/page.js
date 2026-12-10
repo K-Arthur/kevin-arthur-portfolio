@@ -8,14 +8,14 @@ import ContactForm from './ContactForm';
 export const dynamic = 'force-static';
 
 export const metadata = {
-  title: { absolute: 'Contact Kevin Arthur | Design Engineer & Product Designer' },
-  description: 'Contact Kevin Arthur in Vancouver about design engineer, frontend, and product designer roles or project work. Available for project work now, full-time from January 2027.',
+  title: { absolute: 'Contact Kevin Arthur | Software Developer & Product Engineer' },
+  description: 'Contact Kevin Arthur in Vancouver about software developer, full-stack, frontend and product engineering roles or project work. Available for project work now, full-time from January 2027.',
   alternates: {
     canonical: '/contact',
   },
   openGraph: {
-    title: 'Contact Kevin Arthur | Design Engineer & Product Designer',
-    description: 'Design engineer, frontend, and product designer roles, or project work. Based in Vancouver, working remotely.',
+    title: 'Contact Kevin Arthur | Software Developer & Product Engineer',
+    description: 'Software developer, full-stack, frontend and product engineering roles, or project work. Based in Vancouver, Canada.',
   },
 };
 
@@ -28,7 +28,7 @@ const contactInfo = [
 const quickActions = [
   {
     label: 'Get in touch',
-    description: 'Open to design engineer and frontend roles.',
+    description: 'Software developer, full-stack and frontend roles.',
     href: 'mailto:hello@kevinarthur.design',
     primary: true,
     cta: 'Email me',
@@ -67,7 +67,7 @@ export default function ContactPage() {
             Get in touch
           </h1>
           <p className="text-xl text-muted-foreground leading-relaxed">
-            Open to remote roles.
+            Software developer, full-stack and frontend roles, and project work.
           </p>
         </header>
 
@@ -102,7 +102,7 @@ export default function ContactPage() {
             <div>
               <h2 className="text-3xl font-bold text-foreground mb-6">Contact</h2>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                I&apos;m looking for design engineer and frontend product roles — React, TypeScript, Next.js — and for product designer roles where I also write production code.
+                I&apos;m looking for software developer, full-stack, frontend and product engineering roles (React, TypeScript, Next.js), and for product roles where I also design the interface.
               </p>
             </div>
 

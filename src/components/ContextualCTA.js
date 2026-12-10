@@ -11,20 +11,20 @@ import InlineContactForm from './InlineContactForm';
  */
 const industryContent = {
     healthtech: {
-        headline: "Need a designer who understands complex HealthTech?",
-        subtext: "I specialize in making medical interfaces intuitive and accessible.",
+        headline: "Need a software developer who has shipped clinical interfaces?",
+        subtext: "I build React and TypeScript products, including the clinical workflows I designed for Moremi AI.",
     },
     saas: {
         headline: "Building a data-heavy SaaS platform?",
-        subtext: "I can help make complexity feel simple for your users.",
+        subtext: "I build React and TypeScript products that make complexity usable.",
     },
     fintech: {
         headline: "Creating financial tools that users trust?",
-        subtext: "I design interfaces that balance security with usability.",
+        subtext: "I build interfaces that balance security with usability, and I ship them in production code.",
     },
     ai: {
-        headline: "Designing AI-powered experiences?",
-        subtext: "I bridge the gap between complex AI and human intuition.",
+        headline: "Building AI-powered products?",
+        subtext: "I ship the interface between complex models and the person using them, in React and TypeScript.",
     },
     'developer-tools': {
         headline: "Building developer tools or AI interfaces?",
@@ -32,11 +32,11 @@ const industryContent = {
     },
     'creative-tools': {
         headline: "Building a creative tool or design product?",
-        subtext: "I designed and shipped Varve, a free local-first design suite now in public beta, end to end in React, TypeScript, and Rust.",
+        subtext: "I designed and shipped Varve, a free local-first design suite in public beta v0.6.0, source-available (FSL-1.1-MIT), end to end in React, TypeScript, and Rust.",
     },
     general: {
-        headline: "Open to design engineer and frontend roles",
-        subtext: "If you're hiring a designer who ships in React and TypeScript, get in touch.",
+        headline: "Hiring a software developer or product engineer?",
+        subtext: "If you need someone who builds React and TypeScript products end to end, get in touch.",
     },
 };
 
