@@ -7,7 +7,7 @@ export const dynamic = 'force-static';
 
 export const metadata = {
   title: { absolute: 'Case Studies | Kevin Arthur Design' },
-  description: 'Design engineering and product design case studies: Varve, a local-first design suite; Scent Cousin, a privacy-first fragrance companion; clinical-AI product design at minoHealth; and OpenCode Harness.',
+  description: 'Software and product engineering case studies: Varve, a local-first design suite; Scent Cousin, live in active buildout; clinical-AI product design at minoHealth; and OpenCode Harness.',
   alternates: {
     canonical: '/case-studies',
   },
@@ -35,8 +35,8 @@ export default function CaseStudiesPage() {
           </h1>
 
           <p className="text-base sm:text-lg md:text-xl text-muted-enhanced max-w-3xl mx-auto leading-relaxed font-light px-4 sm:px-0">
-            Design Engineer and Product Designer — I take complex products from research and Figma to production React and TypeScript.
-            Featured work: Varve, a local-first design suite I founded and shipped, then clinical-AI product design at minoHealth and OpenCode Harness.
+            Software developer and product engineer — I take complex products from research and Figma to production React and TypeScript.
+            Featured work: Varve, a local-first design suite I created and shipped; Scent Cousin, live in active buildout; clinical-AI product design at minoHealth; and OpenCode Harness.
           </p>
         </header>
 

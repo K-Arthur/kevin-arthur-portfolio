@@ -2,9 +2,9 @@
 title: "Scent Cousin: A Privacy-First Fragrance Companion, Designed and Built Solo"
 publishedAt: "2026-12-01"
 updatedAt: "2026-12-08"
-role: "Designer & Developer"
-duration: "Nov 2026 - Present · Live at scentcousin.com"
-status: "shipped"
+role: "Creator & Software Developer"
+duration: "Nov 2026 - Present · Live in active buildout at scentcousin.com"
+status: "live-buildout"
 industry: "fragrance"
 tools:
   - TypeScript
@@ -16,8 +16,8 @@ heroImage: "/images/case-studies/scent-cousin/catalogue.png"
 heroImageAlt: "Scent Cousin catalogue page: an editorial fragrance listing with a serif headline, warm paper background, and note details laid out like a magazine article"
 cardImage: "/images/case-studies/scent-cousin/scent-cousin-card.png"
 cardImageAlt: "Scent Cousin card artwork: the Kinship Droplets stamp and the Scent Cousin wordmark above the line Find a scent like the one you love, on a warm paper background"
-summary: "Scent Cousin is a privacy-first fragrance companion I designed and built, live at scentcousin.com. It helps people keep track of the fragrances they own, find scents that smell similar for less, plan what to wear, and choose gifts. There are no accounts; the catalogue is public reading, and the wardrobe stays on the person's own device."
-metaDescription: "Design and engineering case study: Scent Cousin, a privacy-first fragrance companion, live at scentcousin.com. A catalogue of more than 139,000 records built from openly licensed data, similarity shown as family bands instead of scores, and a personal wardrobe that never leaves the device."
+summary: "Scent Cousin is a privacy-first fragrance companion I designed and built. Live in active buildout at scentcousin.com: the core catalogue (139,638 records) and architecture are live, while affiliate integrations and product imagery are still being completed. No accounts; the catalogue is public reading, and the wardrobe stays on the device."
+metaDescription: "Case study: Scent Cousin, a privacy-first fragrance companion, live in active buildout at scentcousin.com. The core catalogue (139,638 records) and architecture are live. Affiliate integrations and product imagery are still being completed."
 results:
   - value: "139,638"
     label: "Fragrance records"
@@ -33,7 +33,7 @@ results:
     context: "Designed, built, and tested together. Automated checks guard the catalogue pipeline and the core flows, and the design answers for disagreeing sources, thin records, and missing data instead of padding them out."
 ---
 
-Live at scentcousin.com since December 2026. Solo design and build. No revenue yet, and no user numbers are claimed on this page.
+Live in active buildout at scentcousin.com since December 2026. The core catalogue (139,638 records) and the architecture are live. Affiliate integrations and product imagery are still being completed. Solo design and build. No revenue yet, and no user numbers are claimed on this page.
 
 <ResultsHighlight results={[
   { value: "139,638", label: "Fragrance records", context: "Published catalogue, assembled from openly licensed sources with provenance recorded per record. Scope, not a user number." },
@@ -45,13 +45,13 @@ Live at scentcousin.com since December 2026. Solo design and build. No revenue y
 <CaseStudySummary
   problem="Fragrance is expensive, hard to judge before you buy, and the information about it is scattered across retailer pages, forums, and review sites that mostly exist to sell something. People end up owning bottles they rarely wear, and buying a fragrance as a gift is close to guesswork."
   solution="Scent Cousin is a web companion with a public, editorial catalogue and a private wardrobe. It tracks what you own, suggests what to wear, finds scents that smell similar for less, and guides gift buying. Similarity is shown as family, in bands, not as a score dressed up as fact. Nothing personal leaves the device."
-  role="Designer & Developer, end to end: brand and design system, product design, frontend build, the data pipeline behind the catalogue, and the editorial layer."
-  impact="Live at scentcousin.com. The brand system, the catalogue pipeline, and the core app are built and serving; the published catalogue holds 139,638 records. This page makes no claims about users or revenue; it will be updated when there is evidence worth reporting."
+  role="Creator & Software Developer, end to end: brand and design system, product design, frontend build, the data pipeline behind the catalogue, and the editorial layer."
+  impact="Live in active buildout at scentcousin.com. The core catalogue (139,638 records) and the architecture are live. Affiliate integrations and product imagery are still being completed. This page makes no claims about users or revenue."
 />
 
-Scent Cousin is a fragrance companion I designed and built on my own, and it is live at scentcousin.com. The brand is set, the catalogue pipeline works, the core app is built, and the catalogue is published. What follows is a case study of the work: the problem, the decisions, and the hard parts, written from inside the build rather than polished up after the fact.
+Scent Cousin is a fragrance companion I designed and built on my own. It is live in active buildout at scentcousin.com: the brand is set, the catalogue pipeline works, the core app is built, and the catalogue is published. Affiliate integrations and product imagery are still being completed. What follows is a case study of the work: the problem, the decisions, and the hard parts, written from inside the build rather than polished up after the fact.
 
-> **Current status (Dec 2026)**: Live at scentcousin.com. The brand system, the data pipeline, and the app (Today, Collection, Plan, Finder, Gift, Fit and Scent) are built and serving. The published catalogue stands at 139,638 fragrance records. Shop links carry their disclosure beside them, and the affiliate programmes behind them are in review.
+> **Current status (Dec 2026)**: Live in active buildout at scentcousin.com. The brand system, the data pipeline, and the app (Today, Collection, Plan, Finder, Gift, Fit and Scent) are built and serving. The published catalogue stands at 139,638 fragrance records. Affiliate integrations and product imagery are still being completed. Shop links carry their disclosure beside them, and the affiliate programmes behind them are in review.
 
 ---
 
@@ -200,19 +200,21 @@ The system is token-based, so the catalogue, the app, and the marketing pages dr
 
 ## Current status
 
+**Live in active buildout** at scentcousin.com. The core catalogue (139,638 records) and the architecture are live.
+
 **Live:** the brand and design system; the data pipeline and the published catalogue of 139,638 records; the core app, Today, Collection, Plan, Finder, Gift, and Fit and Scent; shop links with the disclosure pattern beside them; and the legal pages, including the privacy page, which is short because the architecture makes it short.
 
 Build log: the work ships in small, reviewed pull requests across design, data, and build, each checked before it lands.
 
-**Still to do:** the affiliate programmes are in review, and the offers layer grows as they approve; the gift finder gets its next pass against real buying occasions; and the similarity bands get tested against what wearers themselves say, now that the Finder is public.
+**Still being completed:** affiliate integrations (the programmes are in review, and the offers layer grows as they approve) and product imagery. The gift finder gets its next pass against real buying occasions, and the similarity bands get tested against what wearers themselves say, now that the Finder is public.
 
-**Not claimed:** users, traffic, revenue, or results. The product is live, but there is no evidence worth reporting yet, and this page will carry real numbers only when there are some.
+**Not claimed:** users, traffic, revenue, or results. The product is live in active buildout, and this page will carry real numbers only when there are some.
 
 ---
 
 ## What I have not proven yet
 
-Plenty. The product is live, but there is no usage evidence yet, so nothing about how people actually use Scent Cousin is known. The similarity bands are careful judgment applied to the data I have; they have not been measured against how wearers themselves judge two scents, and that comparison is the first thing I want to test now that real people can use the Finder. There is no revenue yet, and no evidence yet that the gift finder helps anyone buy a better gift. The first things I will look at are whether the bands match what wearers say, whether the Today suggestions actually get worn, and whether gift picks land with the people receiving them. Until there is evidence, this page describes a build, not a result.
+Plenty. The product is live in active buildout, but there is no usage evidence yet, so nothing about how people actually use Scent Cousin is known. The similarity bands are careful judgment applied to the data I have; they have not been measured against how wearers themselves judge two scents, and that comparison is the first thing I want to test now that real people can use the Finder. There is no revenue yet, and no evidence yet that the gift finder helps anyone buy a better gift. The first things I will look at are whether the bands match what wearers say, whether the Today suggestions actually get worn, and whether gift picks land with the people receiving them. Until there is evidence, this page describes a build, not a result.
 
 ---
 
@@ -230,6 +232,6 @@ Plenty. The product is live, but there is no usage evidence yet, so nothing abou
 The hardest part of Scent Cousin is not any single screen. It is keeping three kinds of honesty at once: honesty about the data, honesty about how sure the product is, and honesty with the reader about money. I designed those rules and I am building the product that has to live by them.
 </PrincipleCallout>
 
-**Explore the project:** [scentcousin.com](https://scentcousin.com), live now.
+**Explore the project:** [scentcousin.com](https://scentcousin.com), live in active buildout.
 
 **Related work:** [Varve](/case-studies/varve): a local-first design suite, shipped as a public beta. [OpenCode Harness](/case-studies/opencode-harness): a VS Code client where state correctness is the design problem.

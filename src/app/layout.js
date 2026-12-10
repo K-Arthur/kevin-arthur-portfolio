@@ -27,18 +27,18 @@ const siteUrl = getSiteUrl();
 
 export const metadata = {
   title: {
-    default: 'Kevin Arthur | Design Engineer & Product Designer',
+    default: 'Kevin Arthur | Software Developer & Product Engineer',
     template: '%s | Kevin Arthur Design'
   },
-  description: 'Product designer and frontend engineer in Vancouver. I design and build web products end to end: Varve, and OpenCode Harness (13,000+ downloads). Project work now, full-time from January 2027.',
-  keywords: ['Design Engineer', 'Product Designer', 'Frontend Engineer', 'React', 'TypeScript', 'Next.js', 'Vancouver', 'Canada', 'Varve'],
+  description: 'Software developer and product engineer in Vancouver, Canada. I design, build and ship React and TypeScript products: Varve, Scent Cousin and OpenCode Harness (13,000+ downloads).',
+  keywords: ['Software Developer', 'Product Engineer', 'Full-Stack', 'Frontend Engineer', 'React', 'TypeScript', 'Next.js', 'Vancouver', 'Canada', 'Varve', 'Scent Cousin'],
   metadataBase: new URL(siteUrl),
   alternates: {
     canonical: './',
   },
   openGraph: {
-    title: 'Kevin Arthur | Design Engineer & Product Designer',
-    description: 'Product designer and frontend engineer in Vancouver. I design and build web products end to end: Varve, and OpenCode Harness (13,000+ downloads). Project work now, full-time from January 2027.',
+    title: 'Kevin Arthur | Software Developer & Product Engineer',
+    description: 'Software developer and product engineer in Vancouver, Canada. I design, build and ship React and TypeScript products: Varve, Scent Cousin and OpenCode Harness (13,000+ downloads).',
     url: '/',
     siteName: 'Kevin Arthur Design',
     locale: 'en_US',
@@ -48,7 +48,7 @@ export const metadata = {
         url: '/images/og-default.png',
         width: 1200,
         height: 630,
-        alt: 'Kevin Arthur — Design Engineer and Product Designer. I design product interfaces and ship them in code.',
+        alt: 'Kevin Arthur — Software Developer and Product Engineer. I design product interfaces and ship them in code.',
       },
     ],
   },
@@ -64,9 +64,9 @@ export const metadata = {
     },
   },
   twitter: {
-    title: 'Kevin Arthur | Design Engineer & Product Designer',
+    title: 'Kevin Arthur | Software Developer & Product Engineer',
     card: 'summary_large_image',
-    description: 'I design product interfaces and ship them in code. Vancouver, Canada.',
+    description: 'Software developer and product engineer in Vancouver, Canada. I build React and TypeScript products end to end.',
     images: ['/images/og-default.png'],
   },
 };

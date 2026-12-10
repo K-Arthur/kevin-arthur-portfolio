@@ -38,6 +38,13 @@ export function FeaturedProjects({ posts = [], titleAs: TitleTag = 'h2', priorit
                                             </span>
                                         </div>
                                     )}
+                                    {post.status === 'live-buildout' && (
+                                        <div className="absolute top-4 right-4 md:top-6 md:right-6 z-20">
+                                            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 rounded-full shadow-sm">
+                                                Live · in buildout
+                                            </span>
+                                        </div>
+                                    )}
 
                                     {tileImage ? (
                                         <div className="relative w-full aspect-[16/10] overflow-hidden rounded-xl md:rounded-3xl">

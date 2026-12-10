@@ -14,14 +14,14 @@ import PageBackdrop from '@/components/PageBackdrop';
 export const dynamic = 'force-static';
 
 export const metadata = {
-  title: { absolute: 'About Kevin Arthur | Design Engineer & Product Designer in Vancouver' },
-  description: "Design engineer and product designer in Vancouver. Kevin Arthur's path from clinical-AI product design at minoHealth AI Labs in Accra to founding Varve, a local-first design suite.",
+  title: { absolute: 'About Kevin Arthur | Software Developer & Product Engineer in Vancouver' },
+  description: "Software developer and product engineer in Vancouver, Canada. From clinical-AI product design at minoHealth AI Labs to creating Varve, and Scent Cousin, live in active buildout.",
   alternates: {
     canonical: '/about',
   },
   openGraph: {
-    title: 'About Kevin Arthur | Design Engineer & Product Designer in Vancouver',
-    description: 'From clinical-AI product design at minoHealth AI Labs to founding Varve, a local-first design suite. Design and production code, side by side.',
+    title: 'About Kevin Arthur | Software Developer & Product Engineer in Vancouver',
+    description: 'From clinical-AI product design at minoHealth AI Labs to creating Varve and Scent Cousin. Software and production code, side by side. Vancouver, Canada.',
   },
 };
 
@@ -55,7 +55,7 @@ export default function AboutPage() {
             <div className="lg:col-span-2 space-y-6 sm:space-y-8">
               <div>
                 <p className="text-xs sm:text-sm font-medium tracking-wide text-muted-enhanced mb-4">
-                  Design Engineer · Product Designer · Frontend (React, TypeScript, Next.js)
+                  Software Developer · Product Engineer · Full-stack and frontend (React, TypeScript, Next.js)
                 </p>
                 <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground mb-6">
                   {personalInfo.heroTitle1}
@@ -79,7 +79,7 @@ export default function AboutPage() {
                   <div className="relative h-full w-full overflow-hidden rounded-2xl">
                     <Image
                       src="/images/profile-image.jpg"
-                      alt="Kevin Arthur, Design Engineer and Product Designer based in Vancouver, Canada"
+                      alt="Kevin Arthur, software developer and product engineer based in Vancouver, Canada"
                       fill
                       className="object-cover object-top lg:object-center"
                       priority
@@ -98,7 +98,7 @@ export default function AboutPage() {
         <Section>
           <SectionTitle icon={<FaBrain />}>Expertise Areas</SectionTitle>
           <p className="text-muted-foreground mb-6 sm:mb-10 max-w-2xl leading-relaxed text-sm sm:text-base">
-            Design engineering first, then the product-design work that feeds it.
+            Full-stack and frontend engineering first, with the product-design work that shapes what gets built.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 items-stretch">
             {expertiseAreas.map((area, index) => (
@@ -181,7 +181,7 @@ export default function AboutPage() {
           <div className="text-center py-10 sm:py-16 card-enhanced rounded-2xl bg-gradient-to-br from-primary/5 via-card/40 to-secondary/5 px-4 sm:px-6">
             <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-3 sm:mb-4">Get in touch</h2>
             <p className="text-muted-foreground mb-6 sm:mb-8 max-w-xl mx-auto leading-relaxed text-sm sm:text-base">
-              Open to design engineer and frontend roles.
+              Open to software developer, full-stack and frontend roles.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Link

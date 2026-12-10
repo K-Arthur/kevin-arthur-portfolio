@@ -20,6 +20,7 @@ const CaseStudyList = ({ posts }) => {
         const cardAlt = cardImage ? (cardImageAlt || title) : title;
         const isConcept = status === 'concept';
         const isInProgress = status === 'in-progress';
+        const isLiveBuildout = status === 'live-buildout';
         const primaryMetric = results?.[0];
         const secondaryMetrics = results?.slice(1, 3);
         
@@ -62,6 +63,12 @@ const CaseStudyList = ({ posts }) => {
                               <FaHammer className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
                               <span className="hidden sm:inline">In Development</span>
                               <span className="sm:hidden">In Dev</span>
+                            </span>
+                          ) : isLiveBuildout ? (
+                            <span className="inline-flex items-center gap-1 px-2 py-1 sm:px-3 sm:py-1.5 text-xs font-semibold bg-emerald-500/90 text-emerald-950 rounded-full backdrop-blur-sm shadow-sm">
+                              <FaRocket className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
+                              <span className="hidden sm:inline">Live · in buildout</span>
+                              <span className="sm:hidden">Live</span>
                             </span>
                           ) : (
                             <span className="inline-flex items-center gap-1 px-2 py-1 sm:px-3 sm:py-1.5 text-xs font-semibold bg-emerald-500/90 text-emerald-950 rounded-full backdrop-blur-sm shadow-sm">
