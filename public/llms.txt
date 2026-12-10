@@ -1,6 +1,6 @@
 # Kevin Arthur
 
-Kevin Arthur is a software developer and product engineer based in Vancouver, Canada. He designs, builds, and ships products in React and TypeScript. He is available for project work now, and for full-time roles from January 2027.
+Kevin Arthur is a software developer and product engineer based in Vancouver, Canada. He designs, builds, and ships products in React and TypeScript.
 
 ## Products
 

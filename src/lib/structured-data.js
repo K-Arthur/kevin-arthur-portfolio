@@ -211,10 +211,6 @@ export const workingWithMeFaq = [
         answer: 'I am based in Vancouver, BC, Canada.',
     },
     {
-        question: 'When are you available?',
-        answer: 'I am available for project and contract work now, and for full-time roles from January 2027.',
-    },
-    {
         question: 'What do you build?',
         answer: 'I build production software, mainly React, TypeScript, and Next.js, and I design the interface when the product needs it. My own products are the proof: Varve, a free local-first design suite, source-available (FSL-1.1-MIT), public beta v0.6.0; Scent Cousin, a fragrance companion live in active buildout with a 139,638-record catalogue; and OpenCode Harness, a VS Code client with 13,000+ downloads.',
     },

@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 
 export const metadata = {
   title: { absolute: 'Contact Kevin Arthur | Software Developer & Product Engineer' },
-  description: 'Contact Kevin Arthur in Vancouver about software developer, full-stack, frontend and product engineering roles or project work. Available for project work now, full-time from January 2027.',
+  description: 'Contact Kevin Arthur in Vancouver about software developer, full-stack, frontend and product engineering roles or project work.',
   alternates: {
     canonical: '/contact',
   },
