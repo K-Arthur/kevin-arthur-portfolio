@@ -1,13 +1,14 @@
 {
   "contact": [
     "Vancouver, BC, Canada",
+    "Open to remote roles",
     "+1 672-380-2593",
     "hello@kevinarthur.design",
     "kevinarthur.design",
     "github.com/K-Arthur",
     "linkedin.com/in/kevinoarthur"
   ],
-  "earlierExperience": "Accra, Ghana, 2019 - 2022: Graphic & Brand Designer, LeadMonger; Digital Marketing & Communication Manager, Muna Kalati; UI/UX Design Intern, Charles Technology Africa; Clinical Data Coordinator, HealthLink (kept data error rates below 0.3% across 200,000+ medical records).",
+  "earlierExperience": "Accra, Ghana, 2019 - 2022: Graphic & Brand Designer, LeadMonger; Digital Marketing & Communication Manager, Muna Kalati; UI/UX Design Intern, Charles Technology Africa; Clinical Data Coordinator, HealthLink (kept data error rates below 0.3% across 100,000+ medical records).",
   "education": [
     {
       "meta": "Fairleigh Dickinson University, Vancouver, BC | Expected Dec 2026",
@@ -21,51 +22,53 @@
   "experience": [
     {
       "bullets": [
-        "Design and build the React and TypeScript editor: six task workspaces (Design, Print, Draw, Photo, Motion, Email) on one shared document model, with dockable panels, layers, a properties inspector and a motion timeline, in a Tauri desktop shell on a Rust rendering engine that also compiles to WebAssembly.",
-        "Own the design system (@varve/ui): design tokens, accessible components that follow WAI-ARIA APG patterns, and an icon system, documented in Storybook and kept consistent by automated token, spacing and sizing audits in CI.",
-        "Built on-device AI editing (Generative Edit fill and remove, SAM2 object selection) that runs locally with no API keys, credits or Varve AI server; generative edits are marked in the layers panel and declared in exported file metadata.",
-        "Own architecture, CI and releases end to end: CI runs 1,903 browser test cases on every change, and releases ship with SHA-256 checksums, SBOMs and build provenance."
+        "Designed and built Varve, a free, source-available (FSL-1.1-MIT), local-first design suite for Linux, macOS and Windows: a React/TypeScript editor on a Rust rendering engine that also compiles to WebAssembly, in a Tauri desktop shell. Public beta v0.6.0 released Nov 3, 2026.",
+        "Built six task workspaces (Design, Print, Draw, Photo, Motion, Email) on one shared document model, with dockable panels, layers, a properties inspector and a motion timeline; React and CSS code export from the live selection.",
+        "Own the @varve/ui design system: W3C DTCG design tokens, accessible components that follow WAI-ARIA APG patterns, and Storybook, kept consistent by automated token, spacing and sizing audits in CI.",
+        "Own architecture, CI and releases end to end: CI runs 1,903 browser test cases (as of v0.5.0), and releases ship with SHA-256 checksums, SBOMs and build provenance.",
+        "Built on-device AI editing (generative fill and remove, object selection) that runs locally with no API keys or hosted inference service."
       ],
-      "intro": "Founded and ship Varve, a free, source-available (FSL-1.1-MIT), local-first design suite for vector, layout, typography, motion, prototyping and print; public beta v0.5.0 shipped October 2026 and v0.6.0 in November 2026, for Linux, macOS and Windows, with no account or subscription required.",
       "meta": "varve.studio | Vancouver, BC | Jun 2026 - Present",
-      "role": "Design Engineer & Founder, Varve"
+      "role": "Creator & Software Developer, Varve (own product, self-employed)"
     },
     {
       "bullets": [
-        "Designed and built Scent Cousin, a privacy-first fragrance companion on the web, live at scentcousin.com: a public, editorial catalogue, a personal wardrobe that stays on the user's device, and similarity shown as family bands (Close cousin, near cousin, distant cousin) rather than scores. No accounts, and the app itself carries no analytics.",
-        "Built the catalogue pipeline behind it: openly licensed sources normalized into one schema with provenance recorded field by field, so any claim on a page can be traced back; the published catalogue stands at 139,638 records.",
-        "Shipped the whole product solo: brand and design system, the app (Today, Collection, Plan, Finder, Gift), shop links with their disclosure beside them, and the legal and privacy pages."
+        "Designed and built Scent Cousin, a privacy-first fragrance companion, live at scentcousin.com: a public editorial catalogue, plus a personal wardrobe that stays on the user's device. No accounts, and the app itself carries no analytics.",
+        "Built the catalogue pipeline: openly licensed sources normalized into one schema with provenance recorded field by field, so any claim on a page can be traced back. The published catalogue stands at 139,638 records (148 hand-checked scents plus 139,490 imported records).",
+        "Shipped the product solo in TypeScript, Astro and React: Today, Collection, Plan, Finder, Gift and Fit screens; similarity shown as \"close, near or distant cousin\" bands with reasons instead of a score; shop links with the commission disclosure beside them; and accessibility checks (axe-core, Playwright, Lighthouse CI) as release gates.",
+        "Just launched: no user, traffic or revenue figures to report yet."
       ],
-      "meta": "scentcousin.com | Vancouver, BC | Nov 2026 - Present | Live",
-      "role": "Founder, Designer & Developer, Scent Cousin"
+      "meta": "scentcousin.com | Vancouver, BC | Nov 2026 - Present",
+      "role": "Creator & Software Developer, Scent Cousin (own product, self-employed)"
     },
     {
       "bullets": [
-        "Owned end-to-end UX and UI for Moremi AI, a clinical-AI product, from discovery (23 clinician interviews, 15 contextual inquiries) to developer-ready Figma handoff and a React-based design system, in two-week sprints with ML and engineering.",
-        "Turned complex model outputs into clear, data-dense dashboards across 8+ shipped features, and ran the usability testing programme behind them (12 providers), redesigning the flows that tested worst and re-testing the fixes; the beta programme (47 clinicians) rated the product NPS 72.",
-        "Led design of Moremi Collaborate, with design tokens mapped directly to the Next.js and TypeScript build, so design decisions and the shipped interface stayed in step; peer review and shared components across the Moremi products. Worked in Angular for about a year alongside React."
+        "Owned end-to-end UX and UI for Moremi AI, a clinical-AI product: 23 clinician interviews and 15 contextual inquiries (Accra, Lagos, Nairobi) through developer-ready Figma handoff and a React-based design system, in two-week sprints with ML and engineering.",
+        "Turned complex model outputs into clear, data-dense dashboards that clinicians could use on phones and desktops.",
+        "Led design of Moremi Collaborate, with design tokens mapped directly to the Next.js and TypeScript build so design and the shipped interface stayed in step. Worked in Angular for about a year alongside React."
       ],
       "meta": "Accra, Ghana | Nov 2023 - May 2025",
       "role": "Product Designer, minoHealth AI Labs"
     },
     {
       "bullets": [
-        "Delivered 20+ client websites and digital products: scoping, design systems and reusable templates, and design QA through release, working directly with clients and their engineers.",
-        "Redesigns guided by GA4 analytics and A/B testing; built a modular Figma component library that five agencies adopted for their own client work."
+        "Delivered 20+ client websites and digital products: scoping, design systems, reusable templates and design QA through release, working directly with clients and their engineers.",
+        "Built a modular Figma component library that five agencies adopted for their own client work."
       ],
       "meta": "Self-employed, part-time | Apr 2018 - Present",
       "role": "Freelance Web & Product Designer"
     }
   ],
-  "headline": "Product Designer & Frontend Engineer | Accessible Design Systems, Full-Stack Development and Automation | Figma, React & Rust",
+  "headline": "Software Developer & Product Engineer (React, TypeScript, Rust)",
   "name": "Kevin Arthur",
   "projects": [
     {
       "bullets": [
-        "Open-source GUI client for the opencode coding agent: multi-tab sessions, side-by-side diff review, checkpoint rollback and cost tracking over a server-sent-event integration with deduplication and reconnect handling. More than 13,000 downloads on Open VSX."
+        "GUI client for the opencode coding agent: multi-tab sessions (5 concurrent streams, 20 tabs, 50 stored sessions by default), side-by-side diff review, checkpoint rollback and cost tracking over a server-sent-event integration with deduplication and reconnect handling. 13,000+ downloads on Open VSX; 6,000+ automated tests.",
+        "Rebuilt the UI state so it re-derives from live state on every change, which fixed a class of stale-state bugs."
       ],
-      "meta": "TypeScript, VS Code API | May 2026 - Present | github.com/K-Arthur/opencode-harness",
-      "role": "OpenCode Harness, VS Code extension"
+      "meta": "TypeScript, VS Code Extension API | May 2026 - Present | github.com/K-Arthur/opencode-harness",
+      "role": "OpenCode Harness, VS Code extension (open source, MIT)"
     },
     {
       "bullets": [
@@ -77,21 +80,29 @@
   ],
   "skills": [
     {
-      "label": "Frontend",
-      "text": "TypeScript, JavaScript, React, Next.js, React Native and Expo, Tailwind CSS, HTML, CSS, Angular (about 1 year at minoHealth)"
+      "label": "Languages and frontend",
+      "text": "TypeScript, JavaScript, React, Next.js, Astro, React Native / Expo, HTML, CSS, Tailwind CSS; Angular (about 1 year, at minoHealth)"
     },
     {
-      "label": "Design",
-      "text": "Product and interaction design, design systems and design tokens (W3C DTCG), shared component libraries, Storybook, Figma, accessibility (WCAG 2.2, WAI-ARIA APG patterns), UX research and usability testing, user flows and information architecture, data-dense dashboards"
+      "label": "Backend and data",
+      "text": "Node.js, Python, REST APIs and webhooks, server-sent events, PostgreSQL, Prisma, Supabase, Stripe payments, job queues"
     },
     {
-      "label": "Backend and services",
-      "text": "Node.js, REST APIs and webhooks, server-sent events, PostgreSQL, Prisma, Supabase, Python, Stripe payments, job queues"
+      "label": "Systems and desktop",
+      "text": "Rust and WebAssembly (AI-assisted), Tauri 2, VS Code Extension API"
     },
     {
-      "label": "Delivery and automation",
-      "text": "GitHub Actions CI, automated design audits (tokens, spacing, sizing) and test suites (Vitest, Playwright), Vercel, Tauri 2 and Rust (AI-assisted), Git and GitHub; daily AI-assisted development (Claude Code, Cursor, Codex) with my own review and testing"
+      "label": "Testing and delivery",
+      "text": "Vitest, Playwright (including visual regression), axe-core, Storybook, GitHub Actions CI/CD, Git"
+    },
+    {
+      "label": "Design systems and accessibility",
+      "text": "W3C design tokens (DTCG), WAI-ARIA APG patterns, WCAG 2.2, Figma"
+    },
+    {
+      "label": "Working method",
+      "text": "Claude Code, Cursor and Codex for drafting, with my own code review and tests on every change"
     }
   ],
-  "summary": "Product designer and design engineer who designs interfaces and builds them in React and TypeScript, with the backend, automation and services work to ship a product whole. I founded Varve, a local-first design suite now in public beta (v0.6.0, November 2026), and Scent Cousin, a privacy-first fragrance companion now live at scentcousin.com, alongside it. Before that I spent 18 months as Product Designer at minoHealth AI Labs, turning clinical-AI model outputs into clear, data-dense dashboards, and I have done freelance web and product design since 2018. I direct AI coding assistants daily and review and test every change myself. MSc Applied Computer Science at FDU Vancouver, completing December 2026. Available full-time from January 2027."
+  "summary": "Software developer and product engineer who designs, builds and ships production React and TypeScript software. I created and ship Varve, a local-first design suite (React/TypeScript editor on a Rust/WebAssembly engine, public beta v0.6.0), and Scent Cousin, a privacy-first fragrance catalogue and wardrobe app that is live with 139,638 catalogue records. I also built OpenCode Harness, an open-source VS Code extension with 13,000+ downloads on Open VSX. Earlier, 18 months as Product Designer on a clinical-AI product at minoHealth AI Labs. I use AI coding assistants daily and review and test every change myself. MSc Applied Computer Science (FDU Vancouver), completing December 2026."
 }
