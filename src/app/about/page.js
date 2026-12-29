@@ -36,7 +36,7 @@ function Section({ children, reveal = true }) {
 function SectionTitle({ icon, children }) {
   return (
     <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-6 sm:mb-8 flex items-center gap-3 sm:gap-4">
-      <span className="text-primary shrink-0">{icon}</span>
+      <span className="text-primary shrink-0" aria-hidden="true">{icon}</span>
       <span className="min-w-0">{children}</span>
     </h2>
   );
@@ -49,14 +49,11 @@ export default function AboutPage() {
   return (
     <div className="relative min-h-screen">
       <PageBackdrop />
-      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12 sm:space-y-16">
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10 sm:space-y-12">
         <Section reveal={false}>
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 sm:gap-16 items-center">
             <div className="lg:col-span-2 space-y-6 sm:space-y-8">
               <div>
-                <p className="text-xs sm:text-sm font-medium tracking-wide text-muted-enhanced mb-4">
-                  Software Developer & Product Engineer · React, TypeScript, Next.js
-                </p>
                 <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground mb-6">
                   {personalInfo.heroTitle1}
                   {personalInfo.heroTitle2 ? (
@@ -91,15 +88,15 @@ export default function AboutPage() {
         <RecognitionSection />
 
         <Section>
-          <SectionTitle icon={<FaBrain />}>Expertise Areas</SectionTitle>
-          <p className="text-muted-foreground mb-6 sm:mb-10 max-w-2xl leading-relaxed text-sm sm:text-base">
+          <SectionTitle icon={<FaBrain />}>Expertise areas</SectionTitle>
+          <p className="text-foreground/75 mb-6 max-w-2xl leading-relaxed text-sm sm:text-base">
             React, TypeScript, product design, and clinical-AI interfaces.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 items-stretch">
             {expertiseAreas.map((area, index) => (
               <div key={index} className="h-full min-h-0 p-6 md:p-8 bg-card/40 border border-border rounded-2xl backdrop-blur-sm flex flex-col">
                 <h3 className="text-xl font-bold text-foreground mb-3">{area.title}</h3>
-                <p className="text-muted-foreground text-sm leading-relaxed flex-1">
+                <p className="text-foreground/75 text-sm leading-relaxed flex-1">
                   {area.description}
                 </p>
                 {area.caseStudyId && (
@@ -107,7 +104,7 @@ export default function AboutPage() {
                     href={`/case-studies/${area.caseStudyId}`}
                     className="inline-flex items-center gap-2 mt-4 min-h-[44px] py-2 text-primary font-semibold text-sm hover:text-primary/80 focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-md transition-colors"
                   >
-                    View case study
+                    View the {area.title} case study
                     <FaArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 )}
@@ -117,7 +114,7 @@ export default function AboutPage() {
         </Section>
 
         <Section>
-          <SectionTitle icon={<FaBriefcase />}>Career Highlights</SectionTitle>
+          <SectionTitle icon={<FaBriefcase />}>Career highlights</SectionTitle>
           <div className="space-y-6">
             {featuredJobs.map((job, index) => (
               <article
@@ -127,9 +124,9 @@ export default function AboutPage() {
                 <p className="inline-block py-1 px-3 rounded-full bg-primary/10 border border-primary/30 text-primary text-xs font-mono font-semibold tracking-wider mb-3">
                   {job.period}
                 </p>
-                <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-foreground mb-1">{job.role}</h3>
+                <h3 className="text-lg sm:text-xl md:text-2xl font-bold text-foreground mb-1">{job.company}</h3>
                 <p className="text-primary font-medium text-base sm:text-lg mb-3 sm:mb-4">
-                  {job.company}
+                  {job.role}
                   <span className="text-muted-foreground/40 text-sm"> · </span>
                   <span className="text-muted-foreground text-sm font-normal">{job.location}</span>
                 </p>
@@ -139,7 +136,7 @@ export default function AboutPage() {
                 {job.highlights && job.highlights.length > 0 && (
                   <ul className="space-y-2">
                     {job.highlights.map((h, i) => (
-                      <li key={i} className="text-sm text-muted-foreground/90 flex items-start gap-2">
+                      <li key={i} className="text-sm text-foreground/75 flex items-start gap-2">
                         <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary/40 shrink-0" />
                         <span>{h}</span>
                       </li>
@@ -149,7 +146,7 @@ export default function AboutPage() {
               </article>
             ))}
             {internship && (
-              <p className="text-sm text-muted-foreground px-1">
+              <p className="text-sm text-foreground/75 px-1">
                 {internship.role}, {internship.company} ({internship.period})
               </p>
             )}
@@ -173,10 +170,10 @@ export default function AboutPage() {
         </Section>
 
         <Section>
-          <div className="text-center py-10 sm:py-16 card-enhanced rounded-2xl bg-gradient-to-br from-primary/5 via-card/40 to-secondary/5 px-4 sm:px-6">
-            <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-3 sm:mb-4">Get in touch</h2>
-            <p className="text-muted-foreground mb-6 sm:mb-8 max-w-xl mx-auto leading-relaxed text-sm sm:text-base">
-              Open to software developer, full-stack and frontend roles.
+          <div className="text-center py-8 sm:py-10 card-enhanced rounded-2xl bg-card border border-border px-4 sm:px-6">
+            <h2 className="text-2xl sm:text-3xl font-bold text-foreground mb-3">Get in touch</h2>
+            <p className="text-foreground/75 mb-6 max-w-xl mx-auto leading-relaxed text-sm sm:text-base">
+              Tell me about the role or the project.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <Link
