@@ -32,7 +32,7 @@ export function FeaturedProjects({ posts = [], titleAs: TitleTag = 'h2', priorit
                                     {/* Status Badge */}
                                     {post.status === 'in-progress' && (
                                         <div className="absolute top-4 right-4 md:top-6 md:right-6 z-20">
-                                            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium bg-sky-100 dark:bg-sky-950 text-sky-600 dark:text-sky-400 border border-sky-500/20 rounded-full shadow-sm">
+                                            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-500/20 rounded-full shadow-sm">
                                                 <FaHammer className="w-3.5 h-3.5" />
                                                 In Development
                                             </span>
