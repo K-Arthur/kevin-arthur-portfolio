@@ -5,9 +5,9 @@ import CaseStudySummary from '@/components/case-studies/CaseStudySummary';
 
 const RESULTS = [
   {
-    value: 'Ask first',
-    label: 'Before files or sends',
-    context: 'Policy can allow, deny, or park an action for a person to decide.',
+    value: 'Policy',
+    label: 'Allow, deny, or park',
+    context: 'Every action goes through a check before files change or anything is sent.',
   },
   {
     value: 'Local',

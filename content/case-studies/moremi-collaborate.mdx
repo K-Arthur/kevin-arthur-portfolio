@@ -1,5 +1,12 @@
 ---
 title: 'Moremi Collaborate: Clinical Peer Review and a Shared Design System'
+cardTitle: 'Moremi Collaborate: clinical peer review'
+cardSummary: 'I designed project-based case review, peer review, and a shared component system on the Moremi stack.'
+cardMeta: '3-month project'
+cardHighlight:
+  kind: status
+  value: 'Shipped'
+  label: 'Product design'
 publishedAt: '2025-06-30'
 updatedAt: '2026-10-10'
 role: 'Product Designer'
@@ -13,7 +20,7 @@ tools:
   - UserTesting
 heroImage: '/images/case-studies/moremi/collaborate-reports.webp'
 heroImageAlt: 'Moremi Collaborate reports grid: chest, dental, and skeletal x-rays with draft, in-review, and completed states'
-summary: 'I designed Moremi Collaborate — project-based case review, peer review, and a shared component system on minoHealth’s clinical-AI stack.'
+summary: 'I designed Moremi Collaborate, project-based case review, peer review, and a shared component system on minoHealth’s clinical-AI stack.'
 metaDescription: 'Product design case study: Moremi Collaborate at minoHealth. Project-based case review, peer review, and a modular design system.'
 results:
   - value: "40%"
@@ -37,11 +44,11 @@ results:
 <CaseStudySummary 
   problem="Clinicians were splitting chat, file sharing, and case review across separate tools, and each new feature meant redesigning from scratch."
   solution="I designed a project-based collaboration surface on the existing Moremi chat stack, plus a modular design system so review, sharing, and reporting reuse the same patterns."
-  role="Product Designer — platform UX and the underlying component system."
+  role="Product Designer, platform UX and the underlying component system."
   impact="Shipped the collaboration layer: project folders, sharing, centralized reports, and a peer-review path."
 />
 
-Moremi Collaborate sits on [minoHealth](https://www.minohealth.ai)’s clinical-AI stack — the same product family as the [core Moremi AI platform](/case-studies/moremi-ai-multimodal-medical-platform). I designed the collaboration layer: project folders for cases, sharing, centralized reports, and a peer-review path.
+Moremi Collaborate sits on [minoHealth](https://www.minohealth.ai)’s clinical-AI stack, the same product family as the [core Moremi AI platform](/case-studies/moremi-ai-multimodal-medical-platform). I designed the collaboration layer: project folders for cases, sharing, centralized reports, and a peer-review path.
 
 ---
 
@@ -49,7 +56,7 @@ Moremi Collaborate sits on [minoHealth](https://www.minohealth.ai)’s clinical-
 
 The existing AI chat was useful and fragmented:
 - Clinicians used multiple tools for remote collaboration
-- Each new feature meant redesigning from scratch — no systematic component reuse
+- Each new feature meant redesigning from scratch, no systematic component reuse
 - Design-to-dev handoff left too much room for UI bugs
 - No clear path to monetization beyond the core diagnostic tool
 
@@ -67,12 +74,12 @@ The design question: unify chat, file sharing, and AI-generated reports without 
 
 ### 1. Modular Design System Architecture
 
-Built a component library that treats medical workflows as **composable patterns**. A "Review Card" component works identically in case review, peer feedback, and report management — reducing design time from days to hours.
+Built a component library that treats medical workflows as **composable patterns**. A "Review Card" component works identically in case review, peer feedback, and report management, reducing design time from days to hours.
 
 **Three-tier system architecture:**
-1. **Project Dashboard** — central hub for managing ongoing medical cases
-2. **Collaboration Workspace** — real-time communication and file sharing
-3. **AI Analysis Suite** — intelligent insights and automated reporting
+1. **Project Dashboard**: central hub for managing ongoing medical cases
+2. **Collaboration Workspace**: real-time communication and file sharing
+3. **AI Analysis Suite**: intelligent insights and automated reporting
 
 **Engineering alignment:**
 - **Design tokens** translated directly to the Next.js/TypeScript implementation
@@ -89,21 +96,21 @@ Research across 25+ healthcare professionals (radiologists, GPs, hospital admini
 
 This informed four key interface decisions:
 
-**Project-Based Organization** — grouped related chat sessions, reports, and imaging under project folders, keeping medical cases organized and accessible.
+**Project-Based Organization**: grouped related chat sessions, reports, and imaging under project folders, keeping medical cases organized and accessible.
 
 ![Moremi Collaborate reports grid of imaging studies with workflow status chips](/images/case-studies/moremi/collaborate-reports.webp)
-*Reports grid used as the project dashboard stand-in. The original project-list screenshot was all lorem ipsum titles — no non-placeholder frame exists in the repo.*
+*Reports grid used as the project dashboard stand-in. The original project-list screenshot was all lorem ipsum titles, no non-placeholder frame exists in the repo.*
 
 <WorkflowDemo />
 
-**Seamless Sharing Architecture** — effortless sharing of individual sessions or entire projects with granular permission controls and secure collaboration links.
+**Seamless Sharing Architecture**: effortless sharing of individual sessions or entire projects with granular permission controls and secure collaboration links.
 
 ![Team Collaboration Interface](https://res.cloudinary.com/dov1tv077/image/upload/v1768696819/Add_Members_1_wdt4se.png)
 *Team collaboration interface with project sharing, member management, and secure access controls.*
 
-**Centralized Report Management** — all AI-generated medical reports consolidated in one location per project, eliminating the need to search through chat histories.
+**Centralized Report Management**: all AI-generated medical reports consolidated in one location per project, eliminating the need to search through chat histories.
 
-![Desktop report flow with the imaging pane and findings — placeholder report copy cropped out](/images/case-studies/moremi/report-generation.webp)
+![Desktop report flow with the imaging pane and findings, placeholder report copy cropped out](/images/case-studies/moremi/report-generation.webp)
 *Report generation on the imaging pane. The original full-width screenshot had lorem ipsum in the report panel.*
 
 ![Version History Tracking](https://res.cloudinary.com/dov1tv077/image/upload/v1768696835/Version_history_eyfp4h.png)
@@ -115,7 +122,7 @@ Designed a structured review system that turns medical expertise into a revenue 
 
 - **Review request system** for quality assurance and second opinions
 - **Approved reviewer program** with application and certification process
-- **Compensation features** for expert reviewers — creating a sustainable marketplace
+- **Compensation features** for expert reviewers, creating a sustainable marketplace
 
 ![Review Assignment System](https://res.cloudinary.com/dov1tv077/image/upload/v1768696815/Review_Request_dsqo4a.png)
 *Streamlined reviewer assignment with specialist profiles, availability tracking, and automated notifications.*
@@ -130,7 +137,7 @@ Designed a structured review system that turns medical expertise into a revenue 
 ## What shipped
 
 ![Medical cases grid of x-rays with draft, in-review, and completed states](/images/case-studies/moremi/collaborate-reports.webp)
-*Imaging grid with workflow states. Card titles in the source file still read “Report Name” — flagged in the PR; no clean alternative in the repo.*
+*Imaging grid with workflow states. Card titles in the source file still read “Report Name”, flagged in the PR; no clean alternative in the repo.*
 
 ### Business Impact
 - Peer-review marketplace as a designed monetization path
@@ -148,4 +155,4 @@ The component library established during this project now powers the entire Mino
 2. **Monetization through expertise:** The reviewer marketplace was designed so peer review could become a product path, not only a cost.
 3. **Integrate, don't replace:** Extend the existing AI chat rather than forcing a new tool.
 
-**Related work:** [Moremi AI](/case-studies/moremi-ai-multimodal-medical-platform) — the clinical platform this collaboration layer sits on. [Varve](/case-studies/varve) — design systems that ship as production code.
+**Related work:** [Moremi AI](/case-studies/moremi-ai-multimodal-medical-platform), the clinical platform this collaboration layer sits on. [Varve](/case-studies/varve), design systems that ship as production code.

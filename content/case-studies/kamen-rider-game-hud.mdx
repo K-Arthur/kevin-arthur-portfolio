@@ -13,7 +13,7 @@ tools:
   - After Effects
 heroImage: "/images/case-studies/kamen-rider/main-menu-press-start.webp"
 heroImageAlt: "Main menu from a tokusatsu-inspired game UI: Press Start on a neon tech-organic title screen"
-summary: "A two-week concept: a tokusatsu-inspired HUD that stays loud without burying health, energy, or combo state. Contrast, cognitive load, and reduce-motion are designed in — not bolted on."
+summary: "A two-week concept: a tokusatsu-inspired HUD that stays loud without burying health, energy, or combo state. Contrast, cognitive load, and reduce-motion are designed in, not bolted on."
 metaDescription: "Concept game-UI study: a Kamen Rider–inspired HUD with WCAG AA contrast, cognitive-load rules, and reduce-motion fallbacks. Personal work, not a shipped title."
 results:
   - value: "4.5:1"
@@ -40,7 +40,7 @@ results:
   impact="Achieved a minimum 4.5:1 contrast ratio for WCAG AA compliance, built reduce-motion support into every interaction, and delivered 7 key screens from concept to high-fidelity in 2 weeks."
 />
 
-A two-week personal concept. The brief I set: a HUD that feels as loud as a Rider Kick and still reads when the player has no time to think. Same problem as any dense interface — games, clinical tools, editor chrome.
+A two-week personal concept. The brief I set: a HUD that feels as loud as a Rider Kick and still reads when the player has no time to think. Same problem as any dense interface, games, clinical tools, editor chrome.
 
 *Unofficial fan concept. No affiliation with Toei Company or BANDAI. The screens show © BANDAI.*
 
@@ -48,7 +48,7 @@ A two-week personal concept. The brief I set: a HUD that feels as loud as a Ride
 
 ## The Paradox
 
-Tokusatsu (Kamen Rider, Super Sentai, Ultraman) is defined by **sensory overload**: explosions, glowing effects, rapid transformations. Fans love it. But in a game, that same energy can kill the player — if the health bar is obscured by a glitch effect, the player dies. If the combo meter is too subtle, they lose momentum.
+Tokusatsu (Kamen Rider, Super Sentai, Ultraman) is defined by **sensory overload**: explosions, glowing effects, rapid transformations. Fans love it. But in a game, that same energy can kill the player, if the health bar is obscured by a glitch effect, the player dies. If the combo meter is too subtle, they lose momentum.
 
 > *"Every UI element in active combat is competing for the same 200ms of player attention. You have to earn the right to be loud."*
 
@@ -60,7 +60,7 @@ Tokusatsu (Kamen Rider, Super Sentai, Ultraman) is defined by **sensory overload
 
 ### 1. Color System: Neon-Tech on Void Black
 
-Intentionally limited but high-impact palette — every color has a functional job.
+Intentionally limited but high-impact palette, every color has a functional job.
 
 <ColorPaletteExplorer />
 
@@ -68,18 +68,18 @@ The key insight: on a dark (`#0A0A0A`) background, colors like Impact Orange (`#
 
 ### 2. Typography: Sharp, Condensed, and Urgent
 
-**UI text:** Rajdhani and Orbitron — semi-condensed, geometric sans-serifs. Highly legible at small sizes (critical for HUD), aesthetically aligned with sci-fi/tokusatsu.
+**UI text:** Rajdhani and Orbitron, semi-condensed, geometric sans-serifs. Highly legible at small sizes (critical for HUD), aesthetically aligned with sci-fi/tokusatsu.
 
 **Display text:** Bebas Neue with custom "glitched" treatments for volatile energy.
 
 ### 3. The "Glitched-Industrial" Aesthetic
 
-Visual motifs pulled from Kamen Rider suit designs — organic curves meets hard-edged technology:
+Visual motifs pulled from Kamen Rider suit designs, organic curves meets hard-edged technology:
 - Circuit-like patterns in backgrounds and dividers
 - Holographic textures on panels and overlays
-- Subtle glitch effects on hover states — scanlines, RGB shift, noise grain
+- Subtle glitch effects on hover states, scanlines, RGB shift, noise grain
 
-**Critical rule:** Glitch effects are **never applied to critical information by default.** They appear on hover or in non-critical states only. A player who needs to see their health bar sees a clear, solid color — not a seizure-inducing lightshow.
+**Critical rule:** Glitch effects are **never applied to critical information by default.** They appear on hover or in non-critical states only. A player who needs to see their health bar sees a clear, solid color, not a seizure-inducing lightshow.
 
 ---
 
@@ -114,7 +114,7 @@ Modular Figma component library ensuring consistency and scalability:
 
 ## Accessibility: "Reduce Motion" by Design
 
-For players with "reduce motion" enabled, the design **gracefully degrades** — baked in from the start, not bolted on:
+For players with "reduce motion" enabled, the design **gracefully degrades**: baked in from the start, not bolted on:
 
 - All glitch effects become static, high-contrast borders
 - Pulsing glows become solid colors
@@ -136,7 +136,7 @@ For players with "reduce motion" enabled, the design **gracefully degrades** —
 3. **Decorative effects should be opt-in, not mandatory.** Cool stuff goes on hover states and non-critical contexts.
 4. **Build accessibility into the system, not individual screens.** If the component is accessible, every instance is accessible.
 
-These principles — cognitive load, contrast, progressive disclosure — are the same ones I use on [Moremi](/case-studies/moremi-ai-multimodal-medical-platform) and [Varve](/case-studies/varve). This page is the concept sketch. Those two are the shipped work.
+These principles, cognitive load, contrast, progressive disclosure, are the same ones I use on [Moremi](/case-studies/moremi-ai-multimodal-medical-platform) and [Varve](/case-studies/varve). This page is the concept sketch. Those two are the shipped work.
 
 ---
 

@@ -22,7 +22,7 @@ const NODES = {
     points: [
       'The only channel between the two processes',
       'Every state change crosses as a serialized message',
-      'A truth boundary — anything cached past it can go stale',
+      'A truth boundary, anything cached past it can go stale',
     ],
   },
   webview: {

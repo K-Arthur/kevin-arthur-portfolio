@@ -8,24 +8,24 @@ export default function ConfidenceSimulator() {
     const getStatus = (score) => {
         if (score < 80) return {
             label: "Low Confidence",
-            color: "text-amber-600 dark:text-amber-400",
-            bg: "bg-amber-500",
+            color: "text-amber-800 dark:text-amber-300",
+            bg: "bg-amber-800",
             border: "border-amber-500",
             alert: "Human review required. Model uncertainty high.",
             icon: "⚠️"
         };
         if (score < 90) return {
             label: "Moderate",
-            color: "text-blue-600 dark:text-blue-400",
-            bg: "bg-blue-500",
+            color: "text-blue-800 dark:text-blue-300",
+            bg: "bg-blue-800",
             border: "border-blue-500",
             alert: "Verify findings with clinical correlation.",
             icon: "ℹ️"
         };
         return {
             label: "High Confidence",
-            color: "text-emerald-600 dark:text-emerald-400",
-            bg: "bg-emerald-500",
+            color: "text-emerald-800 dark:text-emerald-300",
+            bg: "bg-emerald-800",
             border: "border-emerald-500",
             alert: "Analysis complete. High reliability.",
             icon: "✅"
@@ -37,7 +37,7 @@ export default function ConfidenceSimulator() {
     return (
         <div className="w-full max-w-xl mx-auto my-12 p-6 md:p-8 rounded-2xl border border-border bg-card shadow-2xl">
             <div className="text-center mb-8">
-                <h3 className="font-bold text-lg">Designing for Trust</h3>
+                <h3 className="font-bold text-lg">Designing for trust</h3>
                 <p className="text-sm text-muted-foreground">Use the slider to see how the UI communicates uncertainty.</p>
             </div>
 
@@ -46,7 +46,7 @@ export default function ConfidenceSimulator() {
                 <div className="p-5">
                     <div className="flex justify-between items-start mb-6">
                         <div>
-                            <h5 className="font-bold text-lg">Chest X-Ray Analysis</h5>
+                            <p className="font-bold text-lg">Chest X-ray analysis</p>
                             <p className="text-xs font-mono text-muted-foreground">SCAN-ID: 8492-MA-2024</p>
                         </div>
                         <motion.div
@@ -81,15 +81,15 @@ export default function ConfidenceSimulator() {
                     {/* Simulated Action Button */}
                     <div className="mt-5 pt-4 border-t border-border/50 flex gap-3">
                         {confidence < 80 ? (
-                            <button className="flex-1 bg-foreground text-background py-2 rounded-lg text-sm font-bold shadow hover:bg-foreground/90 transition-colors">
-                                Request Specialist Review
+                            <button type="button" className="flex-1 min-h-[44px] bg-foreground text-background py-2 rounded-lg text-sm font-bold shadow hover:bg-foreground/90 transition-colors">
+                                Request specialist review
                             </button>
                         ) : (
-                            <button className="flex-1 bg-primary text-primary-foreground py-2 rounded-lg text-sm font-bold shadow hover:bg-primary/90 transition-colors">
-                                Add to Report
+                            <button type="button" className="flex-1 min-h-[44px] bg-primary text-primary-foreground py-2 rounded-lg text-sm font-bold shadow hover:bg-primary/90 transition-colors">
+                                Add to report
                             </button>
                         )}
-                        <button className="px-4 py-2 border border-border rounded-lg text-sm font-medium hover:bg-secondary transition-colors">
+                        <button type="button" className="min-h-[44px] px-4 py-2 border border-border rounded-lg text-sm font-medium hover:bg-secondary transition-colors">
                             Details
                         </button>
                     </div>
@@ -113,7 +113,7 @@ export default function ConfidenceSimulator() {
                     className="w-full h-2 bg-secondary rounded-lg appearance-none cursor-pointer accent-primary focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
                 />
 
-                <div className="flex justify-between text-[10px] text-muted-foreground mt-2 uppercase tracking-wide font-medium">
+                <div className="flex justify-between text-xs text-foreground/80 mt-2 uppercase tracking-wide font-medium">
                     <span>Threshold</span>
                     <span>80% (Review)</span>
                     <span>90% (Safe)</span>

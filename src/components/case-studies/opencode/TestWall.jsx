@@ -7,7 +7,7 @@ const LAYERS = [
   { key: 'integration', label: 'Integration', desc: 'Host services talking to a real opencode server session.', weight: 18 },
   { key: 'contract', label: 'Contract', desc: 'package.json manifest ↔ implementation agree on every surface.', weight: 14 },
   { key: 'roundtrip', label: 'Round-trip', desc: 'Every postMessage shape serializes/deserializes losslessly.', weight: 10 },
-  { key: 'visual', label: 'Visual', desc: '18 Playwright snapshot suites — 170+ visual assertions — pin the webview in known states.', weight: 18 },
+  { key: 'visual', label: 'Visual', desc: '18 Playwright snapshot suites, 170+ visual assertions, pin the webview in known states.', weight: 18 },
 ];
 
 const SURFACES = [
@@ -102,7 +102,7 @@ export default function TestWall() {
             </div>
           ))}
         </div>
-        <p className="mt-3 text-[11px] text-muted-foreground">Every declared surface must resolve to a real handler — declared-but-unwired fails the build.</p>
+        <p className="mt-3 text-[11px] text-muted-foreground">Every declared surface must resolve to a real handler, declared-but-unwired fails the build.</p>
       </div>
     </div>
   );

@@ -5,7 +5,7 @@ import { motion, useInView, useReducedMotion } from 'framer-motion';
 const STATS = [
   { value: 13, label: 'Rust Crates', suffix: '', desc: 'Core, engine, layout, effects, print, WASM, colour, media, and more' },
   { value: 20, label: 'TypeScript Packages', suffix: '', desc: 'Editor, scene, tokens, UI, codegen, platform, prototype, and more' },
-  { value: 123, label: 'UI Component Files', suffix: '', desc: 'Buttons, inputs, dialogs, menus, color pickers — all with APG patterns and Storybook stories' },
+  { value: 123, label: 'UI Component Files', suffix: '', desc: 'Buttons, inputs, dialogs, menus, color pickers, all with APG patterns and Storybook stories' },
   { value: 161, label: 'Architecture ADRs', suffix: '', desc: 'Documented decisions for rendering, layout, tokens, history, multi-window, and more' },
   { value: 82, label: 'Architecture Docs', suffix: '', desc: 'Deep documentation of render pipeline, paint system, motion, image enhancement, and more' },
   { value: 10, label: 'CI Workflows', suffix: '', desc: 'GitHub Actions for Rust, JS, E2E, visual regression, release, and security' },

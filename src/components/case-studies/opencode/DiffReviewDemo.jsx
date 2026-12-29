@@ -25,7 +25,7 @@ export default function DiffReviewDemo() {
       </div>
 
       {/* diff body */}
-      <div className="font-mono text-[12.5px] leading-relaxed p-4 overflow-x-auto">
+      <div className="font-mono text-[12.5px] leading-relaxed p-4 overflow-x-auto" tabIndex={0} role="region" aria-label="Diff of stateManager.ts">
         {DIFF.map((line, i) => {
           const hidden = (state === 'applied' && line.type === 'del') || (state === 'discarded' && line.type === 'add');
           return (
@@ -52,12 +52,12 @@ export default function DiffReviewDemo() {
       <div className="px-4 py-3 border-t border-border bg-background/40">
         {state === 'pending' && (
           <div className="flex items-center gap-3">
-            <button onClick={() => setState('applied')}
-              className="px-4 py-1.5 rounded-lg bg-emerald-600 text-white text-sm font-semibold shadow hover:bg-emerald-500 transition-colors focus:outline-none focus:ring-2 focus:ring-ring">
+            <button type="button" onClick={() => setState('applied')}
+              className="min-h-[44px] px-4 py-1.5 rounded-lg bg-emerald-800 text-white text-sm font-semibold shadow hover:bg-emerald-700 transition-colors">
               Accept
             </button>
-            <button onClick={() => setState('discarded')}
-              className="px-4 py-1.5 rounded-lg border border-border text-sm font-medium hover:bg-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-ring">
+            <button type="button" onClick={() => setState('discarded')}
+              className="min-h-[44px] px-4 py-1.5 rounded-lg border border-border text-sm font-medium hover:bg-secondary transition-colors">
               Discard
             </button>
             <span className="text-xs text-muted-foreground ml-auto">Review the change before it touches disk.</span>
@@ -74,7 +74,7 @@ export default function DiffReviewDemo() {
         )}
         {state === 'discarded' && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex items-center gap-3">
-            <span className="text-sm font-medium text-muted-foreground">Discarded — the file was never modified.</span>
+            <span className="text-sm font-medium text-muted-foreground">Discarded, the file was never modified.</span>
             <button onClick={reset}
               className="ml-auto px-3 py-1.5 rounded-lg border border-border text-sm font-medium hover:bg-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-ring">
               Reset

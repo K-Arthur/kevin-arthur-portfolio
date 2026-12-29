@@ -1,5 +1,12 @@
 ---
 title: "Product Design for Clinical-AI Tools at minoHealth"
+cardTitle: "Moremi AI: clinical tools at minoHealth"
+cardSummary: "I owned product design for Moremi AI, including clinical workflows and states for when the model was unsure."
+cardMeta: "Nov 2023 to May 2025"
+cardHighlight:
+  kind: metric
+  value: "68% to 94%"
+  label: "Task completion"
 publishedAt: "2024-11-18"
 updatedAt: "2026-12-01"
 role: "Product Designer"
@@ -47,13 +54,13 @@ results:
 ]} />
 
 <CaseStudySummary
-  problem="Clinicians needed diagnostic AI on the devices they actually use — often smartphones on intermittent 3G — and they needed to know when the model was unsure. Desktop-centric, model-centric tools hid uncertainty and broke rural workflows."
+  problem="Clinicians needed diagnostic AI on the devices they actually use, often smartphones on intermittent 3G, and they needed to know when the model was unsure. Desktop-centric, model-centric tools hid uncertainty and broke rural workflows."
   solution="I designed a clinical-first information architecture, traffic-light uncertainty states with a human override, offline-capable progressive loading, and a shared component system aimed at WCAG 2.2."
-  role="Product Designer — I owned the product design of the platform from concept through a design system used in production React/TypeScript."
+  role="Product Designer. I owned the product design of the platform from concept through a design system used in production React/TypeScript."
   impact="The system stayed usable for specialists and for rural clinicians with basic digital literacy."
 />
 
-I was **Product Designer** at minoHealth AI Labs from **November 2023 to May 2025** (about 18 months). I owned product design for Moremi AI — the clinical interface, the uncertainty model, and the design system — not the diagnostic model and not the company's commercial results.
+I was **Product Designer** at minoHealth AI Labs from **November 2023 to May 2025** (about 18 months). I owned product design for Moremi AI, the clinical interface, the uncertainty model, and the design system, not the diagnostic model and not the company's commercial results.
 
 ---
 
@@ -80,9 +87,9 @@ I restructured navigation and the primary dashboard around the clinical loop: op
 
 <ConfidenceSimulator />
 
-- **Confidence first.** Research said the first question was always *"How confident is the AI?"* — so the score sits at the top of the diagnostic view.
+- **Confidence first.** Research said the first question was always *"How confident is the AI?"*, so the score sits at the top of the diagnostic view.
 - **Low-confidence mode.** Below 80% confidence, the interface shifts to review: amber indicators, specialist consult prompted before proceed.
-- **Traffic-light states.** Green / amber / red — readable in a time-critical glance.
+- **Traffic-light states.** Green / amber / red, readable in a time-critical glance.
 - **Human override.** Every recommendation has a "Clinician disagrees" action. The model augments; it does not replace.
 
 ### 3. Offline-first, phone-first
@@ -99,14 +106,14 @@ One dashboard for imaging, patient context, and AI analysis: side-by-side origin
 
 ### 5. Report generation as a designed workflow
 
-I designed the report flow as a human-reviewed template system — generate, edit, export — not a dump of model text. Multi-language templates (English, Swahili, French, Yoruba) and print-friendly PDF were part of the same handoff.
+I designed the report flow as a human-reviewed template system, generate, edit, export, not a dump of model text. Multi-language templates (English, Swahili, French, Yoruba) and print-friendly PDF were part of the same handoff.
 
-![Desktop report flow: chest x-ray on the canvas, findings list, and a message composer — lorem report panel cropped out](/images/case-studies/moremi/report-generation.webp)
+![Desktop report flow: chest x-ray on the canvas, findings list, and a message composer, lorem report panel cropped out](/images/case-studies/moremi/report-generation.webp)
 *Report generation as a human-reviewed workflow. Placeholder copy on the unused report pane was cropped out.*
 
 ### 6. Design system
 
-I built a modular component library in Figma targeted at **WCAG 2.2**, then translated it into a production React/TypeScript library so the Figma system and the React library shared states, not screenshots.
+I built a modular component library in Figma targeted at **WCAG 2.2**: then translated it into a production React/TypeScript library so the Figma system and the React library shared states, not screenshots.
 
 ---
 
@@ -120,12 +127,12 @@ The figures below are **minoHealth / Moremi product and company context**. They 
 | Facilities at launch (2024) | 500+ across Ghana, Nigeria, Kenya | Company |
 | Platform revenue (2024) | $2.9M annual | Company |
 | Later footprint | 50+ countries; 30 imaging modalities | Company, after my tenure |
-| Media | CNN coverage of the platform; CEO Darlington Akogo named to Forbes 30 Under 30 (Class of 2025) | Company / CEO — not my award |
+| Media | CNN coverage of the platform; CEO Darlington Akogo named to Forbes 30 Under 30 (Class of 2025) | Company / CEO, not my award |
 | Publications / M&A interest | Peer-reviewed papers; M&A offer (April 2025) | Company |
 
 Ghana had fewer than 80 radiologists for 33 million people. That constraint shaped the design: the UI had to work for a specialist *and* for a rural nurse, on a phone, when the network dropped.
 
-The design system I left is still the foundation those later markets sit on. That is the part of the scale story that is mine: the IA, the uncertainty states, and the components — not the AUC, the revenue, or the press.
+The design system I left is still the foundation those later markets sit on. That is the part of the scale story that is mine: the IA, the uncertainty states, and the components, not the AUC, the revenue, or the press.
 
 ---
 
@@ -135,4 +142,4 @@ The design system I left is still the foundation those later markets sit on. Tha
 2. **Clinical IA beats model IA.** If the nav says "Models," you have already lost the clinician.
 3. **Offline is a Day-1 design problem.** You cannot bolt connectivity onto a desktop-only mental model.
 
-**Related work:** [Moremi Collaborate](/case-studies/moremi-collaborate) — the peer-review and project-collaboration surface on the same platform. [Varve](/case-studies/varve) — the design-engineering work I do now, from research and Figma to production React and TypeScript.
+**Related work:** [Moremi Collaborate](/case-studies/moremi-collaborate), the peer-review and project-collaboration surface on the same platform. [Varve](/case-studies/varve), the design-engineering work I do now, from research and Figma to production React and TypeScript.
