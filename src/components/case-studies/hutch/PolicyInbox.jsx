@@ -31,10 +31,10 @@ const ACTIONS = [
 
 export default function PolicyInbox() {
   const reduce = useReducedMotion();
-  const [actionId, setActionId] = useState('write');
+  const [actionId, setActionId] = useState(null);
   const [phase, setPhase] = useState('idle');
   const [decision, setDecision] = useState(null);
-  const action = ACTIONS.find((item) => item.id === actionId);
+  const action = ACTIONS.find((item) => item.id === actionId) || null;
 
   useEffect(() => {
     if (phase !== 'travel') return undefined;
@@ -49,8 +49,10 @@ export default function PolicyInbox() {
   };
 
   const landed = phase === 'landed';
-  const parked = landed && action.outcome === 'park' && !decision;
-  const status = !landed
+  const parked = Boolean(action) && landed && action.outcome === 'park' && !decision;
+  const status = !action
+    ? 'Pick an action. Hutch checks it before anything runs.'
+    : !landed
     ? phase === 'travel'
       ? `${action.label} is moving through the policy check.`
       : 'Pick an action. Hutch checks it before anything runs.'
@@ -84,7 +86,7 @@ export default function PolicyInbox() {
       <div className="mt-4">
         <HutchFrame title="Approvals">
           <p className="text-xs font-semibold uppercase tracking-wide text-[#fbbf24]">Waiting on you</p>
-          {!landed ? (
+          {!action || !landed ? (
             <p className="mt-3 text-sm text-[#d4d4d8]">
               {phase === 'travel' ? 'Checking the policy…' : 'No action is waiting yet.'}
             </p>
