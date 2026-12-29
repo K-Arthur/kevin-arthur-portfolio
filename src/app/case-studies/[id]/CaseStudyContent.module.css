@@ -95,6 +95,49 @@
   font-weight: 400;
 }
 
+/* Hutch demos keep their own dark chrome in both site themes. */
+.caseStudyContent :global(.hutch-chrome),
+.caseStudyContent :global(.hutch-chrome) p,
+.caseStudyContent :global(.hutch-chrome) li,
+.caseStudyContent :global(.hutch-chrome) label,
+.caseStudyContent :global(.hutch-chrome) span {
+  color: #f4f4f5;
+}
+
+.caseStudyContent :global(.hutch-chrome) p {
+  margin: 0;
+}
+
+.caseStudyContent :global(.hutch-chrome) .text-\[\#d4d4d8\],
+.caseStudyContent :global(.hutch-chrome) .text-\[\#e4e4e7\],
+.caseStudyContent :global(.hutch-chrome) .text-\[\#c8c8d0\] {
+  color: #e4e4e7;
+}
+
+.caseStudyContent :global(.hutch-chrome) .text-\[\#a1a1aa\] {
+  color: #d4d4d8;
+}
+
+.caseStudyContent :global(.hutch-chrome) .text-\[\#34d399\] {
+  color: #34d399;
+}
+
+.caseStudyContent :global(.hutch-chrome) .text-\[\#fbbf24\] {
+  color: #fbbf24;
+}
+
+.caseStudyContent :global(.hutch-chrome) .text-\[\#fecaca\] {
+  color: #fecaca;
+}
+
+.caseStudyContent :global(.hutch-chrome) button {
+  color: #f4f4f5;
+}
+
+.caseStudyContent :global(.hutch-chrome) button.bg-\[\#34d399\] {
+  color: #052e22;
+}
+
 /* Base list styles */
 .caseStudyContent ul,
 .caseStudyContent ol {

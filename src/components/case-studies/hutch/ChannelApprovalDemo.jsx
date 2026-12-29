@@ -40,7 +40,7 @@ export default function ChannelApprovalDemo() {
       intro="A channel is a request surface. Send a Telegram reply while a job waits, then decide it on the desktop."
     >
       <div className="grid gap-3 lg:grid-cols-2">
-        <div className="overflow-hidden rounded-2xl border border-[#2a2a2e] bg-[#0e1621] text-[#f4f4f5]">
+        <div className="hutch-chrome overflow-hidden rounded-2xl border border-[#2a2a2e] bg-[#0e1621] text-[#f4f4f5]">
           <div className="border-b border-[#2a2a2e] px-3 py-2 text-sm font-semibold">Hutch Demo</div>
           <div className="space-y-2 p-3">
             <p className="max-w-[90%] rounded-2xl rounded-tl-sm bg-[#2b5278] px-3 py-2 text-sm">

@@ -2,7 +2,7 @@
 
 export function HutchFrame({ title, children }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-[#2a2a2e] bg-[#0c0c0e] text-[#f4f4f5] shadow-sm">
+    <div className="hutch-chrome overflow-hidden rounded-2xl border border-[#2a2a2e] bg-[#0c0c0e] text-[#f4f4f5] shadow-sm">
       <div className="flex items-center justify-between gap-3 border-b border-[#2a2a2e] px-3 py-2">
         <p className="text-sm font-semibold tracking-tight">
           <span className="text-[#34d399]" aria-hidden="true">● </span>
