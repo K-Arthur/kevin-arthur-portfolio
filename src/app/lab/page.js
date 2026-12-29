@@ -61,14 +61,14 @@ export default function LabPage() {
 
           <div className="container-responsive relative z-10">
             <div className="text-center animate-fade-in-up">
-              <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground mb-6">
-                <span className="block">R&D Lab</span>
-                <span className="block text-2xl md:text-4xl mt-4 font-bold tracking-tight text-muted-foreground">
-                  Prototypes, patterns, and explorations
-                </span>
+              <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground mb-4">
+                R&D lab
               </h1>
+              <p className="text-lg md:text-xl text-foreground/80 mb-6">
+                Prototypes, patterns, and explorations
+              </p>
 
-              <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-8">
+              <p className="text-lg md:text-xl text-foreground/80 max-w-2xl mx-auto leading-relaxed mb-8">
                 Experiments from production work: design system architecture, AI interface patterns, and component engineering.
                 Each includes problem context, implementation approach, and lessons learned.
               </p>
@@ -79,22 +79,13 @@ export default function LabPage() {
                   href="#featured"
                   className="btn-primary-enhanced px-6 md:px-8 py-3 rounded-xl font-semibold flex items-center gap-2 group"
                 >
-                  <span>Explore Experiments</span>
-                  <FaArrowDown className="w-4 h-4 transition-transform group-hover:translate-y-1" />
+                  <span>Explore experiments</span>
+                  <FaArrowDown className="w-4 h-4 transition-transform group-hover:translate-y-1" aria-hidden="true" />
                 </a>
               </div>
             </div>
           </div>
 
-          {/* Scroll Indicator */}
-          <a
-            href="#featured"
-            className="absolute bottom-6 md:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50 hover:opacity-100 transition-opacity"
-            aria-label="Scroll to experiments"
-          >
-            <span className="text-[10px] uppercase tracking-[0.2em] font-medium text-muted-foreground">Discover</span>
-            <div className="w-px h-10 md:h-12 bg-gradient-to-b from-primary/50 to-transparent" />
-          </a>
         </section>
 
         {/* Featured Experiments Section */}
@@ -103,7 +94,7 @@ export default function LabPage() {
             <div className="flex flex-col md:flex-row items-end justify-between mb-12 gap-6">
               <div className="max-w-2xl">
                 <h2 className="text-3xl md:text-5xl font-bold text-foreground">
-                  Featured <span className="text-primary">Experiments</span>
+                  Featured experiments
                 </h2>
                 <p className="text-lg text-muted-foreground mt-4">
                   Technical explorations solving specific friction points in design systems and AI interfaces.
@@ -126,7 +117,7 @@ export default function LabPage() {
                   <div className="relative z-10 mb-6">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-xl bg-indigo-500/10 flex items-center justify-center border border-indigo-500/20">
-                        <FaBrain className="w-5 h-5 text-indigo-500" />
+                        <FaBrain className="w-5 h-5 text-indigo-500" aria-hidden="true" />
                       </div>
                       <div>
                         <h3 className="text-xl md:text-2xl font-bold text-foreground">AI Interface Pattern Explorer</h3>

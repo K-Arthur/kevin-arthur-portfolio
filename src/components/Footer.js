@@ -32,12 +32,7 @@ const Footer = ({ transparent = false, showLeadMagnet = false }) => {
   const pathname = usePathname();
   const currentYear = new Date().getFullYear();
 
-  // Hide the global footer on homepage since it has its own inline footer with shader
-  if (!transparent && pathname === '/') {
-    return null;
-  }
-
-  // Lead magnets stay on /lab only — not on every page
+  // Lead magnets stay on /lab only, not on every page
   const hideLeadMagnet = pathname !== '/lab';
 
   // Calculate exact height based on what's shown to prevent layout shift
@@ -47,7 +42,6 @@ const Footer = ({ transparent = false, showLeadMagnet = false }) => {
   return (
     <footer
       className={`${transparent ? 'bg-transparent border-t-0 mt-0 relative z-10' : 'glass-premium border-t border-border/50 mt-24'} ${footerHeight} prevent-sticky-cta`}
-      aria-label="Footer"
       style={{ 
         contain: 'layout style',
         willChange: 'auto'

@@ -72,7 +72,7 @@ const questions = [
     id: 5,
     question: "Can users understand WHY the AI made a specific recommendation?",
     options: [
-      { text: "Black box—output only, no explanation", score: 0 },
+      { text: "Black box, output only, no explanation", score: 0 },
       { text: "Basic reasoning shown (e.g., \"based on your history\")", score: 1 },
       { text: "Detailed explanation with supporting evidence users can verify", score: 2 },
     ],

@@ -28,7 +28,7 @@ export function ClickableImage({ src, alt, width, height, className, sizes, qual
 
     const imageProps = {
         src,
-        alt: alt || '',
+        alt: '',
         width: width || 850,
         height: height || 550,
         sizes: sizes || "(max-width: 768px) 100vw, (max-width: 1200px) 85vw, 850px",
@@ -39,8 +39,10 @@ export function ClickableImage({ src, alt, width, height, className, sizes, qual
     };
 
     return (
-        <span
-            className="block my-8 relative cursor-zoom-in group"
+        <button
+            type="button"
+            className="block my-8 relative cursor-zoom-in group w-full text-left"
+            aria-label={alt ? `View larger image: ${alt}` : 'View larger image'}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
             onClick={() => openLightbox(src, alt)}
@@ -48,7 +50,7 @@ export function ClickableImage({ src, alt, width, height, className, sizes, qual
             {isCloudinary ? (
                 <CloudinaryImage {...imageProps} preset="gallery" />
             ) : (
-                <Image {...imageProps} alt={alt || ''} quality={quality || 90} />
+                <Image {...imageProps} alt="" quality={quality || 90} />
             )}
             {/* Zoom indicator */}
             <motion.span
@@ -56,9 +58,9 @@ export function ClickableImage({ src, alt, width, height, className, sizes, qual
                 animate={{ opacity: isHovered ? 1 : 0 }}
                 className="absolute top-3 right-3 p-2 rounded-full bg-black/60 text-white/80 pointer-events-none inline-block"
             >
-                <ZoomIn className="w-5 h-5" />
+                <ZoomIn className="w-5 h-5" aria-hidden="true" />
             </motion.span>
-        </span>
+        </button>
     );
 }
 
@@ -68,6 +70,8 @@ export function GlobalLightboxModal() {
     const [image, setImage] = useState({ src: '', alt: '' });
     const [scale, setScale] = useState(1);
     const previousFocusRef = useRef(null);
+    const dialogRef = useRef(null);
+    const closeRef = useRef(null);
 
     useEffect(() => {
         const unsubscribe = lightboxEvents.subscribe((src, alt) => {
@@ -81,11 +85,28 @@ export function GlobalLightboxModal() {
 
     useEffect(() => {
         const handleKey = (e) => {
-            if (e.key === 'Escape' && isOpen) setIsOpen(false);
+            if (!isOpen) return;
+            if (e.key === 'Escape') {
+                setIsOpen(false);
+                return;
+            }
+            if (e.key !== 'Tab' || !dialogRef.current) return;
+            const focusable = dialogRef.current.querySelectorAll('button, [href], [tabindex]:not([tabindex="-1"])');
+            if (focusable.length === 0) return;
+            const first = focusable[0];
+            const last = focusable[focusable.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
         };
         if (isOpen) {
             window.addEventListener('keydown', handleKey);
             document.body.style.overflow = 'hidden';
+            closeRef.current?.focus();
         }
         return () => {
             window.removeEventListener('keydown', handleKey);
@@ -103,6 +124,10 @@ export function GlobalLightboxModal() {
         <AnimatePresence>
             {isOpen && (
                 <motion.div
+                    ref={dialogRef}
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={image.alt || 'Image preview'}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
@@ -111,11 +136,13 @@ export function GlobalLightboxModal() {
                 >
                     {/* Close */}
                     <button
+                        ref={closeRef}
+                        type="button"
                         onClick={handleClose}
-                        className="absolute top-4 right-4 z-50 p-3 rounded-full bg-white/10 hover:bg-white/20 transition-colors text-white"
-                        aria-label="Close"
+                        className="absolute top-4 right-4 z-50 min-h-[44px] min-w-[44px] p-3 rounded-full bg-white/10 hover:bg-white/20 transition-colors text-white"
+                        aria-label="Close image preview"
                     >
-                        <X className="w-6 h-6" />
+                        <X className="w-6 h-6" aria-hidden="true" />
                     </button>
 
                     {/* Image */}

@@ -37,7 +37,7 @@ export function OptimizedImage({
   const isCloudinary = src && typeof src === 'string' && src.includes('res.cloudinary.com');
 
   if (!isCloudinary) {
-    // Default Next optimizer — AVIF/WebP + responsive srcset for local files
+    // Default Next optimizer, AVIF/WebP + responsive srcset for local files
     return (
       <Image
         src={src}

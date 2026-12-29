@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 
 /**
- * CSS scroll-reveal — no framer-motion on the homepage card path.
+ * CSS scroll-reveal, no framer-motion on the homepage card path.
  * Respects prefers-reduced-motion.
  */
 export default function ScrollRevealContainer({

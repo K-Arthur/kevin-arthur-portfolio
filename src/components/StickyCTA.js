@@ -100,10 +100,12 @@ export default function StickyCTA({
                     initial={{ y: 100, opacity: 0 }}
                     animate={{
                         y: isFormVisible ? 100 : 0,
-                        opacity: isFormVisible ? 0 : 1
+                        opacity: 1
                     }}
-                    exit={{ y: 100, opacity: 0 }}
+                    exit={{ y: 100, opacity: 1 }}
                     transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+                    inert={isFormVisible ? true : undefined}
+                    aria-hidden={isFormVisible ? true : undefined}
                 >
                     <div className="relative bg-card/90 backdrop-blur-xl border border-border/50 rounded-2xl shadow-2xl p-3">
                         {/* Dismiss Button */}
@@ -112,7 +114,7 @@ export default function StickyCTA({
                             className="absolute -top-2 -right-2 z-20 w-11 h-11 bg-card border border-border/50 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted transition-colors shadow-lg"
                             aria-label="Dismiss contact options"
                         >
-                            <FaTimes className="w-3 h-3" />
+                            <FaTimes className="w-3 h-3" aria-hidden="true" />
                         </button>
 
                         {/* CTA Button */}
@@ -120,9 +122,9 @@ export default function StickyCTA({
                             href={schedulingUrl}
                             className="group relative z-10 flex w-full shadow-lg items-center justify-center gap-3 btn-primary-enhanced font-bold text-base px-5 py-3 pr-12 rounded-xl transition-all duration-300 transform hover:scale-[1.02]"
                         >
-                            <FaEnvelope className="w-5 h-5" />
+                            <FaEnvelope className="w-5 h-5" aria-hidden="true" />
                             Get in touch
-                            <FaArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                            <FaArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
                         </a>
                     </div>
                 </motion.div>

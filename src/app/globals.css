@@ -132,7 +132,6 @@
   input,
   textarea,
   select {
-    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-primary focus-visible:ring-offset-background;
     transition-property: color, background-color, border-color, box-shadow, transform;
     transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
     transition-duration: 200ms;
@@ -984,9 +983,15 @@
   }
 }
 
+/* Unlayered so keyboard focus stays visible even when a utility sets outline: none. */
+:focus-visible {
+  outline: 2px solid hsl(var(--foreground));
+  outline-offset: 3px;
+}
+
 /* Print: clean document view (site chrome hidden, light background) */
 @media print {
-  header[role="banner"],
+  header,
   footer,
   #sticky-cta-container {
     display: none !important;

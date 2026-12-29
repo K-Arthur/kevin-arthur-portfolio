@@ -103,12 +103,18 @@ const Header = () => {
         ? 'glass-premium'
         : 'bg-transparent'
         }`}
-      role="banner"
     >
       {/* Skip to main content link - only visible on focus */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 z-50 p-3 bg-card text-card-foreground font-medium rounded-md shadow-lg transition-all focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:inline-flex focus:min-h-[44px] focus:items-center focus:px-4 focus:bg-card focus:text-card-foreground focus:font-medium focus:rounded-md focus:shadow-lg"
+        onClick={(event) => {
+          const main = document.getElementById('main-content');
+          if (!main) return;
+          event.preventDefault();
+          main.focus();
+          main.scrollIntoView();
+        }}
       >
         Skip to main content
       </a>

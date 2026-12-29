@@ -106,14 +106,14 @@ export default async function CaseStudyPage({ params }) {
       <ReadingProgressWrapper />
       <div className="min-h-screen bg-gradient-to-b from-background via-background/95 to-background">
         {/* Hero Section */}
-        <header className="relative bg-gradient-to-r from-primary/5 to-secondary/5 border-b border-border/50 overflow-hidden pt-12 md:pt-0">
+        <section className="relative bg-gradient-to-r from-primary/5 to-secondary/5 border-b border-border/50 overflow-hidden pt-12 md:pt-0" aria-labelledby="case-study-title">
           {/* Breadcrumb Navigation */}
           <Link
             href="/case-studies"
             className="absolute top-6 left-4 md:left-8 z-30 inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors bg-background/60 backdrop-blur-md px-4 py-2 rounded-full border border-border/50 shadow-sm"
           >
-            <FaArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to Case Studies</span>
+            <FaArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>Back to case studies</span>
           </Link>
 
           <div className="relative z-10 max-w-6xl mx-auto px-4 py-16 md:py-24">
@@ -127,23 +127,23 @@ export default async function CaseStudyPage({ params }) {
                   >
                     {isConcept ? (
                       <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 rounded-full">
-                        <FaFlask className="w-3.5 h-3.5" />
-                        Concept Project
+                        <FaFlask className="w-3.5 h-3.5" aria-hidden="true" />
+                        Concept project
                       </span>
                     ) : isInProgress ? (
                       <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-sky-500/10 text-sky-800 dark:text-sky-300 border border-sky-500/20 rounded-full">
-                        <FaHammer className="w-3.5 h-3.5" />
-                        In Development
+                        <FaHammer className="w-3.5 h-3.5" aria-hidden="true" />
+                        In development
                       </span>
                     ) : isLiveBuildout ? (
                       <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 rounded-full">
-                        <FaRocket className="w-3.5 h-3.5" />
-                        Live · in buildout
+                        <FaRocket className="w-3.5 h-3.5" aria-hidden="true" />
+                        Live, in buildout
                       </span>
                     ) : (
                       <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 rounded-full">
-                        <FaRocket className="w-3.5 h-3.5" />
-                        Shipped Product
+                        <FaRocket className="w-3.5 h-3.5" aria-hidden="true" />
+                        Shipped product
                       </span>
                     )}
                     {postData.industry && (
@@ -154,7 +154,8 @@ export default async function CaseStudyPage({ params }) {
                   </div>
 
                   <h1
-                    className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tighter mb-4 bg-clip-text text-transparent bg-gradient-to-r from-foreground via-primary to-foreground leading-[1.2] pb-1"
+                    id="case-study-title"
+                    className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tighter mb-4 text-foreground leading-[1.2] pb-1"
                     style={{
                       textShadow: '0 1px 2px rgba(0,0,0,0.05)',
                     }}
@@ -174,19 +175,19 @@ export default async function CaseStudyPage({ params }) {
                   >
                     {postData.role && (
                       <div className="flex items-center gap-2">
-                        <FaUserTie className="text-primary" />
+                        <FaUserTie className="text-primary" aria-hidden="true" />
                         <span className="font-medium text-foreground">{postData.role}</span>
                       </div>
                     )}
                     {postData.duration && (
                       <div className="flex items-center gap-2">
-                        <FaChartLine className="text-primary" />
+                        <FaChartLine className="text-primary" aria-hidden="true" />
                         <span>{postData.duration}</span>
                       </div>
                     )}
                     {postData.tools?.length > 0 && (
                       <div className="flex items-center gap-2">
-                        <FaTools className="text-primary" />
+                        <FaTools className="text-primary" aria-hidden="true" />
                         <span>{postData.tools.slice(0, 3).join(' • ')}{postData.tools.length > 3 && ' • ...'}</span>
                       </div>
                     )}
@@ -213,10 +214,10 @@ export default async function CaseStudyPage({ params }) {
               </div>
             </div>
           </div>
-        </header>
+        </section>
 
         {/* Content Section */}
-        <main className="max-w-5xl mx-auto px-4 py-16 md:py-20">
+        <div className="max-w-5xl mx-auto px-4 py-16 md:py-20">
           <article className={contentStyles.caseStudyContent}>
             <MDXRemote
               source={postData.content}
@@ -249,6 +250,7 @@ export default async function CaseStudyPage({ params }) {
                 stroke="currentColor"
                 viewBox="0 0 24 24"
                 xmlns="http://www.w3.org/2000/svg"
+                aria-hidden="true"
               >
                 <path
                   strokeLinecap="round"
@@ -257,10 +259,10 @@ export default async function CaseStudyPage({ params }) {
                   d="M10 19l-7-7m0 0l7-7m-7 7h18"
                 />
               </svg>
-              Back To Case Studies
+              Back to case studies
             </Link>
           </div>
-        </main>
+        </div>
       </div>
     </>
   );
