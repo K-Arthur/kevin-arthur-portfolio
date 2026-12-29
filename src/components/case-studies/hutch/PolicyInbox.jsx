@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
-import { DemoShell } from '@/components/case-studies/DemoShell';
-import { HutchFrame, hutchChoice, hutchPrimary, hutchQuiet } from './HutchFrame';
+import { DemoShell, choiceClass } from '@/components/case-studies/DemoShell';
+import { HutchFrame, hutchPrimary, hutchQuiet } from './HutchFrame';
 
 const ACTIONS = [
   {
@@ -51,11 +51,11 @@ export default function PolicyInbox() {
   const landed = phase === 'landed';
   const parked = Boolean(action) && landed && action.outcome === 'park' && !decision;
   const status = !action
-    ? 'Pick an action. Hutch checks it before anything runs.'
+    ? 'No action is waiting yet.'
     : !landed
     ? phase === 'travel'
       ? `${action.label} is moving through the policy check.`
-      : 'Pick an action. Hutch checks it before anything runs.'
+      : 'No action is waiting yet.'
     : action.outcome === 'tool'
       ? 'The tool path refused this action. Approval does not change that.'
       : decision === 'approve'
@@ -76,7 +76,7 @@ export default function PolicyInbox() {
             type="button"
             aria-pressed={item.id === actionId}
             onClick={() => run(item.id)}
-            className={`${hutchChoice(item.id === actionId)} sm:flex-1`}
+            className={`${choiceClass(item.id === actionId)} sm:flex-1`}
           >
             {item.label}
           </button>

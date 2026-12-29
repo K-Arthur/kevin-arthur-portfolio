@@ -2,8 +2,8 @@
 
 import { useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
-import { DemoShell } from '@/components/case-studies/DemoShell';
-import { HutchFrame, hutchChoice, hutchPrimary, hutchQuiet } from './HutchFrame';
+import { DemoShell, choiceClass } from '@/components/case-studies/DemoShell';
+import { HutchFrame, hutchPrimary, hutchQuiet } from './HutchFrame';
 
 const FIX_STEPS = [
   'The desktop app finds ZeroClaw\'s release archive and passes it to the background service.',
@@ -28,10 +28,10 @@ export default function EnginePinExplorer() {
       intro="Hutch checks the engine's size and SHA-256 hash against pinned values and refuses anything that does not match."
     >
       <div className="flex flex-wrap gap-2" role="group" aria-label="Packaging story">
-        <button type="button" className={hutchChoice(showBroken)} aria-pressed={showBroken} onClick={() => { setMode('broken'); setRewritten(false); }}>
+        <button type="button" className={choiceClass(showBroken)} aria-pressed={showBroken} onClick={() => { setMode('broken'); setRewritten(false); }}>
           What broke
         </button>
-        <button type="button" className={hutchChoice(!showBroken)} aria-pressed={!showBroken} onClick={() => { setMode('fixed'); setStep(reduce ? FIX_STEPS.length : 0); }}>
+        <button type="button" className={choiceClass(!showBroken)} aria-pressed={!showBroken} onClick={() => { setMode('fixed'); setStep(reduce ? FIX_STEPS.length : 0); }}>
           The fix
         </button>
       </div>

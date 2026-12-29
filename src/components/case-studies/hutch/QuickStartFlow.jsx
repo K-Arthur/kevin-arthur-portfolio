@@ -36,7 +36,7 @@ export default function QuickStartFlow() {
     >
       <HutchFrame title="Setup">
         <p className="text-lg font-semibold">Welcome to Hutch</p>
-        <p className="mt-1 text-sm text-[#d4d4d8]">Pick one thing to try first. Hutch asks before it changes anything.</p>
+        <p className="mt-1 text-sm text-[#d4d4d8]">Hutch asks before it changes anything.</p>
 
         <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
           {TASKS.map((item) => (
@@ -112,7 +112,7 @@ export default function QuickStartFlow() {
 
       <p className="mt-3 text-sm text-foreground" role="status" aria-live="polite">
         {!started
-          ? 'Choose a task, then press Start.'
+          ? 'No task has been started yet.'
           : !ollama
             ? 'Ollama is not installed, so Hutch offers another way to connect a model.'
             : done

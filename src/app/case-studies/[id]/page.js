@@ -186,9 +186,9 @@ export default async function CaseStudyPage({ params }) {
                       </div>
                     )}
                     {postData.tools?.length > 0 && (
-                      <div className="flex items-center gap-2">
-                        <FaTools className="text-primary" aria-hidden="true" />
-                        <span>{postData.tools.slice(0, 3).join(' • ')}{postData.tools.length > 3 && ' • ...'}</span>
+                      <div className="flex items-start gap-2 min-w-0 basis-full sm:basis-auto">
+                        <FaTools className="mt-0.5 shrink-0 text-primary" aria-hidden="true" />
+                        <span className="leading-relaxed">{postData.tools.join(' · ')}</span>
                       </div>
                     )}
                   </div>
