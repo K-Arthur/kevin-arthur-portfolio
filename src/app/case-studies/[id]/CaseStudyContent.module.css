@@ -95,6 +95,21 @@
   font-weight: 400;
 }
 
+/* Paper preview keeps dark ink on the warm page in both site themes. */
+.caseStudyContent :global([data-paper-preview="true"]) h4,
+.caseStudyContent :global([data-paper-preview="true"]) p {
+  color: #1c1917;
+}
+
+.caseStudyContent :global([data-paper-preview="true"] .paper-kicker) {
+  color: #9d174d;
+}
+
+.caseStudyContent :global([data-paper-preview="false"]) h4,
+.caseStudyContent :global([data-paper-preview="false"]) p {
+  color: hsl(var(--foreground));
+}
+
 /* Hutch demos keep their own dark chrome in both site themes. */
 .caseStudyContent :global(.hutch-chrome),
 .caseStudyContent :global(.hutch-chrome) p,

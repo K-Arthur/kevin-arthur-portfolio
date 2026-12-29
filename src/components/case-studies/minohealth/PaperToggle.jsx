@@ -26,19 +26,20 @@ export default function PaperToggle() {
       </div>
 
       <article
+        data-paper-preview={paper ? 'true' : 'false'}
         className={`mt-4 rounded-xl border px-5 py-6 sm:px-8 ${
           paper
-            ? 'border-[#e4d7c3] bg-[#FAF5EA] text-[#1c1917]'
-            : 'border-border bg-background text-foreground'
+            ? 'border-[#e4d7c3] bg-[#FAF5EA]'
+            : 'border-border bg-background'
         }`}
       >
-        <p className={`text-xs font-semibold uppercase tracking-wider ${paper ? 'text-[#9d174d]' : 'text-primary'}`}>
+        <p className={`paper-kicker text-xs font-semibold uppercase tracking-wider ${paper ? '' : 'text-primary'}`}>
           Research
         </p>
-        <h4 className={`mt-3 text-2xl font-semibold leading-tight ${paper ? 'font-serif' : 'font-sans'}`}>
+        <h4 className={`mt-3 text-2xl font-semibold leading-tight ${paper ? 'font-serif text-[#1c1917]' : 'font-sans text-foreground'}`}>
           How a long post stays readable
         </h4>
-        <p className={`mt-4 text-base leading-relaxed ${paper ? 'font-serif' : 'font-sans'}`}>
+        <p className={`mt-4 text-base leading-relaxed ${paper ? 'font-serif' : 'font-sans text-foreground'}`}>
           One column, a short category label, and room around a figure. The sample uses the same spacing as the blog, without a sidebar.
         </p>
       </article>
