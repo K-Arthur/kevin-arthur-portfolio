@@ -223,6 +223,7 @@ export default async function CaseStudyPage({ params }) {
               components={mdxComponents}
               options={{
                 parseFrontmatter: true,
+                blockJS: false,
                 mdxOptions: {
                   remarkPlugins: [remarkGfm],
                 },

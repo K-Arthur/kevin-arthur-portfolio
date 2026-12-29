@@ -1,12 +1,12 @@
 export const metadata = {
     title: 'About',
-    description: 'Software developer in Vancouver, Canada. I design product interfaces and ship them in React and TypeScript. Creator of Varve.',
+    description: 'Software developer and product engineer in Vancouver, Canada. I move between design and engineering depending on the project. Creator of Varve.',
     alternates: {
         canonical: '/about',
     },
     openGraph: {
-        title: 'About Kevin Arthur | Software Developer in Vancouver',
-        description: 'Software developer in Vancouver, Canada. Creator of Varve. React, TypeScript, and Next.js.',
+        title: 'About Kevin Arthur | Software Developer & Product Engineer in Vancouver',
+        description: 'Software developer and product engineer in Vancouver, Canada. Creator of Varve. React, TypeScript, and Next.js.',
     },
 };
 

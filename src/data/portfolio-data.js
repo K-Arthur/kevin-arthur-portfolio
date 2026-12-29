@@ -8,26 +8,19 @@ export const personalInfo = {
   email: 'hello@kevinarthur.design',
   phone: '+1 672-380-2593',
   tel: '+16723802593',
-  summary: "I design product interfaces and ship them in React and TypeScript. When the work needs research and Figma first, I still do that, then I write the production code.",
-  heroTitle1: 'Software Developer',
-  heroTitle2: 'Product Engineer',
-  differentiationStatement: 'I build React, TypeScript, and Next.js products end to end, and I design the interface when the work calls for it.',
+  summary: "I work across design and engineering, at different depths on different projects. Some projects start with research, Figma, and the interface. Others are React, TypeScript, or Rust. I move between those depending on what the work needs.",
+  heroTitle1: 'Software Developer & Product Engineer',
+  heroTitle2: '',
+  differentiationStatement: 'I build React, TypeScript, and Next.js products, and on some projects I also do the research, Figma, and interface work.',
 };
 
 export const recognition = [
   {
     type: 'impact',
-    value: '20+',
-    label: 'Projects',
-    context: 'Product design and frontend work across healthtech, SaaS, and tools',
-    confirmed: false,
-  },
-  {
-    type: 'impact',
     value: '2018',
     label: 'Designing since',
-    context: 'Independent design practice through product and engineering roles',
-    confirmed: false,
+    context: 'Freelance web and product design started April 2018',
+    confirmed: true,
   },
 ];
 

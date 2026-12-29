@@ -1,4 +1,4 @@
-# Kevin Arthur: Software Developer
+# Kevin Arthur: Software Developer & Product Engineer
 
 Source code for [kevinarthur.design](https://www.kevinarthur.design),
 a portfolio of software and product work, including Varve, Hutch,

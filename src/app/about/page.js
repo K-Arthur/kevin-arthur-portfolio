@@ -14,13 +14,13 @@ import PageBackdrop from '@/components/PageBackdrop';
 export const dynamic = 'force-static';
 
 export const metadata = {
-  title: { absolute: 'About Kevin Arthur | Software Developer in Vancouver' },
-  description: "Kevin Arthur is a software developer in Vancouver, Canada. He designs product interfaces and ships them in React and TypeScript, after clinical-AI product design at minoHealth AI Labs.",
+  title: { absolute: 'About Kevin Arthur | Software Developer & Product Engineer in Vancouver' },
+  description: "Kevin Arthur is a software developer and product engineer in Vancouver, Canada. He moves between design and engineering depending on the project, after clinical-AI product design at minoHealth AI Labs.",
   alternates: {
     canonical: '/about',
   },
   openGraph: {
-    title: 'About Kevin Arthur | Software Developer in Vancouver',
+    title: 'About Kevin Arthur | Software Developer & Product Engineer in Vancouver',
     description: 'From clinical-AI product design at minoHealth AI Labs to creating Varve, Hutch, and Scent Cousin. Vancouver, Canada.',
   },
 };
@@ -55,11 +55,13 @@ export default function AboutPage() {
             <div className="lg:col-span-2 space-y-6 sm:space-y-8">
               <div>
                 <p className="text-xs sm:text-sm font-medium tracking-wide text-muted-enhanced mb-4">
-                  Software Developer · React, TypeScript, Next.js
+                  Software Developer & Product Engineer · React, TypeScript, Next.js
                 </p>
                 <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground mb-6">
                   {personalInfo.heroTitle1}
-                  <span className="block text-primary mt-2">{personalInfo.heroTitle2}</span>
+                  {personalInfo.heroTitle2 ? (
+                    <span className="block text-primary mt-2">{personalInfo.heroTitle2}</span>
+                  ) : null}
                 </h1>
                 <div className="space-y-4 sm:space-y-6 text-base sm:text-lg leading-relaxed text-muted-enhanced">
                   <p className="text-lg sm:text-xl leading-relaxed">
@@ -79,7 +81,7 @@ export default function AboutPage() {
                   <div className="relative h-full w-full overflow-hidden rounded-2xl">
                     <Image
                       src="/images/profile-image.jpg"
-                      alt="Kevin Arthur, software developer based in Vancouver, Canada"
+                      alt="Kevin Arthur, software developer and product engineer based in Vancouver, Canada"
                       fill
                       className="object-cover object-top lg:object-center"
                       priority
@@ -98,7 +100,7 @@ export default function AboutPage() {
         <Section>
           <SectionTitle icon={<FaBrain />}>Expertise Areas</SectionTitle>
           <p className="text-muted-foreground mb-6 sm:mb-10 max-w-2xl leading-relaxed text-sm sm:text-base">
-            Engineering first, with the product-design work that decides what gets built.
+            I move between engineering and product design, depending on the project.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 items-stretch">
             {expertiseAreas.map((area, index) => (

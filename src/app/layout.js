@@ -27,18 +27,18 @@ const siteUrl = getSiteUrl();
 
 export const metadata = {
   title: {
-    default: 'Kevin Arthur | Software Developer in Vancouver',
+    default: 'Kevin Arthur | Software Developer & Product Engineer in Vancouver',
     template: '%s | Kevin Arthur Design'
   },
-  description: 'Kevin Arthur is a software developer in Vancouver, Canada. He designs product interfaces and ships them in React and TypeScript, including Varve, Hutch, and Scent Cousin.',
-  keywords: ['Software Developer', 'React', 'TypeScript', 'Next.js', 'Vancouver', 'Canada', 'Varve', 'Hutch', 'Scent Cousin'],
+  description: 'Kevin Arthur is a software developer and product engineer in Vancouver, Canada. He moves between design and engineering depending on the project, including Varve, Hutch, and Scent Cousin.',
+  keywords: ['Software Developer', 'Product Engineer', 'React', 'TypeScript', 'Next.js', 'Vancouver', 'Canada', 'Varve', 'Hutch', 'Scent Cousin'],
   metadataBase: new URL(siteUrl),
   alternates: {
     canonical: './',
   },
   openGraph: {
-    title: 'Kevin Arthur | Software Developer in Vancouver',
-    description: 'Kevin Arthur is a software developer in Vancouver, Canada. He designs product interfaces and ships them in React and TypeScript, including Varve, Hutch, and Scent Cousin.',
+    title: 'Kevin Arthur | Software Developer & Product Engineer in Vancouver',
+    description: 'Kevin Arthur is a software developer and product engineer in Vancouver, Canada. He moves between design and engineering depending on the project, including Varve, Hutch, and Scent Cousin.',
     url: '/',
     siteName: 'Kevin Arthur Design',
     locale: 'en_US',
@@ -48,7 +48,7 @@ export const metadata = {
         url: '/images/og-default.png',
         width: 1200,
         height: 630,
-        alt: 'Kevin Arthur, software developer in Vancouver, Canada. I design product interfaces and ship them in code.',
+        alt: 'Kevin Arthur, software developer and product engineer in Vancouver, Canada. I move between design and engineering depending on the project.',
       },
     ],
   },
@@ -64,9 +64,9 @@ export const metadata = {
     },
   },
   twitter: {
-    title: 'Kevin Arthur | Software Developer in Vancouver',
+    title: 'Kevin Arthur | Software Developer & Product Engineer in Vancouver',
     card: 'summary_large_image',
-    description: 'Software developer in Vancouver, Canada. I design product interfaces and ship them in React and TypeScript.',
+    description: 'Software developer and product engineer in Vancouver, Canada. I move between design and engineering depending on the project.',
     images: ['/images/og-default.png'],
   },
 };

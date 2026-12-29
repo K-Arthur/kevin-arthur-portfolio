@@ -53,10 +53,9 @@ Role on the site is **Product Designer** (matches resume). Not Lead Product Desi
 
 | Item | Held value |
 |------|------------|
-| Projects | 20+ |
 | Designing since | 2018 |
 
-These replaced the old “50+ projects / 7+ years” claims. Hidden until confirmed against the resume.
+Designing since 2018 is confirmed: freelance web and product design started April 2018. The old 20+ projects figure was not verified and is not shown.
 
 ## Tembea
 

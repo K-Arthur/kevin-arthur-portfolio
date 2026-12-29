@@ -7,13 +7,13 @@ import { getCaseStudiesCollectionSchema } from '@/lib/structured-data';
 export const dynamic = 'force-static';
 
 export const metadata = {
-  title: { absolute: 'Software Developer Case Studies | Kevin Arthur' },
+  title: { absolute: 'Software Developer & Product Engineer Case Studies | Kevin Arthur' },
   description: 'Case studies by Kevin Arthur: Varve, Hutch, Scent Cousin, clinical-AI product design at minoHealth, and OpenCode Harness.',
   alternates: {
     canonical: '/case-studies',
   },
   openGraph: {
-    title: 'Software Developer Case Studies | Kevin Arthur',
+    title: 'Software Developer & Product Engineer Case Studies | Kevin Arthur',
     description: 'Varve, Hutch, Scent Cousin, clinical-AI product design, and a deterministic VS Code client: design and code side by side.',
   },
 };

@@ -141,15 +141,15 @@ export default function HomeClient({ posts }) {
         <div className="relative z-10 container-responsive space-y-12">
           <div className="space-y-8 animate-hero-fade">
             <p className="text-xs sm:text-sm font-medium tracking-wide text-muted-enhanced max-w-3xl mx-auto leading-relaxed px-2">
-              Kevin Arthur · Software Developer · Vancouver, Canada
+              Kevin Arthur · Software Developer &amp; Product Engineer · Vancouver, Canada
             </p>
             <h1 className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight text-foreground text-balance">
-              I design product interfaces and <span className="gradient-text-brand">ship them in code.</span>
+              I work across design and <span className="gradient-text-brand">engineering.</span>
             </h1>
 
             <div className="space-y-6 animate-hero-fade" style={{ animationDelay: '0.1s' }}>
               <p className="text-lg md:text-xl text-muted-enhanced max-w-2xl mx-auto leading-relaxed">
-                I design the screens, then I write the React and TypeScript that ships. Right now that is Varve, a local-first design suite in public beta, and Hutch, a desktop assistant that asks before it changes files.
+                Depending on the project, I move between design and engineering. Some work starts with research, Figma, and the interface. Some of it is React, TypeScript, or Rust. Right now that is Varve, a local-first design suite in public beta, and Hutch, a desktop assistant that asks before it changes files.
               </p>
               <p className="text-base md:text-lg text-muted-enhanced max-w-2xl mx-auto leading-relaxed">
                 Before that I spent about 18 months as Product Designer on clinical-AI tools at minoHealth AI Labs. Open to remote roles.
@@ -235,7 +235,7 @@ export default function HomeClient({ posts }) {
               How I work
             </h2>
             <p className="text-base md:text-lg text-muted-enhanced leading-relaxed mb-8">
-              At minoHealth I worked in two-week sprints with the ML and engineering teams, turning model output into screens clinicians could act on. Client work since 2018 has followed the same path: research, Figma, then production code I write and test myself.
+              At minoHealth I worked in two-week sprints with the ML and engineering teams, turning model output into screens clinicians could act on. Client work since 2018 has moved between research, Figma, and interfaces, and React, TypeScript, or Rust, depending on what the project needed.
             </p>
             <Link
               href="/about"
