@@ -15,13 +15,13 @@ export const dynamic = 'force-static';
 
 export const metadata = {
   title: { absolute: 'About Kevin Arthur | Software Developer & Product Engineer in Vancouver' },
-  description: "Software developer and product engineer in Vancouver, Canada. From clinical-AI product design at minoHealth AI Labs to creating Varve, Hutch, and Scent Cousin, live in active buildout.",
+  description: "Kevin Arthur is a software developer and product engineer in Vancouver, Canada. He owned product design for Moremi AI at minoHealth AI Labs and now builds products such as Varve.",
   alternates: {
     canonical: '/about',
   },
   openGraph: {
     title: 'About Kevin Arthur | Software Developer & Product Engineer in Vancouver',
-    description: 'From clinical-AI product design at minoHealth AI Labs to creating Varve, Hutch, and Scent Cousin. Software and production code, side by side. Vancouver, Canada.',
+    description: 'From clinical-AI product design at minoHealth AI Labs to creating Varve, Hutch, and Scent Cousin. Vancouver, Canada.',
   },
 };
 
@@ -55,22 +55,17 @@ export default function AboutPage() {
             <div className="lg:col-span-2 space-y-6 sm:space-y-8">
               <div>
                 <p className="text-xs sm:text-sm font-medium tracking-wide text-muted-enhanced mb-4">
-                  Software Developer · Product Engineer · Full-stack and frontend (React, TypeScript, Next.js)
+                  Software Developer & Product Engineer · React, TypeScript, Next.js
                 </p>
                 <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground mb-6">
                   {personalInfo.heroTitle1}
-                  <span className="block text-primary mt-2">{personalInfo.heroTitle2}</span>
+                  {personalInfo.heroTitle2 ? (
+                    <span className="block text-primary mt-2">{personalInfo.heroTitle2}</span>
+                  ) : null}
                 </h1>
-                <div className="space-y-4 sm:space-y-6 text-base sm:text-lg leading-relaxed text-muted-enhanced">
-                  <p className="text-lg sm:text-xl leading-relaxed">
-                    {personalInfo.summary}
-                  </p>
-                  {personalInfo.differentiationStatement && (
-                    <p className="text-sm sm:text-base md:text-lg leading-relaxed border-l-4 border-primary/30 pl-4 sm:pl-6 bg-card/20 py-3 sm:py-4 rounded-r-xl">
-                      {personalInfo.differentiationStatement}
-                    </p>
-                  )}
-                </div>
+                <p className="text-lg sm:text-xl leading-relaxed text-muted-enhanced">
+                  {personalInfo.summary}
+                </p>
               </div>
             </div>
             <div className="w-full">
@@ -98,7 +93,7 @@ export default function AboutPage() {
         <Section>
           <SectionTitle icon={<FaBrain />}>Expertise Areas</SectionTitle>
           <p className="text-muted-foreground mb-6 sm:mb-10 max-w-2xl leading-relaxed text-sm sm:text-base">
-            Full-stack and frontend engineering first, with the product-design work that shapes what gets built.
+            React, TypeScript, product design, and clinical-AI interfaces.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 items-stretch">
             {expertiseAreas.map((area, index) => (

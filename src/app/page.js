@@ -5,11 +5,11 @@ import HomeClient from './HomeClient';
 export const dynamic = 'force-static';
 
 export const metadata = {
-  title: { absolute: 'Kevin Arthur | Software Developer & Product Engineer' },
-  description: 'Software developer and product engineer in Vancouver, Canada. I design, build and ship React and TypeScript products: Varve, Hutch, Scent Cousin and OpenCode Harness (13,000+ downloads).',
+  title: { absolute: 'Kevin Arthur | Software Developer & Product Engineer in Vancouver' },
+  description: 'Kevin Arthur is a software developer and product engineer in Vancouver, Canada. He designs product interfaces and ships them in React, TypeScript, and Rust, including Varve, Hutch, and Scent Cousin.',
   openGraph: {
-    title: 'Kevin Arthur | Software Developer & Product Engineer',
-    description: 'Software developer and product engineer in Vancouver, Canada. I design, build and ship React and TypeScript products: Varve, Hutch, Scent Cousin and OpenCode Harness (13,000+ downloads).',
+    title: 'Kevin Arthur | Software Developer & Product Engineer in Vancouver',
+    description: 'Kevin Arthur is a software developer and product engineer in Vancouver, Canada. He designs product interfaces and ships them in React, TypeScript, and Rust, including Varve, Hutch, and Scent Cousin.',
     url: '/',
     type: 'website',
     siteName: 'Kevin Arthur Design',
@@ -19,7 +19,7 @@ export const metadata = {
         url: '/images/og-default.png',
         width: 1200,
         height: 630,
-        alt: 'Kevin Arthur — Software Developer & Product Engineer · Vancouver, Canada',
+        alt: 'Kevin Arthur, software developer and product engineer in Vancouver, Canada',
       },
     ],
   },

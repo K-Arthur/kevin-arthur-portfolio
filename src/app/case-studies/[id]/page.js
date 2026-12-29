@@ -1,6 +1,7 @@
 import { getCaseStudyData, getAllCaseStudyIds, isDraftOrNoindex } from '@/lib/case-studies';
 import { notFound } from 'next/navigation';
-import { CloudinaryImage } from '@/components/OptimizedImage';
+import ProjectThumb from '@/components/ProjectThumb';
+import { industryLabel } from '@/lib/industry-label';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import { mdxComponents } from '@/components/MdxComponents';
 import remarkGfm from 'remark-gfm';
@@ -146,8 +147,8 @@ export default async function CaseStudyPage({ params }) {
                       </span>
                     )}
                     {postData.industry && (
-                      <span className="px-3 py-1.5 bg-primary/15 text-primary font-semibold border border-primary/25 rounded-full capitalize">
-                        {postData.industry}
+                      <span className="px-3 py-1.5 bg-primary/15 text-primary font-semibold border border-primary/25 rounded-full">
+                        {industryLabel(postData.industry)}
                       </span>
                     )}
                   </div>
@@ -193,22 +194,23 @@ export default async function CaseStudyPage({ params }) {
                 </Parallax>
               </div>
 
-              {postData.heroImage && (
-                <div className="w-full md:w-1/3 mt-8 md:mt-0 animate-fade-in-right">
-                  <div className="relative overflow-hidden rounded-2xl border border-border/50 shadow-2xl transform hover:scale-105 transition-transform duration-300">
-                    <CloudinaryImage
-                      src={postData.heroImage}
-                      alt={postData.heroImageAlt || `${postData.title} case study preview`}
-                      width={600}
-                      height={400}
-                      preset="thumbnail"
-                      className="w-full h-auto rounded-xl object-cover"
-                      priority
-                      sizes="(max-width: 767px) 100vw, 340px"
-                    />
-                  </div>
+              <div className="w-full md:w-1/3 mt-8 md:mt-0 animate-fade-in-right">
+                <div className="relative overflow-hidden rounded-2xl border border-border/50 shadow-2xl aspect-[16/10] bg-muted/30">
+                  <ProjectThumb
+                    src={postData.heroImage}
+                    alt={postData.heroImageAlt || `${postData.title} case study preview`}
+                    id={postData.id}
+                    title={postData.title}
+                    role={postData.role}
+                    industry={postData.industry}
+                    fill
+                    preset="thumbnail"
+                    className="object-cover object-top"
+                    priority
+                    sizes="(max-width: 767px) 100vw, 340px"
+                  />
                 </div>
-              )}
+              </div>
             </div>
           </div>
         </header>
@@ -221,6 +223,7 @@ export default async function CaseStudyPage({ params }) {
               components={mdxComponents}
               options={{
                 parseFrontmatter: true,
+                blockJS: false,
                 mdxOptions: {
                   remarkPlugins: [remarkGfm],
                 },

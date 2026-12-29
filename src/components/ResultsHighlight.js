@@ -22,7 +22,7 @@ function AnimatedValue({ value, isInView }) {
     };
 
     const { numericPart, suffix } = parseValue(value);
-    const isAnimatable = numericPart !== null && !isNaN(numericPart);
+    const isAnimatable = numericPart !== null && !isNaN(numericPart) && !/[0-9]/.test(suffix);
 
     useEffect(() => {
         if (!isInView || hasAnimated.current || !isAnimatable || shouldReduceMotion) {

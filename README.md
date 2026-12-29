@@ -1,18 +1,18 @@
-# Kevin Arthur — Product Designer & Design Engineer
+# Kevin Arthur: Software Developer & Product Engineer
 
 Source code for [kevinarthur.design](https://www.kevinarthur.design),
-a portfolio showcasing product design, design engineering, and
-case studies for Varve, Hutch, OpenCode Harness, and client work.
+a portfolio of software and product work, including Varve, Hutch,
+Scent Cousin, OpenCode Harness, and clinical-AI design at minoHealth.
 
 ## What this site demonstrates
 
-- Product design for complex workflows (local-first tools, AI interfaces)
-- Design engineering: TypeScript, React, Next.js, Framer Motion
-- Component systems, motion design, and accessibility
+- Product interfaces designed and shipped in React and TypeScript
+- Local-first tools, AI interfaces, and clinical workflows
+- Component systems, motion, and accessibility
 
 ## Tech stack
 
-- **Framework:** [Next.js](https://nextjs.org/) 14 (App Router)
+- **Framework:** [Next.js](https://nextjs.org/) (App Router)
 - **Styling:** [Tailwind CSS](https://tailwindcss.com/)
 - **Animations:** [Framer Motion](https://www.framer.com/motion/)
 - **3D:** [React Three Fiber](https://docs.pmnd.rs/react-three-fiber/) + Drei
@@ -37,15 +37,14 @@ content/          MDX case studies
 public/images/    Static assets
 src/app/          Next.js pages and layouts
 src/components/   Reusable React components
-src/data/         Portfolio data and categories
+src/data/         Portfolio data and case-study figures
 ```
 
 ## Content management
 
 - **Personal info, skills, experience:** `src/data/portfolio-data.js`
-- **Work projects:** Add images to `public/images/work/<Project Name>/`,
-  then assign in `src/data/categories.json`
 - **Case studies:** Add `.mdx` files to `content/case-studies/`
+- **Hutch figures:** `src/data/hutch-figures.js` and `public/images/case-studies/hutch/`
 
 ## License
 

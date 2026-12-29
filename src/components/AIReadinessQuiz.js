@@ -6,6 +6,7 @@ import { FaArrowRight, FaArrowLeft, FaCheckCircle, FaExclamationTriangle, FaTime
 import ConfettiCelebration from './ConfettiCelebration';
 import AchievementBadge, { ACHIEVEMENTS, AchievementBadgeCompact } from './AchievementBadge';
 import { trackQuizEvent } from '@/lib/analytics-store';
+import { addLeadScorePoints } from '@/lib/lead-scoring';
 
 const QUIZ_STORAGE_KEY = 'ai-readiness-quiz-progress';
 const BENCHMARK_STORAGE_KEY = 'ai-readiness-quiz-benchmarks';
@@ -255,6 +256,7 @@ export default function AIReadinessQuiz({ className = '', compact = false, noBac
   const [benchmarkData, setBenchmarkData] = useState(null);
   const [hasTrackedStart, setHasTrackedStart] = useState(false);
   const [activeResultsTab, setActiveResultsTab] = useState('insights');
+  const [showShareModal, setShowShareModal] = useState(false);
   const quizRef = useRef(null); // Added quizRef
   const shareModalRef = useRef(null);
   const shareModalPreviousFocusRef = useRef(null);
@@ -323,7 +325,6 @@ export default function AIReadinessQuiz({ className = '', compact = false, noBac
   const [unlockedAchievements, setUnlockedAchievements] = useState([]);
   const [showCelebration, setShowCelebration] = useState(false);
   const [quizStartTime, setQuizStartTime] = useState(null);
-  const [showShareModal, setShowShareModal] = useState(false);
 
   const totalScore = Object.values(answers).reduce((sum, score) => sum + score, 0);
   const maxScore = questions.length * 2;

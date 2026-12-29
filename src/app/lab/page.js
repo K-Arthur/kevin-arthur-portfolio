@@ -31,7 +31,7 @@ const resources = [
   {
     id: 'ai-readiness-quiz',
     title: 'AI Interface Pattern Explorer',
-    description: 'Interactive exploration of confidence UI patterns, uncertainty handling, and human-in-the-loop workflows. Based on design decisions from 500+ facility healthcare AI deployment.',
+    description: 'Interactive exploration of confidence UI patterns, uncertainty handling, and human-in-the-loop workflows, based on clinical-AI interface work.',
     type: 'quiz',
     status: 'available',
     tags: ['AI', 'UX Patterns', 'Confidence UI'],
@@ -69,7 +69,7 @@ export default function LabPage() {
               </h1>
 
               <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed mb-8">
-                Experiments from production work—design system architecture, AI interface patterns, and component engineering.
+                Experiments from production work: design system architecture, AI interface patterns, and component engineering.
                 Each includes problem context, implementation approach, and lessons learned.
               </p>
 

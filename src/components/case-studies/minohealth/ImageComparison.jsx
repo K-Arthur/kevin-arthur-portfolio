@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useRef, useEffect } from "react";
-import Image from "next/image";
+import { CloudinaryImage } from "@/components/OptimizedImage";
 
 export default function ImageComparison({ beforeImage, afterImage, beforeLabel = "Before", afterLabel = "After" }) {
     const [sliderPosition, setSliderPosition] = useState(50);
@@ -57,12 +57,13 @@ export default function ImageComparison({ beforeImage, afterImage, beforeLabel =
         >
             {/* Background Image (Right/After) */}
             <div className="absolute inset-0 w-full h-full">
-                <Image
+                <CloudinaryImage
                     src={afterImage}
                     alt={afterLabel}
                     fill
+                    preset="gallery"
                     className="object-cover"
-                    priority={false}
+                    sizes="(max-width: 768px) 100vw, 850px"
                 />
             </div>
 
@@ -71,12 +72,13 @@ export default function ImageComparison({ beforeImage, afterImage, beforeLabel =
                 className="absolute top-0 left-0 bottom-0 w-full h-full overflow-hidden"
                 style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
             >
-                <Image
+                <CloudinaryImage
                     src={beforeImage}
                     alt={beforeLabel}
                     fill
+                    preset="gallery"
                     className="object-cover"
-                    priority={false}
+                    sizes="(max-width: 768px) 100vw, 850px"
                 />
             </div>
 
