@@ -13,8 +13,8 @@ export const HUTCH_FIGURES = {
   },
   'figma-quick-start': {
     src: '/images/case-studies/hutch/figma-quick-start.webp',
-    caption: 'Figma frames for the quick start next to the built screens',
-    alt: 'Figma frames for the Hutch quick start, the welcome screen and the model picker, beside the built quick start and setup screens',
+    caption: 'Figma frames for connecting an AI service and picking a local model next to the built screens',
+    alt: 'Figma frames for the Hutch AI service connection and local model picker beside the built quick start and setup screens',
   },
   'quick-start': {
     src: '/images/case-studies/hutch/quick-start.png',
@@ -39,7 +39,7 @@ export const HUTCH_FIGURES = {
   'appimage-setup': {
     src: '/images/case-studies/hutch/appimage-setup.png',
     caption: 'The AppImage opened from a fresh home folder, with setup showing',
-    alt: 'Hutch desktop app in dark mode showing the Setup quick start screen with four starting points and the starter model note',
+    alt: 'Terminal launch line for Hutch_0.1.0_amd64.AppImage above the Hutch desktop app in dark mode showing the Setup quick start screen with four starting points and the starter model note',
   },
   'linux-checksums': {
     src: '/images/case-studies/hutch/linux-checksums.png',
