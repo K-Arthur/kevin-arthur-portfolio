@@ -8,7 +8,7 @@ export const personalInfo = {
   email: 'hello@kevinarthur.design',
   phone: '+1 672-380-2593',
   tel: '+16723802593',
-  summary: "I take complex products from research and Figma to production React and TypeScript.",
+  summary: "I design product interfaces and ship them in React and TypeScript. When the work needs research and Figma first, I still do that, then I write the production code.",
   heroTitle1: 'Software Developer',
   heroTitle2: 'Product Engineer',
   differentiationStatement: 'I build React, TypeScript, and Next.js products end to end, and I design the interface when the work calls for it.',
@@ -34,7 +34,7 @@ export const recognition = [
 export const featuredCaseStudy = {
   id: 'varve',
   title: 'Varve: a local-first design suite I designed and shipped in code',
-  summary: 'Creator of Varve, a free, local-first design suite in public beta (v0.6.0) — six task workspaces on a React/TypeScript editor and a Rust/WASM engine.',
+  summary: 'Creator of Varve, a free, local-first design suite in public beta (v0.6.0). Six task workspaces on a React/TypeScript editor and a Rust/WASM engine.',
   heroImage: '/images/case-studies/varve/workspace-light.png',
   heroImageAlt: 'Varve editor in light mode: Layers of time poster on the canvas, layers list on the left, typography inspector on the right',
   role: 'Creator & Software Developer',
@@ -112,7 +112,7 @@ export const professionalExperience = [
     description: 'I created and build Varve, a free, local-first design suite: a React/TypeScript editor on a Rust/WASM engine, its own DTCG token design system, and six task workspaces. Public beta v0.6.0 on Linux, macOS and Windows. Source-available (FSL-1.1-MIT).',
     highlights: [
       'Product direction, interface design, and production editor code',
-      'Local-first desktop app — no account required',
+      'Local-first desktop app, no account required',
       'Browser demo at varve.studio/try',
     ],
   },
@@ -144,7 +144,7 @@ export const professionalExperience = [
     company: 'Self Employed',
     location: 'Remote',
     period: 'April 2018 – Current',
-    description: 'Independent product and interface design across fintech, e-commerce, and SaaS — research through handoff and production UI.',
+    description: 'Independent product and interface design across fintech, e-commerce, and SaaS, from research through handoff and production UI.',
     highlights: ['End-to-end design from research to handoff', 'Design systems and component libraries'],
   },
   {
@@ -168,7 +168,7 @@ export const professionalExperience = [
 export const expertiseAreas = [
   {
     title: 'Software & Product Engineering',
-    description: 'Shipping React, TypeScript, and Next.js products end to end — and, on Varve, a Rust/WebAssembly engine — including the interface, not just handing off mocks. On Hutch, a local desktop assistant in Rust and Tauri.',
+    description: 'Shipping React, TypeScript, and Next.js products end to end, including the interface. On Varve that includes a Rust/WebAssembly engine. On Hutch, a local desktop assistant in Rust and Tauri.',
     caseStudyId: 'varve',
   },
   {
@@ -178,12 +178,12 @@ export const expertiseAreas = [
   },
   {
     title: 'Product Design',
-    description: 'End-to-end product design from research to launch. I identify high-leverage problems and design solutions that balance user needs with technical constraints.',
+    description: 'Product design from research to launch. I look for the constraint that actually blocks the work, then design something that can be built.',
     caseStudyId: null,
   },
 ];
 
-export const designPhilosophy = "Great design happens when strategy meets implementation. I design for uncertainty in AI products, and I ship the interface in code so the tokens, states, and constraints stay honest.";
+export const designPhilosophy = "I design for uncertainty in AI products, and I ship the interface in code so the tokens, states, and constraints stay honest.";
 
 export const projects = {
   behance: {
