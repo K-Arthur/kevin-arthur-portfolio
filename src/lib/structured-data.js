@@ -16,7 +16,7 @@ export const personSchema = {
     "givenName": "Kevin",
     "familyName": "Arthur",
     "jobTitle": "Software Developer & Product Engineer",
-    "description": "Software developer and product engineer who moves between design and engineering depending on the project. Creator of Varve, Hutch, and Scent Cousin. Based in Vancouver, Canada.",
+    "description": "Software developer and product engineer. Creator of Varve, Hutch, and Scent Cousin. Based in Vancouver, Canada.",
     "url": BASE_URL,
     "image": toAbsoluteUrl('/images/profile-image.jpg'),
     "sameAs": [
@@ -148,7 +148,7 @@ export const websiteSchema = {
     "@type": "WebSite",
     "@id": `${BASE_URL}/#website`,
     "name": "Kevin Arthur Design",
-    "description": "Software developer and product engineer in Vancouver, Canada. I move between design and engineering depending on the project.",
+    "description": "Software developer and product engineer in Vancouver, Canada. Product interfaces and production code for Varve, Hutch, and Scent Cousin.",
     "url": BASE_URL,
     "inLanguage": "en-US",
     "author": {
@@ -234,7 +234,7 @@ export const workingWithMeFaq = [
     },
     {
         question: 'What do you build?',
-        answer: 'I move between design and engineering depending on the project. Some work is research, Figma, and the interface. Some of it is React, TypeScript, Next.js, or Rust. Recent work includes Varve, a free local-first design suite, source-available (FSL-1.1-MIT), public beta v0.6.0; Hutch, a desktop assistant still in development that runs locally and asks before it changes files; Scent Cousin, a fragrance companion live in active buildout with a 139,638-record catalogue; and OpenCode Harness, a VS Code client with 13,000+ downloads.',
+        answer: 'Some work is research, Figma, and the interface. Some of it is React, TypeScript, Next.js, or Rust. Recent work includes Varve, a free local-first design suite, source-available (FSL-1.1-MIT), public beta v0.6.0; Hutch, a desktop assistant still in development that runs locally and asks before it changes files; Scent Cousin, a fragrance companion live in active buildout with a 139,638-record catalogue; and OpenCode Harness, a VS Code client with 13,000+ downloads.',
     },
     {
         question: 'How do we start?',

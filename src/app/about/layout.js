@@ -1,6 +1,6 @@
 export const metadata = {
     title: 'About',
-    description: 'Software developer and product engineer in Vancouver, Canada. I move between design and engineering depending on the project. Creator of Varve.',
+    description: 'Software developer and product engineer in Vancouver, Canada. Creator of Varve. Product design at minoHealth AI Labs.',
     alternates: {
         canonical: '/about',
     },

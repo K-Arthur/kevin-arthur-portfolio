@@ -6,10 +6,10 @@ export const dynamic = 'force-static';
 
 export const metadata = {
   title: { absolute: 'Kevin Arthur | Software Developer & Product Engineer in Vancouver' },
-  description: 'Kevin Arthur is a software developer and product engineer in Vancouver, Canada. He moves between design and engineering depending on the project, including Varve, Hutch, and Scent Cousin.',
+  description: 'Kevin Arthur is a software developer and product engineer in Vancouver, Canada. He designs product interfaces and ships them in React, TypeScript, and Rust, including Varve, Hutch, and Scent Cousin.',
   openGraph: {
     title: 'Kevin Arthur | Software Developer & Product Engineer in Vancouver',
-    description: 'Kevin Arthur is a software developer and product engineer in Vancouver, Canada. He moves between design and engineering depending on the project, including Varve, Hutch, and Scent Cousin.',
+    description: 'Kevin Arthur is a software developer and product engineer in Vancouver, Canada. He designs product interfaces and ships them in React, TypeScript, and Rust, including Varve, Hutch, and Scent Cousin.',
     url: '/',
     type: 'website',
     siteName: 'Kevin Arthur Design',

@@ -8,10 +8,9 @@ export const personalInfo = {
   email: 'hello@kevinarthur.design',
   phone: '+1 672-380-2593',
   tel: '+16723802593',
-  summary: "I work across design and engineering, at different depths on different projects. Some projects start with research, Figma, and the interface. Others are React, TypeScript, or Rust. I move between those depending on what the work needs.",
+  summary: "Some of my work is mostly design. At minoHealth I owned the product design for Moremi AI. Some is mostly code. Varve's editor is React and TypeScript on a Rust/WebAssembly engine. Most of what I build now needs both, so I do both.",
   heroTitle1: 'Software Developer & Product Engineer',
   heroTitle2: '',
-  differentiationStatement: 'I build React, TypeScript, and Next.js products, and on some projects I also do the research, Figma, and interface work.',
 };
 
 export const recognition = [

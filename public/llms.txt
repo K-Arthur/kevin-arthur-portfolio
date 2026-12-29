@@ -1,6 +1,6 @@
 # Kevin Arthur
 
-Kevin Arthur is a software developer and product engineer based in Vancouver, Canada. He moves between design (research, Figma, interfaces) and engineering (React, TypeScript, Rust) depending on the project.
+Kevin Arthur is a software developer and product engineer based in Vancouver, Canada. Some of his work is research, Figma, and interfaces. Some of it is React, TypeScript, and Rust.
 
 ## Products
 
