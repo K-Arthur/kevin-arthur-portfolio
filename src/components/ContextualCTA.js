@@ -34,6 +34,14 @@ const industryContent = {
         headline: "Building a creative tool or design product?",
         subtext: "I designed and shipped Varve, a free local-first design suite in public beta v0.6.0, source-available (FSL-1.1-MIT), end to end in React, TypeScript, and Rust.",
     },
+    'desktop assistant': {
+        headline: "Building a local assistant that has to ask first?",
+        subtext: "I designed and built Hutch, a desktop assistant that runs on Windows and Linux and asks before it changes files or sends anything.",
+    },
+    fragrance: {
+        headline: "Building a catalogue people can trust?",
+        subtext: "I designed and built Scent Cousin, a privacy-first fragrance companion with no accounts and a catalogue that keeps its sources.",
+    },
     general: {
         headline: "Hiring a software developer or product engineer?",
         subtext: "If you need someone who builds React and TypeScript products end to end, get in touch.",

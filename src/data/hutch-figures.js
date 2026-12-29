@@ -8,9 +8,9 @@
  */
 export const HUTCH_FIGURES = {
   'desktop-chat': {
-    src: '',
+    src: '/images/case-studies/hutch/desktop-approval.png',
     caption: 'The Hutch desktop app with a chat open and an approval card waiting',
-    alt: 'Placeholder for a screenshot of the Hutch desktop app with a chat open and an approval card waiting',
+    alt: 'Hutch desktop app showing a private chat with an approval card waiting for a write to private-secret.txt',
   },
   'figma-quick-start': {
     src: '',
@@ -33,9 +33,9 @@ export const HUTCH_FIGURES = {
     alt: 'Placeholder for a Telegram chat where Hutch refuses a yes reply while an approval is waiting',
   },
   'desktop-approval': {
-    src: '',
+    src: '/images/case-studies/hutch/desktop-approval.png',
     caption: 'The same approval waiting in the desktop app',
-    alt: 'Placeholder for the same Hutch approval waiting in the desktop app',
+    alt: 'Hutch desktop app showing an approval card waiting for a write to private-secret.txt, with Approve once and Deny actions',
   },
   'appimage-setup': {
     src: '',

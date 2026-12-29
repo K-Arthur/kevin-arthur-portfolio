@@ -40,10 +40,13 @@ export default function CaseStudyFigure({
         >
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center">
             <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">
-              Screenshot pending
+              Hutch
             </span>
             <span className="max-w-md text-base md:text-lg font-medium leading-snug text-foreground/80 text-balance">
               {imageCaption || imageAlt}
+            </span>
+            <span className="text-xs text-muted-foreground">
+              Screenshot not published yet
             </span>
           </div>
         </div>
