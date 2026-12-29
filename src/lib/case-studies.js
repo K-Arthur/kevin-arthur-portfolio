@@ -81,7 +81,7 @@ export const getSortedCaseStudiesData = cache(() => {
   return allPostsData;
 });
 
-/** Public listings and sitemap — drafts stay on disk and generate a noindex page. */
+/** Public listings and sitemap, drafts stay on disk and generate a noindex page. */
 export function getListedCaseStudiesData() {
   return getSortedCaseStudiesData().filter(isListedCaseStudy);
 }

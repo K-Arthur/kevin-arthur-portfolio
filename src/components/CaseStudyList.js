@@ -6,34 +6,68 @@ import { CursorTrigger } from '@/components/CursorProvider';
 import { FaArrowRight, FaRocket, FaFlask, FaHammer } from '@/lib/icons';
 import ProjectThumb from '@/components/ProjectThumb';
 import { industryLabel } from '@/lib/industry-label';
+import { cardHighlight, cardMeta, cardSummary, cardTitle } from '@/lib/card-presentation';
 
 const CometCard = dynamic(
   () => import('@/components/ui/comet-card').then(mod => mod.CometCard),
   { ssr: false }
 );
 
+function StatusBadge({ status }) {
+  if (status === 'concept') {
+    return (
+      <span className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold bg-amber-100 text-amber-950 dark:bg-amber-200 dark:text-amber-950 rounded-full shadow-sm">
+        <FaFlask className="w-3 h-3" aria-hidden="true" />
+        Concept
+      </span>
+    );
+  }
+  if (status === 'in-progress') {
+    return (
+      <span className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold bg-sky-100 text-sky-950 dark:bg-sky-200 dark:text-sky-950 rounded-full shadow-sm">
+        <FaHammer className="w-3 h-3" aria-hidden="true" />
+        In development
+      </span>
+    );
+  }
+  if (status === 'live-buildout') {
+    return (
+      <span className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold bg-emerald-100 text-emerald-950 dark:bg-emerald-200 dark:text-emerald-950 rounded-full shadow-sm">
+        <FaRocket className="w-3 h-3" aria-hidden="true" />
+        Live, in buildout
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold bg-emerald-100 text-emerald-950 dark:bg-emerald-200 dark:text-emerald-950 rounded-full shadow-sm">
+      <FaRocket className="w-3 h-3" aria-hidden="true" />
+      Shipped
+    </span>
+  );
+}
+
 const CaseStudyList = ({ posts }) => {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-10">
-      {posts.map(({ id, title, summary, role, duration, industry, status, results, heroImage, heroImageAlt, cardImage, cardImageAlt }, index) => {
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8 items-stretch">
+      {posts.map((post, index) => {
+        const { id, role, industry, status, heroImage, heroImageAlt, cardImage, cardImageAlt } = post;
+        const title = cardTitle(post);
+        const summary = cardSummary(post);
+        const meta = cardMeta(post);
+        const highlight = cardHighlight(post);
         const cardSrc = cardImage || heroImage;
         const cardAlt = cardImage ? (cardImageAlt || title) : (heroImageAlt || title);
         const isConcept = status === 'concept';
-        const isInProgress = status === 'in-progress';
-        const isLiveBuildout = status === 'live-buildout';
-        const primaryMetric = results?.[0];
-        const secondaryMetrics = results?.slice(1, 3);
-        
+
         return (
-          <div
-            key={id}
-            className={index === 0 ? undefined : 'animate-fade-in-up'}
-            style={index === 0 ? undefined : { animationDelay: `${Math.min(index, 4) * 80}ms` }}
-          >
-            <CometCard rotateDepth={8} translateDepth={10}>
-              <div className={`h-full bg-card dark:bg-gradient-to-br dark:from-card/95 dark:via-card/90 dark:to-primary/5 border border-border/50 dark:border-primary/10 rounded-2xl overflow-hidden backdrop-blur-sm transition-all duration-300 hover:border-primary/40 shadow-lg ${isConcept ? 'opacity-90' : ''}`}>
+          <div key={id} className="h-full">
+            <CometCard rotateDepth={8} translateDepth={10} className="h-full">
+              <article className={`h-full bg-card border border-border rounded-2xl overflow-hidden shadow-lg flex flex-col ${isConcept ? 'opacity-90' : ''}`}>
                 <CursorTrigger type="view" text="View">
-                  <Link href={`/case-studies/${id}`} className="block h-full">
+                  <Link
+                    href={`/case-studies/${id}`}
+                    className="flex h-full flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                  >
                     <div className="relative w-full aspect-[16/10] overflow-hidden bg-muted/30">
                       <ProjectThumb
                         src={cardSrc}
@@ -47,103 +81,46 @@ const CaseStudyList = ({ posts }) => {
                         priority={index === 0}
                         fetchPriority={index === 0 ? 'high' : undefined}
                         loading={index === 0 ? 'eager' : undefined}
-                        className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                        className="object-cover object-top"
                         sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 560px"
                       />
-                        <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent pointer-events-none" />
-                        
-                        <div className="absolute top-3 left-3 sm:top-4 sm:left-4 flex flex-wrap gap-1.5 sm:gap-2 max-w-[calc(100%-1.5rem)]">
-                          {isConcept ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-1 sm:px-3 sm:py-1.5 text-xs font-semibold bg-amber-500/90 text-amber-950 rounded-full backdrop-blur-sm shadow-sm">
-                              <FaFlask className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
-                              <span>Concept</span>
-                            </span>
-                          ) : isInProgress ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-1 sm:px-3 sm:py-1.5 text-xs font-semibold bg-sky-500/90 text-sky-950 rounded-full backdrop-blur-sm shadow-sm">
-                              <FaHammer className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
-                              <span className="hidden sm:inline">In Development</span>
-                              <span className="sm:hidden">In Dev</span>
-                            </span>
-                          ) : isLiveBuildout ? (
-                            <span className="inline-flex items-center gap-1 px-2 py-1 sm:px-3 sm:py-1.5 text-xs font-semibold bg-emerald-500/90 text-emerald-950 rounded-full backdrop-blur-sm shadow-sm">
-                              <FaRocket className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
-                              <span className="hidden sm:inline">Live · in buildout</span>
-                              <span className="sm:hidden">Live</span>
-                            </span>
-                          ) : (
-                            <span className="inline-flex items-center gap-1 px-2 py-1 sm:px-3 sm:py-1.5 text-xs font-semibold bg-emerald-500/90 text-emerald-950 rounded-full backdrop-blur-sm shadow-sm">
-                              <FaRocket className="w-2.5 h-2.5 sm:w-3 sm:h-3" />
-                              <span>Shipped</span>
-                            </span>
-                          )}
-                          {industry && (
-                            <span className="px-2 py-1 sm:px-3 sm:py-1.5 text-xs font-medium bg-background/90 text-foreground rounded-full backdrop-blur-sm shadow-sm truncate max-w-[140px] sm:max-w-none">
-                              {industryLabel(industry)}
-                            </span>
-                          )}
-                        </div>
-                    </div>
-                    
-                    <div className="p-4 sm:p-6 md:p-7 flex flex-col">
-                      <h2 className="text-lg sm:text-xl md:text-2xl font-bold text-foreground mb-2 sm:mb-3 hover:text-primary transition-colors duration-300 leading-tight">
-                        {title}
-                      </h2>
-                      
-                      <p className="text-muted-foreground text-sm sm:text-base leading-relaxed mb-3 sm:mb-4 line-clamp-3">
-                        {summary}
-                      </p>
-
-                      {primaryMetric && (
-                        <div className="mb-3 sm:mb-4">
-                          <div className="inline-flex items-baseline gap-1.5 sm:gap-2 flex-wrap">
-                            <span className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tighter text-primary">
-                              {primaryMetric.value}
-                            </span>
-                            <span className="text-xs sm:text-sm font-semibold text-foreground uppercase tracking-wider">
-                              {primaryMetric.label}
-                            </span>
-                          </div>
-                          {primaryMetric.context && (
-                            <p className="text-xs text-muted-foreground mt-0.5 sm:mt-1">
-                              {primaryMetric.context}
-                            </p>
-                          )}
-                        </div>
-                      )}
-                      
-                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-muted-foreground mb-3 sm:mb-4">
-                        <span className="font-medium text-foreground">{role}</span>
-                        {duration && (
-                          <>
-                            <span className="text-border hidden sm:inline">·</span>
-                            <span className="w-full sm:w-auto text-muted-foreground/80">{duration}</span>
-                          </>
+                      <div className="absolute top-3 left-3 flex flex-wrap gap-2 max-w-[calc(100%-1.5rem)]">
+                        <StatusBadge status={status} />
+                        {industry && (
+                          <span className="px-2.5 py-1 text-xs font-medium bg-background text-foreground border border-border rounded-full shadow-sm">
+                            {industryLabel(industry)}
+                          </span>
                         )}
                       </div>
-                      
-                      {secondaryMetrics && secondaryMetrics.length > 0 && (
-                        <div className="flex flex-wrap gap-x-4 sm:gap-x-6 gap-y-2 pt-3 sm:pt-4 border-t border-border/20 mb-3 sm:mb-4">
-                          {secondaryMetrics.map((res, i) => (
-                            <div key={i} className="flex flex-col">
-                              <span className="text-base sm:text-lg font-bold tracking-tight text-foreground">
-                                {res.value}
-                              </span>
-                              <span className="text-xs font-medium text-muted-foreground uppercase tracking-wider">
-                                {res.label}
-                              </span>
-                            </div>
-                          ))}
-                        </div>
+                    </div>
+
+                    <div className="p-5 flex flex-col flex-1 gap-3">
+                      <h3 className="text-xl font-bold text-foreground leading-snug">
+                        {title}
+                      </h3>
+                      <p className="text-sm text-foreground/80 leading-relaxed">
+                        {summary}
+                      </p>
+                      {highlight && (
+                        <p className="text-sm text-foreground">
+                          <span className={highlight.kind === 'metric' ? 'font-semibold text-primary' : 'font-semibold'}>
+                            {highlight.value}
+                          </span>
+                          <span className="text-foreground/75"> · {highlight.label}</span>
+                        </p>
                       )}
-                      
-                      <div className="flex items-center gap-2 text-primary font-semibold text-sm group/link mt-auto">
-                        <span>Read the case study</span>
-                        <FaArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover/link:translate-x-1" />
-                      </div>
+                      <p className="text-sm text-foreground/75">
+                        <span className="font-medium text-foreground">{role}</span>
+                        {meta ? <span> · {meta}</span> : null}
+                      </p>
+                      <span className="mt-auto inline-flex items-center gap-2 text-primary font-semibold text-sm pt-1">
+                        Read the {title} case study
+                        <FaArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </span>
                     </div>
                   </Link>
                 </CursorTrigger>
-              </div>
+              </article>
             </CometCard>
           </div>
         );

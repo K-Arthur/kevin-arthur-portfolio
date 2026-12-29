@@ -6,7 +6,6 @@ import { Suspense, useState, useEffect, useRef } from 'react';
 import { useMounted } from '@/lib/use-mounted';
 import { FaArrowRight, FaDownload, FaGithub } from 'react-icons/fa';
 import MagneticButton from '@/components/MagneticButton';
-import Footer from '@/components/Footer';
 import { FeaturedProjects } from '@/components/FeaturedProjects';
 import { personalInfo } from '@/data/portfolio-data';
 
@@ -35,18 +34,15 @@ const SELECTED_WORK_IDS = [
 
 const CARD_EXTRAS = {
   hutch: {
-    summary: 'A desktop assistant I designed and built. It runs on Windows and Linux, can use a small local model, and asks before it changes files or sends anything.',
     proof: 'A Telegram reply can never approve an action. Channels can ask. They cannot approve.',
     extraLinks: [
       { href: 'https://github.com/K-Arthur/hutch2', label: 'Source' },
     ],
   },
   'scent-cousin': {
-    summary: 'A privacy-first fragrance companion I designed and built. The catalogue is live at scentcousin.com. Affiliate links and product photos are still being finished.',
     proof: 'Every catalogue record is licence-checked and keeps its source, so a claim on the page can be traced back.',
   },
   varve: {
-    summary: 'A local-first design suite I designed and shipped. React and TypeScript on a Rust/WASM engine, running on Linux, macOS, and Windows. No account. Files stay on the machine.',
     proof: 'DTCG tokens become CSS and React, so the inspector and the canvas share one source of truth.',
     extraLinks: [
       { href: 'https://github.com/varvedesign/varve', label: 'Source' },
@@ -54,11 +50,9 @@ const CARD_EXTRAS = {
     ],
   },
   'moremi-ai-multimodal-medical-platform': {
-    summary: 'Clinical workflows for Moremi AI: explicit uncertainty states, and screens clinicians could use on phones and desktops.',
     proof: 'One flow in the order clinicians work: patients, diagnose, review, report.',
   },
   'opencode-harness': {
-    summary: 'A VS Code client I built for the opencode agent. The UI had been trusting cached values. I rebuilt it so the interface re-derives from live state on every change.',
     proof: 'Multi-tab sessions, side-by-side diff review, and checkpoint rollback, so agent work gets reviewed in the editor.',
   },
 };
@@ -287,7 +281,6 @@ export default function HomeClient({ posts }) {
           </div>
         </div>
 
-        <Footer transparent />
       </section>
     </div>
   );
