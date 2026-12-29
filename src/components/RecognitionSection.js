@@ -3,55 +3,33 @@ import { cn } from '@/lib/utils';
 
 export default function RecognitionSection({ className = '' }) {
   const confirmed = recognition.filter((r) => r.confirmed !== false);
-  const mediaItems = confirmed.filter(r => r.type === 'media' || r.type === 'award');
-  const impactItems = confirmed.filter(r => r.type === 'impact');
+  const impactItems = confirmed.filter((r) => r.type === 'impact');
 
-  if (mediaItems.length === 0 && impactItems.length === 0) {
+  if (impactItems.length === 0) {
     return null;
   }
 
   return (
-    <section className={cn('py-8 sm:py-10 md:py-14', className)}>
-      <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-foreground mb-2 text-center">
+    <section className={cn('py-2', className)} aria-labelledby="experience-glance">
+      <h2 id="experience-glance" className="text-2xl sm:text-3xl font-bold text-foreground mb-2">
         Experience at a glance
       </h2>
-      <p className="text-muted-foreground text-center mb-6 sm:mb-8 max-w-xl mx-auto text-sm sm:text-base px-2">
-        Figures aligned with the resume.
+      <p className="text-foreground/75 mb-6 max-w-2xl text-sm sm:text-base">
+        Figures taken from the resume and the case studies.
       </p>
 
-      {mediaItems.length > 0 && (
-        <div className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-8 sm:mb-10">
-          {mediaItems.map((item, index) => (
-            <div
-              key={index}
-              className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl bg-card/50 border border-primary/20 text-foreground text-sm sm:text-base"
-            >
-              <span className="text-xs font-semibold uppercase tracking-wider text-primary shrink-0">
-                Featured
-              </span>
-              <span className="font-bold truncate max-w-[120px] sm:max-w-none">{item.name}</span>
-              <span className="text-muted-foreground hidden sm:inline text-sm">— {item.context}</span>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {impactItems.length > 0 && (
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 max-w-2xl mx-auto">
-          {impactItems.map((item, index) => (
-            <div
-              key={index}
-              className="card-enhanced p-4 sm:p-6 bg-card/30 rounded-2xl border border-border backdrop-blur-sm text-center"
-            >
-              <div className="text-3xl sm:text-4xl font-bold text-primary mb-1">
-                {item.value}
-              </div>
-              <p className="text-sm font-semibold text-foreground">{item.label}</p>
-              <p className="text-xs text-muted-foreground mt-1">{item.context}</p>
-            </div>
-          ))}
-        </div>
-      )}
+      <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+        {impactItems.map((item) => (
+          <li
+            key={item.label}
+            className="p-4 sm:p-5 bg-card rounded-2xl border border-border"
+          >
+            <p className="text-2xl sm:text-3xl font-bold text-primary mb-1">{item.value}</p>
+            <p className="text-sm font-semibold text-foreground">{item.label}</p>
+            <p className="text-sm text-foreground/75 mt-1">{item.context}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

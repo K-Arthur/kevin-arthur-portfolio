@@ -146,12 +146,21 @@ export default function MobileMenu({ isOpen, onClose, navLinks }) {
                             className="bg-card rounded-t-3xl border-t border-x border-border/50 shadow-2xl"
                             style={{ paddingBottom: 'env(safe-area-inset-bottom, 24px)' }}
                         >
-                            {/* Drag Handle */}
-                            <div
-                                className="flex justify-center pt-3 pb-2 cursor-grab active:cursor-grabbing"
-                                onPointerDown={(e) => dragControls.start(e)}
-                            >
-                                <div className="w-12 h-1.5 bg-muted-foreground/30 rounded-full" />
+                            <div className="flex items-center justify-between px-4 pt-3 pb-1">
+                                <div
+                                    className="flex justify-center flex-1 cursor-grab active:cursor-grabbing"
+                                    onPointerDown={(e) => dragControls.start(e)}
+                                    aria-hidden="true"
+                                >
+                                    <div className="w-12 h-1.5 bg-muted-foreground/30 rounded-full" />
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={onClose}
+                                    className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-lg text-foreground"
+                                >
+                                    Close menu
+                                </button>
                             </div>
 
                             {/* Navigation Links */}
@@ -185,7 +194,7 @@ export default function MobileMenu({ isOpen, onClose, navLinks }) {
                                                             className="ml-auto text-primary"
                                                             layoutId="mobile-active-indicator"
                                                         >
-                                                            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                                                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                                                             </svg>
                                                         </motion.span>
@@ -201,19 +210,16 @@ export default function MobileMenu({ isOpen, onClose, navLinks }) {
                             <div className="px-4 pb-4 space-y-3">
                                 <Button asChild variant="outline" className="w-full rounded-xl py-6 text-lg font-semibold border-primary/20 hover:bg-primary/5">
                                     <a href="https://github.com/K-Arthur" target="_blank" rel="noopener noreferrer" onClick={onClose}>
-                                        <span className="mr-2">⌘</span>
                                         GitHub
                                     </a>
                                 </Button>
                                 <Button asChild variant="outline" className="w-full rounded-xl py-6 text-lg font-semibold border-primary/20 hover:bg-primary/5">
                                     <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" download="Kevin_Arthur_Resume.pdf" onClick={onClose}>
-                                        <span className="mr-2">📄</span>
-                                        Download Resume
+                                        Download resume
                                     </a>
                                 </Button>
                                 <Button asChild className="w-full rounded-xl py-6 text-lg font-semibold shadow-lg shadow-primary/20">
                                     <Link href="/contact" onClick={onClose}>
-                                        <span className="mr-2">✉️</span>
                                         Get in touch
                                     </Link>
                                 </Button>
@@ -226,7 +232,7 @@ export default function MobileMenu({ isOpen, onClose, navLinks }) {
                                     className="flex items-center justify-center gap-2 w-full py-3 rounded-xl text-foreground hover:bg-muted transition-all font-medium"
                                     onClick={onClose}
                                 >
-                                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
                                     </svg>
                                     <span>Home</span>

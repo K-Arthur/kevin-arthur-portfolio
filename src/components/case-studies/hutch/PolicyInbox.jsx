@@ -1,108 +1,133 @@
 'use client';
 
-import { useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
+import { DemoShell, choiceClass } from '@/components/case-studies/DemoShell';
+import { HutchFrame, hutchPrimary, hutchQuiet } from './HutchFrame';
 
 const ACTIONS = [
   {
     id: 'write',
     label: 'Write a file in the Hutch folder',
+    command: 'Write practice.txt',
+    rule: 'Writes in the Hutch folder wait for a yes.',
     outcome: 'park',
-    outcomeLabel: 'Parked for approval',
-    detail:
-      'When the Hutch folder is set up, it is added to the allowed paths with automatic approval turned off, so writes inside it wait for a yes.',
   },
   {
     id: 'send',
     label: 'Send something new',
+    command: 'Send a new message',
+    rule: 'A new send always needs a person.',
     outcome: 'park',
-    outcomeLabel: 'Needs a person',
-    detail: 'A new send always needs a person.',
   },
   {
     id: 'carveout',
     label: 'Pay, sign, or delete',
-    outcome: 'deny',
-    outcomeLabel: 'Refused outright',
-    detail:
-      'Paying, signing and deleting are refused outright by the tool path, even if the policy check would allow them.',
+    command: 'Delete a file',
+    rule: 'Paying, signing and deleting are refused by the tool path.',
+    outcome: 'tool',
   },
 ];
 
-const OUTCOMES = [
-  { id: 'allow', label: 'Allow', hint: 'The action may run.' },
-  { id: 'deny', label: 'Deny', hint: 'The action is refused.' },
-  { id: 'park', label: 'Park', hint: 'It waits in the approval inbox.' },
-];
-
 export default function PolicyInbox() {
-  const [active, setActive] = useState('write');
   const reduce = useReducedMotion();
-  const action = ACTIONS.find((item) => item.id === active);
+  const [actionId, setActionId] = useState(null);
+  const [phase, setPhase] = useState('idle');
+  const [decision, setDecision] = useState(null);
+  const action = ACTIONS.find((item) => item.id === actionId) || null;
+
+  useEffect(() => {
+    if (phase !== 'travel') return undefined;
+    const timer = setTimeout(() => setPhase('landed'), reduce ? 0 : 500);
+    return () => clearTimeout(timer);
+  }, [phase, reduce]);
+
+  const run = (id) => {
+    setActionId(id);
+    setDecision(null);
+    setPhase(reduce ? 'landed' : 'travel');
+  };
+
+  const landed = phase === 'landed';
+  const parked = Boolean(action) && landed && action.outcome === 'park' && !decision;
+  const status = !action
+    ? 'No action is waiting yet.'
+    : !landed
+    ? phase === 'travel'
+      ? `${action.label} is moving through the policy check.`
+      : 'No action is waiting yet.'
+    : action.outcome === 'tool'
+      ? 'The tool path refused this action. Approval does not change that.'
+      : decision === 'approve'
+        ? 'Approved in the inbox. The write or send may run.'
+        : decision === 'deny'
+          ? 'Denied in the inbox. The action does not run.'
+          : 'Parked. The action waits in the approval inbox.';
 
   return (
-    <div className="w-full max-w-3xl mx-auto my-12 p-6 md:p-8 rounded-2xl border border-border bg-card shadow-xl">
-      <div className="mb-6">
-        <h3 className="font-bold text-lg">Every action hits a policy check</h3>
-        <p className="text-sm text-muted-foreground">
-          Pick an action. The check can allow it, deny it, or park it for approval.
-        </p>
+    <DemoShell
+      title="Every action hits a policy check"
+      intro="Pick an action. The check can allow it, deny it, or park it for approval."
+    >
+      <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap" role="group" aria-label="Proposed actions">
+        {ACTIONS.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            aria-pressed={item.id === actionId}
+            onClick={() => run(item.id)}
+            className={`${choiceClass(item.id === actionId)} sm:flex-1`}
+          >
+            {item.label}
+          </button>
+        ))}
       </div>
 
-      <div className="flex flex-col sm:flex-row sm:flex-wrap gap-2 mb-5" role="tablist" aria-label="Proposed actions">
-        {ACTIONS.map((item) => {
-          const selected = item.id === active;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              aria-selected={selected}
-              onClick={() => setActive(item.id)}
-              className={`px-3 py-2 rounded-lg text-sm font-medium border text-left min-h-[44px] transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 ${
-                selected
-                  ? 'bg-primary text-primary-foreground border-primary'
-                  : 'bg-background border-border text-foreground/80 hover:bg-secondary'
-              }`}
-            >
-              {item.label}
-            </button>
-          );
-        })}
-      </div>
-
-      <div className="grid grid-cols-3 gap-2 mb-5" aria-hidden="true">
-        {OUTCOMES.map((outcome) => {
-          const lit = action?.outcome === outcome.id;
-          return (
-            <div
-              key={outcome.id}
-              className={`rounded-xl border px-3 py-3 text-center transition-colors ${
-                lit
-                  ? 'border-primary bg-primary/10 text-foreground'
-                  : 'border-border/60 bg-background/60 text-muted-foreground'
-              }`}
-            >
-              <div className="text-sm font-semibold">{outcome.label}</div>
-              <div className="text-[11px] mt-1 leading-snug">{outcome.hint}</div>
+      <div className="mt-4">
+        <HutchFrame title="Approvals">
+          <p className="text-xs font-semibold uppercase tracking-wide text-[#fbbf24]">Waiting on you</p>
+          {!action || !landed ? (
+            <p className="mt-3 text-sm text-[#d4d4d8]">
+              {phase === 'travel' ? 'Checking the policy…' : 'No action is waiting yet.'}
+            </p>
+          ) : (
+            <div className="mt-3 rounded-xl border border-[#2a2a2e] bg-[#161618] p-3">
+              <p className="text-sm font-semibold">Hutch wants to: {action.command}</p>
+              <p className="mt-2 text-xs font-semibold text-[#a1a1aa]">Why it parked</p>
+              <p className="mt-1 text-sm text-[#e4e4e7]">{action.rule}</p>
+              {parked && (
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <button type="button" className={hutchPrimary()} onClick={() => setDecision('approve')}>
+                    Approve once
+                  </button>
+                  <button type="button" className={hutchQuiet()} onClick={() => setDecision('deny')}>
+                    Deny
+                  </button>
+                </div>
+              )}
+              {landed && action.outcome === 'tool' && (
+                <div className="mt-3">
+                  <button type="button" className={hutchQuiet()} onClick={() => setDecision('approve')}>
+                    Try to approve anyway
+                  </button>
+                  {decision === 'approve' && (
+                    <p className="mt-2 text-sm text-[#fecaca]">Still refused. The tool path does not run this action.</p>
+                  )}
+                </div>
+              )}
+              {decision && action.outcome === 'park' && (
+                <p className="mt-3 text-sm text-[#d4d4d8]">
+                  {decision === 'approve' ? 'Approved once.' : 'Denied.'}
+                </p>
+              )}
             </div>
-          );
-        })}
+          )}
+        </HutchFrame>
       </div>
 
-      <motion.div
-        key={action.id}
-        initial={reduce ? false : { opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="rounded-xl border border-border bg-background p-4"
-        role="status"
-        aria-live="polite"
-      >
-        <div className="text-xs font-semibold uppercase tracking-wider text-primary mb-1">
-          {action.outcomeLabel}
-        </div>
-        <p className="text-sm text-foreground/85 leading-relaxed">{action.detail}</p>
-      </motion.div>
-    </div>
+      <p className="mt-3 text-sm text-foreground" role="status" aria-live="polite">
+        {status}
+      </p>
+    </DemoShell>
   );
 }

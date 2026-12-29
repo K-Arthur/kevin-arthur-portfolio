@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useReducedMotion } from 'framer-motion';
 
@@ -15,13 +15,16 @@ export default function DecisionStory({
 }) {
   const [expanded, setExpanded] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+  const panelId = useId();
 
   return (
     <div className="my-8 rounded-xl border border-border/50 overflow-hidden bg-card">
       <button
+        type="button"
         onClick={() => setExpanded(!expanded)}
         className="w-full text-left p-5 flex items-start gap-3 group hover:bg-secondary/20 transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-inset"
         aria-expanded={expanded}
+        aria-controls={panelId}
       >
         <span className={`flex-shrink-0 w-7 h-7 rounded-md flex items-center justify-center text-sm font-bold transition-colors mt-0.5 ${expanded ? 'bg-primary text-primary-foreground' : 'bg-primary/15 text-primary'}`} aria-hidden="true">
           {expanded ? '−' : '+'}
@@ -34,6 +37,7 @@ export default function DecisionStory({
       <AnimatePresence>
         {expanded && (
           <motion.div
+            id={panelId}
             initial={prefersReducedMotion ? { opacity: 1 } : { opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}

@@ -16,9 +16,44 @@ export const personalInfo = {
 export const recognition = [
   {
     type: 'impact',
-    value: '2018',
-    label: 'Designing since',
-    context: 'Freelance web and product design started April 2018',
+    value: '18 mo',
+    label: 'minoHealth',
+    context: 'Product design from November 2023 to May 2025',
+    confirmed: true,
+  },
+  {
+    type: 'impact',
+    value: '23',
+    label: 'Clinician interviews',
+    context: 'Plus 15 contextual inquiries in Accra, Lagos, and Nairobi',
+    confirmed: true,
+  },
+  {
+    type: 'impact',
+    value: '100,000+',
+    label: 'HealthLink records',
+    context: 'Clinical data coordination at HealthLink',
+    confirmed: true,
+  },
+  {
+    type: 'impact',
+    value: '139,638',
+    label: 'Catalogue records',
+    context: 'Scent Cousin catalogue, live in active buildout',
+    confirmed: true,
+  },
+  {
+    type: 'impact',
+    value: 'v0.6.0',
+    label: 'Varve public beta',
+    context: 'Released 3 Nov 2026 for Linux, macOS, and Windows',
+    confirmed: true,
+  },
+  {
+    type: 'impact',
+    value: '68% to 94%',
+    label: 'Moremi task completion',
+    context: 'A/B tests of the initial interface, from the Moremi case study',
     confirmed: true,
   },
 ];

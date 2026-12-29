@@ -24,7 +24,7 @@ const FAILURES = [
     rootCause: 'Bundled WebKit/GTK was compiled against Ubuntu 22.04 and incompatible with newer Mesa/EGL graphics stacks.',
     assumption: 'Bundling a WebKit would provide consistent rendering across Linux distributions.',
     fix: 'Rebuilt the bundled browser from a compatible base, added container-based smoke tests for AppImage on multiple distros.',
-    lesson: 'Cross-platform support is not achieved when something compiles — it is achieved when important workflows behave consistently under different system constraints.',
+    lesson: 'Cross-platform support is not achieved when something compiles. It is achieved when important workflows behave consistently under different system constraints.',
   },
   {
     symptom: 'Git history rewrite dropped active work',
@@ -35,7 +35,7 @@ const FAILURES = [
   },
   {
     symptom: 'Git LFS bandwidth exhausted at 1.12 GB',
-    rootCause: 'Large binary assets (screenshots,模型, build artifacts) consumed the LFS bandwidth budget faster than anticipated.',
+    rootCause: 'Large binary assets (screenshots and build artifacts) consumed the LFS bandwidth budget faster than anticipated.',
     assumption: 'Git LFS would handle binary assets within the free-tier budget.',
     fix: 'Removed Git LFS entirely, moved large assets to alternative storage, documented the constraint for future reference.',
     lesson: 'External budgets (bandwidth, storage, API limits) are design constraints. Plan for them before they force a mid-project architectural change.',
@@ -44,7 +44,7 @@ const FAILURES = [
     symptom: 'Feature breadth created UX inconsistency across disciplines',
     rootCause: 'Each discipline (vector, layout, typography, motion, print) was built in sequence, and earlier disciplines received less refinement as new ones were added.',
     assumption: 'A unified document model would naturally produce a unified user experience.',
-    fix: 'Ongoing — the workspace mode system helps, but depth-versus-breadth remains the central product tension.',
+    fix: 'Ongoing. The workspace mode system helps, but depth versus breadth remains the central product tension.',
     lesson: 'Feature breadth compounds state complexity faster than it compounds visible functionality. Every new discipline touches every existing one.',
   },
 ];
@@ -55,8 +55,8 @@ export default function FailureExplorer() {
 
   return (
     <section aria-label="Things that did not work" className="my-12">
-      <h3 className="text-xl font-bold mb-2 text-foreground">Things That Did Not Work</h3>
-      <p className="text-sm text-muted-foreground mb-6">Each failure changed a product or engineering assumption. Click to explore.</p>
+      <h3 className="text-xl font-bold mb-2 text-foreground">Things that did not work</h3>
+      <p className="text-sm text-muted-foreground mb-6">Each failure changed a product or engineering assumption. Open one to read the cause and the fix.</p>
       
       <div className="space-y-3">
         {FAILURES.map((failure, i) => {
@@ -64,10 +64,12 @@ export default function FailureExplorer() {
           return (
             <div key={i} className="rounded-lg border border-border/50 overflow-hidden">
               <button
+                type="button"
                 onClick={() => setSelected(isActive ? null : i)}
                 className="w-full text-left p-4 flex items-start gap-3 group hover:bg-secondary/30 transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-inset"
                 aria-expanded={isActive}
                 aria-controls={`failure-detail-${i}`}
+                id={`failure-trigger-${i}`}
               >
                 <span className={`flex-shrink-0 w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold ${isActive ? 'bg-destructive text-destructive-foreground' : 'bg-destructive/15 text-destructive'} transition-colors mt-0.5`} aria-hidden="true">
                   {i + 1}
@@ -88,6 +90,7 @@ export default function FailureExplorer() {
                     exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, height: 0 }}
                     transition={{ duration: 0.2 }}
                     className="overflow-hidden"
+                    aria-labelledby={`failure-trigger-${i}`}
                   >
                     <div className="px-4 pb-4 pl-13 space-y-3">
                       <div className="grid gap-3 text-sm">

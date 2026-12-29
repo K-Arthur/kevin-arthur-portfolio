@@ -14,7 +14,7 @@ const DECISIONS = [
       'Build a core model with discipline-specific extensions',
     ],
     choice: 'One scene graph where vector paths, text frames, layout containers, keyframes, and print pages are all node types in the same hierarchy.',
-    why: 'Import bridges lose design intent. Extensions create implicit coupling. A single model means a vector illustration inside a layout frame is the same object — not a copy, not an import, not a flattened proxy.',
+    why: 'Import bridges lose design intent. Extensions create implicit coupling. A single model means a vector illustration inside a layout frame is the same object, not a copy, not an import, not a flattened proxy.',
     tradeoff: 'The model must be broad enough to hold all six disciplines, which means every new capability touches every existing one. Adding motion keyframes required rethinking how the undo history works for the entire document.',
     lesson: 'The document model is the product opinion. If the model only understands rectangles, it cannot hold a layout. If it only understands frames, it cannot hold an illustration.',
   },
@@ -28,7 +28,7 @@ const DECISIONS = [
     ],
     choice: 'IR-replay: the Rust engine computes the scene and emits a flat draw list (~42 KB/frame). The webview replays it onto Canvas2D or WebGPU.',
     why: 'IR-replay is 10× faster than pixel-push (86.4 fps vs 8.5 fps at 960×600) and 55× smaller per payload. It keeps the engine unbounded by browser memory limits while giving the webview display control.',
-    tradeoff: 'The renderer never touches the scene graph — it receives a flat draw list. This makes rendering deterministic and testable, but it means the webview cannot make scene-level decisions during rendering.',
+    tradeoff: 'The renderer never touches the scene graph, it receives a flat draw list. This makes rendering deterministic and testable, but it means the webview cannot make scene-level decisions during rendering.',
     lesson: 'The boundary between native and webview is an architecture decision that determines what the product can be. Optimizing the wrong boundary wastes months.',
   },
   {
@@ -54,7 +54,7 @@ const DECISIONS = [
     ],
     choice: 'Local-first. Files are stored as `.varve` files on disk. No cloud account, no subscription, no server dependency. Collaboration is scaffolded (Yjs CRDTs) but not yet shipped.',
     why: 'Local-first means your work is available offline, your files are yours, performance is predictable (no network round-trips for every edit), and privacy is structural (no data leaves the machine unless you export it).',
-    tradeoff: 'Real-time collaboration — the most common feature request — is not available yet. Local-first changes product assumptions around ownership, recovery, sync, and failure in ways that cloud-first does not.',
+    tradeoff: 'Real-time collaboration, the most common feature request, is not available yet. Local-first changes product assumptions around ownership, recovery, sync, and failure in ways that cloud-first does not.',
     lesson: 'Local-first is not merely a storage strategy. It changes product assumptions around ownership, recovery, sync, privacy, and failure.',
   },
   {

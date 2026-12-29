@@ -1,9 +1,9 @@
 ---
-title: "Controlled Chaos: a tech-organic HUD concept"
+title: "Controlled chaos: a tech-organic HUD concept"
 publishedAt: "2026-01-27"
-updatedAt: "2026-12-01"
+updatedAt: "2026-12-29"
 role: "UI/UX Designer (Concept)"
-duration: "Nov 2025 (2 weeks)"
+duration: "Nov 2025, 2 weeks"
 status: "concept"
 draft: true
 industry: "gaming"
@@ -13,131 +13,81 @@ tools:
   - After Effects
 heroImage: "/images/case-studies/kamen-rider/main-menu-press-start.webp"
 heroImageAlt: "Main menu from a tokusatsu-inspired game UI: Press Start on a neon tech-organic title screen"
-summary: "A two-week concept: a tokusatsu-inspired HUD that stays loud without burying health, energy, or combo state. Contrast, cognitive load, and reduce-motion are designed in — not bolted on."
-metaDescription: "Concept game-UI study: a Kamen Rider–inspired HUD with WCAG AA contrast, cognitive-load rules, and reduce-motion fallbacks. Personal work, not a shipped title."
+summary: "A two-week concept: a tokusatsu-inspired HUD that stays loud without burying health, energy, or combo state. Contrast, cognitive load, and reduce-motion are designed in."
+metaDescription: "Concept game-UI study: a Kamen Rider-inspired HUD with WCAG AA contrast, cognitive-load rules, and reduce-motion fallbacks. Personal work, not a shipped title."
 results:
   - value: "4.5:1"
-    label: "Min Contrast Ratio"
-    context: "WCAG AA compliant across all UI"
+    label: "Min contrast ratio"
+    context: "WCAG AA target across the UI"
   - value: "2 wk"
-    label: "Design Sprint"
+    label: "Design sprint"
     context: "From concept to high-fidelity screens"
   - value: "7"
-    label: "Key Screens"
-    context: "Including HUD, Menus, and Loading"
+    label: "Key screens"
+    context: "HUD, menus, and loading"
 ---
 
-<ResultsHighlight results={[
-  { value: "4.5:1", label: "Contrast Ratio", context: "WCAG AA compliant minimum" },
-  { value: "2 wk", label: "Design Sprint", context: "Concept to high-fidelity" },
-  { value: "7", label: "Key Screens", context: "HUD, Menus, Loading" },
-]} />
+A two-week personal concept. The brief I set: a HUD that feels as loud as a Rider Kick and still reads when the player has no time to think.
 
-<CaseStudySummary
-  problem="Tokusatsu-inspired game UIs need to feel visually explosive and chaotic, but that same energy can make critical HUD information unreadable during fast-paced combat, leading to player frustration."
-  solution="Developed a 'Tech-Organic' visual language with a modular Figma design system that balances high-energy neon aesthetics with WCAG AA compliant contrast, cognitive load management, and graceful reduce-motion fallbacks."
-  role="UI/UX Designer (Concept), responsible for the full visual language, component system, and 7 high-fidelity screen designs across a 2-week sprint."
-  impact="Achieved a minimum 4.5:1 contrast ratio for WCAG AA compliance, built reduce-motion support into every interaction, and delivered 7 key screens from concept to high-fidelity in 2 weeks."
-/>
+Unofficial fan concept. No affiliation with Toei Company or BANDAI. The screens show © BANDAI.
 
-A two-week personal concept. The brief I set: a HUD that feels as loud as a Rider Kick and still reads when the player has no time to think. Same problem as any dense interface — games, clinical tools, editor chrome.
+## The tension
 
-*Unofficial fan concept. No affiliation with Toei Company or BANDAI. The screens show © BANDAI.*
+Tokusatsu, including Kamen Rider, Super Sentai, and Ultraman, is built on sensory overload: explosions, glowing effects, rapid transformations. In a game, that same energy can hide the health bar or bury the combo meter.
 
----
+The goal was to keep the genre's energy and still make health, energy, and combo state readable in combat.
 
-## The Paradox
+## Color
 
-Tokusatsu (Kamen Rider, Super Sentai, Ultraman) is defined by **sensory overload**: explosions, glowing effects, rapid transformations. Fans love it. But in a game, that same energy can kill the player — if the health bar is obscured by a glitch effect, the player dies. If the combo meter is too subtle, they lose momentum.
-
-> *"Every UI element in active combat is competing for the same 200ms of player attention. You have to earn the right to be loud."*
-
-**Design goal:** Feel chaotic and energized (honor the genre). Be ruthlessly clear and accessible (serve the player).
-
----
-
-## Strategic Approach
-
-### 1. Color System: Neon-Tech on Void Black
-
-Intentionally limited but high-impact palette — every color has a functional job.
+The palette is small, and each color has a job.
 
 <ColorPaletteExplorer />
 
-The key insight: on a dark (`#0A0A0A`) background, colors like Impact Orange (`#FF6B35`) and Rider Teal (`#00C9B7`) naturally pop at **WCAG AA/AAA levels**. This lets the design be visually aggressive without sacrificing accessibility.
+On a dark `#0A0A0A` background, Impact Orange `#FF6B35` and Rider Teal `#00C9B7` can meet WCAG AA contrast. The design can stay loud without relying on low-contrast neon.
 
-### 2. Typography: Sharp, Condensed, and Urgent
+## Type
 
-**UI text:** Rajdhani and Orbitron — semi-condensed, geometric sans-serifs. Highly legible at small sizes (critical for HUD), aesthetically aligned with sci-fi/tokusatsu.
+UI text uses Rajdhani and Orbitron, semi-condensed geometric sans-serifs that stay legible at HUD sizes. Display text uses Bebas Neue, with glitch treatments reserved for volatile energy states.
 
-**Display text:** Bebas Neue with custom "glitched" treatments for volatile energy.
+## Glitch, kept off critical information
 
-### 3. The "Glitched-Industrial" Aesthetic
+Motifs come from suit design: circuit patterns, holographic panels, and glitch on hover. Glitch is never applied to critical information by default. A player who needs the health bar sees a solid color.
 
-Visual motifs pulled from Kamen Rider suit designs — organic curves meets hard-edged technology:
-- Circuit-like patterns in backgrounds and dividers
-- Holographic textures on panels and overlays
-- Subtle glitch effects on hover states — scanlines, RGB shift, noise grain
-
-**Critical rule:** Glitch effects are **never applied to critical information by default.** They appear on hover or in non-critical states only. A player who needs to see their health bar sees a clear, solid color — not a seizure-inducing lightshow.
-
----
-
-## Screen Gallery
+## Screens
 
 <GlitchGallery />
 
----
+## Player-first rules
 
-## Player-First UX Principles
-
-Every design decision was filtered through cognitive load and accessibility principles:
+Each decision was checked against cognitive load and accessibility.
 
 <DesignPrincipleCards />
 
----
+## Design system
 
-## Design System
+The Figma library covers buttons, HUD elements, and menu frames.
 
-Modular Figma component library ensuring consistency and scalability:
+Primary buttons use Impact Orange, secondary buttons use a Rider Teal outline, and destructive buttons use Crimson Glow. Each includes hover, focus, and disabled states.
 
-**Buttons:** Primary (Impact Orange), Secondary (Rider Teal outline), Destructive (Crimson Glow). All include `:hover`, `:focus`, `:disabled` states with appropriate contrast.
+The health bar is segmented and shifts from green to yellow to red when health is low. The energy meter is Rider Teal and vertical. The combo counter scales with consecutive hits and then fades.
 
-**HUD Elements:**
-- **Health Bar:** Segmented with clear "low health" color shift (green → yellow → red/pulsing)
-- **Energy Meter:** Distinct visual profile (Rider Teal, vertical)
-- **Combo Counter:** Scales up with consecutive hits, fades gracefully
+Menu frames use 24px minimum padding, 48px minimum touch targets, and a visible focus state.
 
-**Menu Frames:** Glass-morph panels with strong neon borders, 24px minimum padding, 48px minimum touch targets, glowing neon focus states.
+## Reduce motion
 
----
+With reduce motion on, glitch effects become static high-contrast borders, pulsing glows become solid colors, and transitions become instant state changes.
 
-## Accessibility: "Reduce Motion" by Design
-
-For players with "reduce motion" enabled, the design **gracefully degrades** — baked in from the start, not bolted on:
-
-- All glitch effects become static, high-contrast borders
-- Pulsing glows become solid colors
-- Transition animations are replaced with instant state changes
-
-<ComparisonSlider 
+<ComparisonSlider
   beforeImage="/images/case-studies/kamen-rider/gameplay-raw.webp"
   afterImage="/images/case-studies/kamen-rider/gameplay-hud.webp"
-  beforeLabel="Raw Environment"
-  afterLabel="HUD Overlay"
+  beforeLabel="Raw environment"
+  afterLabel="HUD overlay"
 />
 
----
+## What I took from it
 
-## Key Takeaways
+A dark theme with neon accents can be high-contrast if the palette is chosen for that. If the UI is clear when the player is panicking, it is clear the rest of the time. Decorative effects belong on hover and on non-critical states. If the component is accessible, every instance is accessible.
 
-1. **Aesthetic and accessibility are not mutually exclusive.** A dark theme with neon accents is naturally high-contrast. Lean into it.
-2. **Design for the worst-case scenario.** If the UI is clear when the player is panicking, it's clear all the time.
-3. **Decorative effects should be opt-in, not mandatory.** Cool stuff goes on hover states and non-critical contexts.
-4. **Build accessibility into the system, not individual screens.** If the component is accessible, every instance is accessible.
+The same rules show up on [Moremi](/case-studies/moremi-ai-multimodal-medical-platform) and [Varve](/case-studies/varve). This page is the concept. Those two are shipped work.
 
-These principles — cognitive load, contrast, progressive disclosure — are the same ones I use on [Moremi](/case-studies/moremi-ai-multimodal-medical-platform) and [Varve](/case-studies/varve). This page is the concept sketch. Those two are the shipped work.
-
----
-
-*Unofficial fan concept. No affiliation with Toei Company or BANDAI. Kamen Rider and related marks are © BANDAI / Toei Company.*
+Unofficial fan concept. No affiliation with Toei Company or BANDAI. Kamen Rider and related marks are © BANDAI / Toei Company.

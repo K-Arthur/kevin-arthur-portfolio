@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { FaLinkedin, FaEnvelope, FaPhone, FaMapMarkerAlt, FaGithub, FaArrowRight } from 'react-icons/fa';
+import { FaLinkedin, FaEnvelope, FaPhone, FaGithub, FaArrowRight, FaCalendarAlt } from 'react-icons/fa';
 import { personalInfo, socialProfiles } from '@/data/portfolio-data';
 import { workingWithMeFaq, workingWithMeFaqSchema } from '@/lib/structured-data';
 import PageBackdrop from '@/components/PageBackdrop';
@@ -19,40 +19,39 @@ export const metadata = {
   },
 };
 
-const contactInfo = [
-  { label: 'Email', value: personalInfo.email, href: `mailto:${personalInfo.email}` },
-  { label: 'Phone', value: personalInfo.phone, href: `tel:${personalInfo.tel}` },
-  { label: 'Location', value: personalInfo.location, href: null },
-];
-
-const quickActions = [
+const methods = [
   {
-    label: 'Get in touch',
-    description: 'Software developer, full-stack and frontend roles.',
-    href: 'mailto:hello@kevinarthur.design',
-    primary: true,
-    cta: 'Email me',
+    label: 'Email',
+    value: personalInfo.email,
+    href: `mailto:${personalInfo.email}`,
+    icon: FaEnvelope,
+  },
+  {
+    label: 'Phone',
+    value: personalInfo.phone,
+    href: `tel:${personalInfo.tel}`,
+    icon: FaPhone,
   },
   {
     label: 'Book a call',
-    description: 'A 15 minute intro call. Pick a time that works for you.',
+    value: 'A 15 minute intro call',
     href: 'https://calendly.com/arthurkevin27/15min',
     external: true,
-    cta: 'Book a time',
+    icon: FaCalendarAlt,
   },
   {
     label: 'GitHub',
-    description: 'github.com/K-Arthur',
+    value: 'github.com/K-Arthur',
     href: socialProfiles.github,
     external: true,
-    cta: 'Open profile',
+    icon: FaGithub,
   },
   {
-    label: 'Connect on LinkedIn',
-    description: "Let's connect professionally",
+    label: 'LinkedIn',
+    value: 'linkedin.com/in/kevinoarthur',
     href: socialProfiles.linkedin,
     external: true,
-    cta: 'Open profile',
+    icon: FaLinkedin,
   },
 ];
 
@@ -61,100 +60,46 @@ export default function ContactPage() {
     <div className="relative min-h-screen bg-background overflow-hidden">
       <PageBackdrop />
 
-      <div className="relative z-10 max-w-6xl mx-auto space-y-16 px-6 sm:px-8 lg:px-10 py-12 md:py-16 lg:py-24">
-        <header className="text-center max-w-3xl mx-auto">
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground mb-6">
+      <div className="relative z-10 max-w-6xl mx-auto space-y-10 px-6 sm:px-8 lg:px-10 py-12 md:py-16">
+        <div className="max-w-2xl">
+          <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-foreground mb-4">
             Get in touch
           </h1>
-          <p className="text-xl text-muted-foreground leading-relaxed">
-            Software developer, full-stack and frontend roles, and project work.
+          <p className="text-lg text-foreground/80 leading-relaxed">
+            Roles and project work. Based in Vancouver, Canada.
           </p>
-        </header>
-
-        <h2 className="sr-only">Ways to Connect</h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-          {quickActions.map((action) => (
-            <a
-              key={action.label}
-              href={action.href}
-              target={action.external ? '_blank' : undefined}
-              rel={action.external ? 'noopener noreferrer' : undefined}
-              className={`group card-enhanced p-6 h-full flex flex-col items-center text-center no-underline transition-all duration-300 hover:scale-[1.02] hover:-translate-y-2 hover:shadow-xl ${
-                action.primary
-                  ? 'bg-gradient-to-br from-primary/10 via-primary/5 to-secondary/5 border-primary/30'
-                  : ''
-              }`}
-            >
-              <h3 className="text-lg font-semibold text-foreground mb-2 group-hover:text-primary transition-colors">
-                {action.label}
-              </h3>
-              <p className="text-sm text-muted-foreground flex-1">{action.description}</p>
-              <span className={`inline-flex items-center gap-2 font-medium text-sm mt-4 ${action.primary ? 'text-primary' : 'text-muted-foreground group-hover:text-primary'}`}>
-                {action.cta}
-                <FaArrowRight className="w-3 h-3 transition-transform duration-300 group-hover:translate-x-1" />
-              </span>
-            </a>
-          ))}
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-16">
-          <div className="space-y-8">
-            <div>
-              <h2 className="text-3xl font-bold text-foreground mb-6">Contact</h2>
-              <p className="text-lg text-muted-foreground leading-relaxed">
-                I&apos;m looking for software developer, full-stack, frontend and product engineering roles (React, TypeScript, Next.js), and for product roles where I also design the interface.
-              </p>
-            </div>
-
-            <ul className="space-y-4">
-              {contactInfo.map((info) => (
-                <li
-                  key={info.label}
-                  className="card-base flex items-center p-4 rounded-xl"
-                >
-                  <div className="text-primary text-2xl mr-4">
-                    {info.label === 'Email' && <FaEnvelope />}
-                    {info.label === 'Phone' && <FaPhone />}
-                    {info.label === 'Location' && <FaMapMarkerAlt />}
-                  </div>
-                  <div>
-                    <p className="text-sm text-muted-foreground uppercase tracking-wide">{info.label}</p>
-                    {info.href ? (
-                      <a href={info.href} className="text-foreground font-medium hover:text-primary transition-colors">
-                        {info.value}
-                      </a>
-                    ) : (
-                      <p className="text-foreground font-medium">{info.value}</p>
-                    )}
-                  </div>
-                </li>
-              ))}
-              <li className="card-base flex items-center p-4 rounded-xl">
-                <div className="text-primary text-2xl mr-4">
-                  <FaGithub />
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground uppercase tracking-wide">GitHub</p>
-                  <a href={socialProfiles.github} target="_blank" rel="noopener noreferrer" className="text-foreground font-medium hover:text-primary transition-colors">
-                    github.com/K-Arthur
-                  </a>
-                </div>
-              </li>
-              <li className="card-base flex items-center p-4 rounded-xl">
-                <div className="text-primary text-2xl mr-4">
-                  <FaLinkedin />
-                </div>
-                <div>
-                  <p className="text-sm text-muted-foreground uppercase tracking-wide">LinkedIn</p>
-                  <a href={socialProfiles.linkedin} target="_blank" rel="noopener noreferrer" className="text-foreground font-medium hover:text-primary transition-colors">
-                    linkedin.com/in/kevinoarthur
-                  </a>
-                </div>
-              </li>
+        <div className="grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] gap-8 lg:gap-12 items-start">
+          <section aria-labelledby="contact-methods">
+            <h2 id="contact-methods" className="text-2xl sm:text-3xl font-bold text-foreground mb-4">
+              Ways to reach me
+            </h2>
+            <ul className="space-y-3">
+              {methods.map((method) => {
+                const Icon = method.icon;
+                return (
+                  <li key={method.label}>
+                    <a
+                      href={method.href}
+                      target={method.external ? '_blank' : undefined}
+                      rel={method.external ? 'noopener noreferrer' : undefined}
+                      className="flex items-center gap-4 min-h-[44px] p-4 rounded-2xl border border-border bg-card text-foreground no-underline hover:border-primary/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                    >
+                      <Icon className="w-5 h-5 text-primary shrink-0" aria-hidden="true" />
+                      <span className="min-w-0">
+                        <span className="block text-sm text-foreground/70">{method.label}</span>
+                        <span className="block font-medium break-words">{method.value}</span>
+                      </span>
+                      <FaArrowRight className="w-3.5 h-3.5 ml-auto text-primary shrink-0" aria-hidden="true" />
+                    </a>
+                  </li>
+                );
+              })}
             </ul>
-          </div>
+          </section>
 
-          <Suspense fallback={<div className="card-base p-8 min-h-[28rem]" />}>
+          <Suspense fallback={<div className="rounded-2xl border border-border bg-card p-8 min-h-[28rem]" />}>
             <ContactForm />
           </Suspense>
         </div>
@@ -164,12 +109,12 @@ export default function ContactPage() {
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(workingWithMeFaqSchema) }}
           />
-          <h2 id="working-with-me" className="text-3xl font-bold text-foreground mb-8">Working with me</h2>
-          <div className="grid md:grid-cols-2 gap-x-12 gap-y-8">
+          <h2 id="working-with-me" className="text-2xl sm:text-3xl font-bold text-foreground mb-6">Working with me</h2>
+          <div className="grid md:grid-cols-2 gap-x-12 gap-y-6">
             {workingWithMeFaq.map((item) => (
               <div key={item.question}>
                 <h3 className="text-lg font-semibold text-foreground mb-2">{item.question}</h3>
-                <p className="text-muted-foreground leading-relaxed">{item.answer}</p>
+                <p className="text-foreground/75 leading-relaxed">{item.answer}</p>
               </div>
             ))}
           </div>

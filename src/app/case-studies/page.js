@@ -1,7 +1,6 @@
 import { getListedCaseStudiesData } from '@/lib/case-studies';
 import CaseStudiesClient from './CaseStudiesClient';
 import PageBackdrop from '@/components/PageBackdrop';
-import { FaBriefcase } from 'react-icons/fa';
 import { getCaseStudiesCollectionSchema } from '@/lib/structured-data';
 
 export const dynamic = 'force-static';
@@ -31,13 +30,8 @@ export default function CaseStudiesPage() {
       <PageBackdrop />
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16 lg:py-24">
         <header className="text-center mb-12 md:mb-16 lg:mb-20">
-          <div className="inline-flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6 p-3 sm:p-4 bg-primary/10 rounded-xl border border-primary/20">
-            <FaBriefcase className="text-primary text-lg sm:text-xl md:text-2xl" />
-            <span className="text-primary font-semibold text-base sm:text-lg">Selected Work</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight gradient-text-enhanced mb-4 sm:mb-6">
-            Case Studies
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-foreground mb-4 sm:mb-6">
+            Case studies
           </h1>
 
           <p className="text-base sm:text-lg md:text-xl text-muted-enhanced max-w-3xl mx-auto leading-relaxed font-light px-4 sm:px-0">

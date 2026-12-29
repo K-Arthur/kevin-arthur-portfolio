@@ -7,7 +7,7 @@ const LAYERS = [
   { key: 'integration', label: 'Integration', desc: 'Host services talking to a real opencode server session.', weight: 18 },
   { key: 'contract', label: 'Contract', desc: 'package.json manifest ↔ implementation agree on every surface.', weight: 14 },
   { key: 'roundtrip', label: 'Round-trip', desc: 'Every postMessage shape serializes/deserializes losslessly.', weight: 10 },
-  { key: 'visual', label: 'Visual', desc: '18 Playwright snapshot suites — 170+ visual assertions — pin the webview in known states.', weight: 18 },
+  { key: 'visual', label: 'Visual', desc: '18 Playwright snapshot suites, 170+ visual assertions, pin the webview in known states.', weight: 18 },
 ];
 
 const SURFACES = [
@@ -38,7 +38,6 @@ export default function TestWall() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-80px' });
   const [active, setActive] = useState('contract');
-  const reduce = useReducedMotion();
   const current = LAYERS.find((l) => l.key === active);
 
   return (
@@ -61,23 +60,12 @@ export default function TestWall() {
         </div>
       </div>
 
-      {/* stacked layer bar */}
-      <div className="flex h-4 w-full rounded-full overflow-hidden mb-3" role="group" aria-label="Test layers by share">
-        {LAYERS.map((l, i) => (
-          <motion.div key={l.key}
-            initial={{ width: 0 }} animate={inView ? { width: `${l.weight}%` } : {}}
-            transition={reduce ? { duration: 0 } : { delay: 0.1 * i, type: 'spring', stiffness: 90, damping: 18 }}
-            className={`h-full border-r border-card last:border-r-0 transition-opacity ${active === l.key ? 'opacity-100' : 'opacity-50'} ${
-              ['bg-primary','bg-emerald-500','bg-amber-500','bg-sky-500','bg-violet-500'][i]}`} />
-        ))}
-      </div>
-
       {/* layer chips */}
       <div className="flex flex-wrap gap-2 mb-4">
         {LAYERS.map((l) => (
           <button key={l.key} onClick={() => setActive(l.key)}
-            className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors focus:outline-none focus:ring-2 focus:ring-ring min-h-[24px] ${
-              active === l.key ? 'border-primary bg-primary/10 text-primary' : 'border-border text-muted-foreground hover:bg-secondary'}`}>
+            className={`min-h-[44px] px-3 py-2 rounded-lg text-sm font-medium border transition-colors focus:outline-none focus:ring-2 focus:ring-ring ${
+              active === l.key ? 'border-primary bg-primary/10 text-foreground' : 'border-border text-foreground hover:bg-secondary'}`}>
             {l.label}
           </button>
         ))}
@@ -102,7 +90,7 @@ export default function TestWall() {
             </div>
           ))}
         </div>
-        <p className="mt-3 text-[11px] text-muted-foreground">Every declared surface must resolve to a real handler — declared-but-unwired fails the build.</p>
+        <p className="mt-3 text-[11px] text-muted-foreground">Every declared surface must resolve to a real handler, declared-but-unwired fails the build.</p>
       </div>
     </div>
   );

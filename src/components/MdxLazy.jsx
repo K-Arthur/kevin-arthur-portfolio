@@ -105,9 +105,11 @@ export const MonorepoStats = lazy(() => import('./case-studies/varve/MonorepoSta
 export const ProjectTimeline = lazy(() => import('./case-studies/varve/ProjectTimeline'), 360);
 export const FailureExplorer = lazy(() => import('./case-studies/varve/FailureExplorer'), 520);
 export const DecisionStory = lazy(() => import('./case-studies/DecisionStory'), 200);
-export const PolicyInbox = lazy(() => import('./case-studies/hutch/PolicyInbox'), 420);
-export const ChannelApprovalDemo = lazy(() => import('./case-studies/hutch/ChannelApprovalDemo'), 480);
-export const QuickStartFlow = lazy(() => import('./case-studies/hutch/QuickStartFlow'), 420);
-export const EnginePinExplorer = lazy(() => import('./case-studies/hutch/EnginePinExplorer'), 420);
+export const PolicyInbox = lazy(() => import('./case-studies/hutch/PolicyInbox'), 640);
+export const ChannelApprovalDemo = lazy(() => import('./case-studies/hutch/ChannelApprovalDemo'), 620);
+export const QuickStartFlow = lazy(() => import('./case-studies/hutch/QuickStartFlow'), 620);
+export const EnginePinExplorer = lazy(() => import('./case-studies/hutch/EnginePinExplorer'), 560);
 export const HutchLead = lazy(() => import('./case-studies/hutch/HutchLead'), 360);
 export const HutchPackagingDecision = lazy(() => import('./case-studies/hutch/HutchPackagingDecision'), 280);
+export const SimilarityBands = lazy(() => import('./case-studies/scent-cousin/SimilarityBands'), 360);
+export const WardrobeBoundary = lazy(() => import('./case-studies/scent-cousin/WardrobeBoundary'), 360);

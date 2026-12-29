@@ -39,7 +39,7 @@ export default function StalenessSimulator() {
   const [real, setReal] = useState(START);     // live, re-derived truth
   const [cached, setCached] = useState(START);  // captured at init, write path dead
   const [turns, setTurns] = useState(2);
-  const [log, setLog] = useState('Session opened — both readouts agree. Now send a few turns.');
+  const [log, setLog] = useState('Session opened, both readouts agree. Now send a few turns.');
 
   const realPct = Math.min(100, Math.round((real / LIMIT) * 100));
   const cachedPct = Math.min(100, Math.round((cached / LIMIT) * 100));
@@ -49,9 +49,9 @@ export default function StalenessSimulator() {
     const next = Math.min(LIMIT, real + PER_TURN);
     setReal(next);
     setTurns((t) => t + 1);
-    // The cached local never fires its write path — that's the bug.
+    // The cached local never fires its write path, that's the bug.
     const d = Math.min(100, Math.round((next / LIMIT) * 100)) - cachedPct;
-    setLog(`Turn ${turns + 1} sent. The re-derived bar recomputed from live tokens; the cached bar never fired its write path — it's now lying by ${d}%.`);
+    setLog(`Turn ${turns + 1} sent. The re-derived bar recomputed from live tokens; the cached bar never fired its write path, it's now lying by ${d}%.`);
   };
 
   const reload = () => {
@@ -69,13 +69,13 @@ export default function StalenessSimulator() {
     <div className="w-full max-w-3xl mx-auto my-12 p-6 md:p-8 rounded-2xl border border-border bg-card shadow-xl">
       <div className="mb-6">
         <h3 className="font-bold text-lg">Silent Staleness, live</h3>
-        <p className="text-sm text-muted-foreground">Send turns and reload the window. Watch the cached readout drift from the truth — without ever throwing an error.</p>
+        <p className="text-sm text-muted-foreground">Send turns and reload the window. Watch the cached readout drift from the truth, without ever throwing an error.</p>
       </div>
 
       <div className="flex flex-col sm:flex-row gap-4">
-        <Bar title="❌ Cached local" pct={cachedPct} tokens={cached} tone="bad"
-          note={drift > 0 ? `off by ${drift}%` : 'looks fine…'} />
-        <Bar title="✅ Active re-derivation" pct={realPct} tokens={real} tone="good" note="live truth" />
+        <Bar title="Cached local" pct={cachedPct} tokens={cached} tone="bad"
+          note={drift > 0 ? `off by ${drift}%` : 'matches for now'} />
+        <Bar title="Re-derived from live state" pct={realPct} tokens={real} tone="good" note="live fill" />
       </div>
 
       {drift > 0 && (
@@ -89,15 +89,15 @@ export default function StalenessSimulator() {
 
       <div className="mt-6 flex flex-wrap gap-3">
         <button onClick={send}
-          className="px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold shadow hover:bg-primary/90 transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
+          className="min-h-[44px] px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
           Send a message
         </button>
         <button onClick={reload}
-          className="px-4 py-2 rounded-lg bg-foreground text-background text-sm font-semibold shadow hover:bg-foreground/90 transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
+          className="min-h-[44px] px-4 py-2 rounded-lg bg-foreground text-background text-sm font-semibold hover:bg-foreground/90 transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
           Reload window
         </button>
         <button onClick={reset}
-          className="px-4 py-2 rounded-lg border border-border text-sm font-medium hover:bg-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
+          className="min-h-[44px] px-4 py-2 rounded-lg border border-border text-sm font-medium text-foreground hover:bg-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
           Reset
         </button>
       </div>

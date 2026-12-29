@@ -45,6 +45,8 @@ import {
   EnginePinExplorer,
   HutchLead,
   HutchPackagingDecision,
+  SimilarityBands,
+  WardrobeBoundary,
 } from './MdxLazy';
 
 // Custom component to replace the default <img> tag in MDX content
@@ -65,14 +67,19 @@ const MdxImage = (props) => (
 // do not squeeze or clip on narrow screens. The case study stylesheet's
 // table styles still apply to the table inside the wrapper.
 const MdxTable = (props) => (
-  <div className="overflow-x-auto">
+  <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Scrollable table">
     <table {...props} />
   </div>
+);
+
+const MdxPre = (props) => (
+  <pre {...props} tabIndex={0} />
 );
 
 export const mdxComponents = {
   img: MdxImage,
   table: MdxTable,
+  pre: MdxPre,
   ResultsHighlight,
   ReadabilityChart,
   PaperToggle,
@@ -111,4 +118,6 @@ export const mdxComponents = {
   EnginePinExplorer,
   HutchLead,
   HutchPackagingDecision,
+  SimilarityBands,
+  WardrobeBoundary,
 };

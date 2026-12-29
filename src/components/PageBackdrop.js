@@ -8,7 +8,7 @@ const InfiniteGridBackground = dynamic(
 );
 
 /**
- * Decorative grid only — never wrap page copy in this.
+ * Decorative grid only, never wrap page copy in this.
  * Keeps /about, /case-studies, and /contact text in the server HTML.
  */
 export default function PageBackdrop() {

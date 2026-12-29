@@ -32,7 +32,7 @@ export default function EfficiencyCalculator() {
                     </div>
                     <span className="absolute -right-12 top-2 text-xl font-bold text-muted-foreground rotate-[-10deg]">hrs</span>
                 </div>
-                <p className="mt-4 text-sm text-emerald-600 font-bold bg-emerald-100 dark:bg-emerald-900/30 dark:text-emerald-400 px-3 py-1 rounded-full">
+                <p className="mt-4 text-sm text-emerald-900 font-bold bg-emerald-100 dark:bg-emerald-900/30 dark:text-emerald-200 px-3 py-1 rounded-full">
                     ✨ Equivalent to {(hoursSaved / 8).toFixed(1)} full work days/month
                 </p>
             </div>

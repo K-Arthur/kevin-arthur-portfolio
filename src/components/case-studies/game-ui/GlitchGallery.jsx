@@ -173,14 +173,14 @@ export default function GlitchGallery({ images }) {
     const [lightboxIndex, setLightboxIndex] = useState(null);
 
     const defaultImages = [
-        { src: "/images/case-studies/kamen-rider/main-menu-press-start.webp", alt: "Main menu — Press Start" },
-        { src: "/images/case-studies/kamen-rider/main-menu-new-game.webp", alt: "Main menu — New Game" },
+        { src: "/images/case-studies/kamen-rider/main-menu-press-start.webp", alt: "Main menu, Press Start" },
+        { src: "/images/case-studies/kamen-rider/main-menu-new-game.webp", alt: "Main menu, New Game" },
         { src: "/images/case-studies/kamen-rider/mission-select.webp", alt: "Mission Select screen" },
-        { src: "/images/case-studies/kamen-rider/main-menu-load-game.webp", alt: "Main menu — Load Game" },
-        { src: "/images/case-studies/kamen-rider/main-menu-settings.webp", alt: "Main menu — Settings" },
+        { src: "/images/case-studies/kamen-rider/main-menu-load-game.webp", alt: "Main menu, Load Game" },
+        { src: "/images/case-studies/kamen-rider/main-menu-settings.webp", alt: "Main menu, Settings" },
         { src: "/images/case-studies/kamen-rider/option-screen.webp", alt: "Options screen" },
         { src: "/images/case-studies/kamen-rider/select-save.webp", alt: "Save selection" },
-        { src: "/images/case-studies/kamen-rider/main-menu-gallery.webp", alt: "Main menu — Gallery" },
+        { src: "/images/case-studies/kamen-rider/main-menu-gallery.webp", alt: "Main menu, Gallery" },
         { src: "/images/case-studies/kamen-rider/gallery-menu.webp", alt: "Gallery selection" },
         { src: "/images/case-studies/kamen-rider/gallery-view.webp", alt: "Gallery view" },
         { src: "/images/case-studies/kamen-rider/difficulty-select.webp", alt: "Difficulty select" },
@@ -196,8 +196,7 @@ export default function GlitchGallery({ images }) {
                 {/* Header */}
                 <div className="flex items-center justify-between mb-6 px-2">
                     <div>
-                        <span className="text-xs font-mono text-primary tracking-widest uppercase">{"// Screen Gallery"}</span>
-                        <h3 className="text-xl font-bold text-foreground mt-1">Figma Design Screens</h3>
+                        <h3 className="text-xl font-bold text-foreground mt-1">Concept screens</h3>
                         <p className="text-xs text-muted-foreground mt-1">Click any image to view fullscreen</p>
                     </div>
                 </div>

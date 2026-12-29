@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 
 /**
  * Each partner has carefully tuned width/height so the logo's *true visual weight*
- * feels balanced — not just its bounding box.
+ * feels balanced, not just its bounding box.
  * 
  * The marquee works by rendering the list twice (first + aria-hidden duplicate)
  * and animating both together so there is always content on screen. Because both
@@ -134,7 +134,7 @@ export function TrustStrip({ className }) {
                         {partners.map((partner, i) => (
                             <LogoItem key={`a-${i}`} partner={partner} priority={i < 5} />
                         ))}
-                        {/* Seamless duplicate — aria-hidden so screen readers skip it */}
+                        {/* Seamless duplicate, aria-hidden so screen readers skip it */}
                         {partners.map((partner, i) => (
                             <LogoItem key={`b-${i}`} partner={partner} aria-hidden="true" />
                         ))}

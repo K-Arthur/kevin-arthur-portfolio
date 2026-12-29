@@ -8,7 +8,7 @@ export default function CandyFace() {
             <div className="absolute inset-0 bg-[#FF4081] rounded-full blur-3xl opacity-20 group-hover:opacity-40 transition-opacity duration-500"></div>
 
             <div className="relative bg-white dark:bg-zinc-800 p-8 rounded-3xl border-4 border-[#FF4081]/20 shadow-2xl flex flex-col items-center overflow-hidden">
-                <h4 className="text-xs font-black text-[#FF4081] uppercase tracking-[0.2em] mb-8">Asset Reconstruction</h4>
+                <p className="text-sm font-semibold text-[#9d174d] dark:text-[#FF4081] mb-8">Candy face</p>
 
                 <motion.div
                     className="relative w-40 h-40"

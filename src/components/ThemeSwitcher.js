@@ -21,9 +21,11 @@ const ThemeSwitcher = ({ className = '' }) => {
   return (
     <motion.button
       onClick={toggleTheme}
-      aria-label="Toggle Dark Mode"
+      type="button"
+      aria-label="Dark theme"
+      aria-pressed={isDark}
       className={`
-        relative w-10 h-10 rounded-full 
+        relative w-11 h-11 rounded-full 
         bg-white/30 dark:bg-gray-800/30 
         backdrop-blur-sm shadow-lg 
         border border-white/20 dark:border-gray-700/20
@@ -47,7 +49,7 @@ const ThemeSwitcher = ({ className = '' }) => {
         }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
       >
-        <FaSun className="w-4 h-4 text-yellow-500" />
+        <FaSun className="w-4 h-4 text-yellow-500" aria-hidden="true" />
       </motion.div>
 
       <motion.div
@@ -60,7 +62,7 @@ const ThemeSwitcher = ({ className = '' }) => {
         }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
       >
-        <FaMoon className="w-4 h-4 text-blue-300" />
+        <FaMoon className="w-4 h-4 text-blue-300" aria-hidden="true" />
       </motion.div>
     </motion.button>
   );

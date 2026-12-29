@@ -230,7 +230,7 @@ export const workingWithMeFaq = [
     },
     {
         question: 'Where are you based?',
-        answer: 'I am based in Vancouver, BC, Canada.',
+        answer: 'I am based in Vancouver, Canada.',
     },
     {
         question: 'What do you build?',

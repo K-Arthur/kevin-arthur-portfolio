@@ -1,7 +1,14 @@
 ---
-title: 'Moremi Collaborate: Clinical Peer Review and a Shared Design System'
+title: 'Moremi Collaborate: clinical peer review and a shared design system'
+cardTitle: 'Moremi Collaborate: clinical peer review'
+cardSummary: 'I designed project-based case review, peer review, and a shared component system on the Moremi stack.'
+cardMeta: '3-month project'
+cardHighlight:
+  kind: status
+  value: 'Shipped'
+  label: 'Product design'
 publishedAt: '2025-06-30'
-updatedAt: '2026-10-10'
+updatedAt: '2026-12-29'
 role: 'Product Designer'
 duration: '3-month project'
 status: 'shipped'
@@ -13,7 +20,7 @@ tools:
   - UserTesting
 heroImage: '/images/case-studies/moremi/collaborate-reports.webp'
 heroImageAlt: 'Moremi Collaborate reports grid: chest, dental, and skeletal x-rays with draft, in-review, and completed states'
-summary: 'I designed Moremi Collaborate — project-based case review, peer review, and a shared component system on minoHealth’s clinical-AI stack.'
+summary: 'I designed Moremi Collaborate: project-based case review, peer review, and a shared component system on minoHealth’s clinical AI stack.'
 metaDescription: 'Product design case study: Moremi Collaborate at minoHealth. Project-based case review, peer review, and a modular design system.'
 results:
   - value: "40%"
@@ -34,118 +41,69 @@ results:
     confirmed: false
 ---
 
-<CaseStudySummary 
-  problem="Clinicians were splitting chat, file sharing, and case review across separate tools, and each new feature meant redesigning from scratch."
-  solution="I designed a project-based collaboration surface on the existing Moremi chat stack, plus a modular design system so review, sharing, and reporting reuse the same patterns."
-  role="Product Designer — platform UX and the underlying component system."
-  impact="Shipped the collaboration layer: project folders, sharing, centralized reports, and a peer-review path."
-/>
+Moremi Collaborate sits on [minoHealth](https://www.minohealth.ai)’s clinical AI stack, the same product family as the [core Moremi AI platform](/case-studies/moremi-ai-multimodal-medical-platform). I designed the collaboration layer over a 3-month project: project folders for cases, sharing, centralized reports, and a peer-review path.
 
-Moremi Collaborate sits on [minoHealth](https://www.minohealth.ai)’s clinical-AI stack — the same product family as the [core Moremi AI platform](/case-studies/moremi-ai-multimodal-medical-platform). I designed the collaboration layer: project folders for cases, sharing, centralized reports, and a peer-review path.
+## The constraint
 
----
+The existing AI chat was useful and split across tools. Clinicians used separate places for remote collaboration. Each new feature meant redesigning from scratch. Design-to-dev handoff left room for UI bugs. The question was how to join chat, file sharing, and reports without adding another surface clinicians had to learn, and to do that in 3 months.
 
-## Business Constraint
+## What I designed
 
-The existing AI chat was useful and fragmented:
-- Clinicians used multiple tools for remote collaboration
-- Each new feature meant redesigning from scratch — no systematic component reuse
-- Design-to-dev handoff left too much room for UI bugs
-- No clear path to monetization beyond the core diagnostic tool
+I built a component library around medical workflows that repeat. A review card works in case review, peer feedback, and report management.
 
-The design question: unify chat, file sharing, and AI-generated reports without adding another surface clinicians have to learn.
+The structure had three parts:
 
-**Business goals:**
-1. Transform the existing AI chat into a collaborative platform
-2. Build a modular design system that accelerates future development
-3. Create a peer review ecosystem that generates revenue
-4. Do it all in 3 months
+1. A project dashboard for ongoing cases.
+2. A collaboration workspace for messages and file sharing.
+3. A place for model output and reports.
 
----
+Design tokens and component specs went to the Next.js and TypeScript implementation.
 
-## Strategic Approach
+### Project folders
 
-### 1. Modular Design System Architecture
-
-Built a component library that treats medical workflows as **composable patterns**. A "Review Card" component works identically in case review, peer feedback, and report management — reducing design time from days to hours.
-
-**Three-tier system architecture:**
-1. **Project Dashboard** — central hub for managing ongoing medical cases
-2. **Collaboration Workspace** — real-time communication and file sharing
-3. **AI Analysis Suite** — intelligent insights and automated reporting
-
-**Engineering alignment:**
-- **Design tokens** translated directly to the Next.js/TypeScript implementation
-- **Component specs** eliminated ambiguity in requirements
-- **Systematic handoff patterns** that are now used across the entire MinoHealth product suite
-
-### 2. Clinical-First Information Architecture
-
-Research across 25+ healthcare professionals (radiologists, GPs, hospital administrators, telemedicine coordinators) revealed:
-
-- Medical imaging review was the highest-priority use case
-- Clinicians wanted AI to **augment, not replace** their clinical judgment
-- Project tracking was the most consistent pain point
-
-This informed four key interface decisions:
-
-**Project-Based Organization** — grouped related chat sessions, reports, and imaging under project folders, keeping medical cases organized and accessible.
+Related chat sessions, reports, and imaging sit under project folders.
 
 ![Moremi Collaborate reports grid of imaging studies with workflow status chips](/images/case-studies/moremi/collaborate-reports.webp)
-*Reports grid used as the project dashboard stand-in. The original project-list screenshot was all lorem ipsum titles — no non-placeholder frame exists in the repo.*
+*Reports grid with imaging studies and workflow status.*
 
 <WorkflowDemo />
 
-**Seamless Sharing Architecture** — effortless sharing of individual sessions or entire projects with granular permission controls and secure collaboration links.
+### Sharing
 
-![Team Collaboration Interface](https://res.cloudinary.com/dov1tv077/image/upload/v1768696819/Add_Members_1_wdt4se.png)
-*Team collaboration interface with project sharing, member management, and secure access controls.*
+A session or a whole project can be shared, with permission controls and a collaboration link.
 
-**Centralized Report Management** — all AI-generated medical reports consolidated in one location per project, eliminating the need to search through chat histories.
+![Team collaboration interface with member management](https://res.cloudinary.com/dov1tv077/image/upload/v1768696819/Add_Members_1_wdt4se.png)
+*Sharing a project and managing who can open it.*
 
-![Desktop report flow with the imaging pane and findings — placeholder report copy cropped out](/images/case-studies/moremi/report-generation.webp)
-*Report generation on the imaging pane. The original full-width screenshot had lorem ipsum in the report panel.*
+### Reports in one place
 
-![Version History Tracking](https://res.cloudinary.com/dov1tv077/image/upload/v1768696835/Version_history_eyfp4h.png)
-*Comprehensive version tracking ensures accountability and allows clinicians to revert to previous report states.*
+Reports for a project live in one list, so a clinician does not have to search chat history.
 
-### 3. Monetized Peer Review Ecosystem
+![Desktop report flow with the imaging pane and findings](/images/case-studies/moremi/report-generation.webp)
+*Report generation on the imaging pane.*
 
-Designed a structured review system that turns medical expertise into a revenue stream:
+![Version history for a report](https://res.cloudinary.com/dov1tv077/image/upload/v1768696835/Version_history_eyfp4h.png)
+*Version history, so a clinician can see earlier report states and go back.*
 
-- **Review request system** for quality assurance and second opinions
-- **Approved reviewer program** with application and certification process
-- **Compensation features** for expert reviewers — creating a sustainable marketplace
+### Peer review
 
-![Review Assignment System](https://res.cloudinary.com/dov1tv077/image/upload/v1768696815/Review_Request_dsqo4a.png)
-*Streamlined reviewer assignment with specialist profiles, availability tracking, and automated notifications.*
+I designed a review request for a second opinion, an approved-reviewer path, and a way to compensate reviewers.
 
-![Commenting Interface](https://res.cloudinary.com/dov1tv077/image/upload/v1768696824/Commenting_Section_hyctke.png)
-*Contextual commenting system enabling precise feedback directly on reports and images.*
+![Review assignment with specialist profiles](https://res.cloudinary.com/dov1tv077/image/upload/v1768696815/Review_Request_dsqo4a.png)
+*Assigning a reviewer, with specialist profiles and availability.*
+
+![Commenting on a report](https://res.cloudinary.com/dov1tv077/image/upload/v1768696824/Commenting_Section_hyctke.png)
+*Comments sit on the report and the image, not in a separate thread.*
 
 <SmartComments />
-
----
 
 ## What shipped
 
 ![Medical cases grid of x-rays with draft, in-review, and completed states](/images/case-studies/moremi/collaborate-reports.webp)
-*Imaging grid with workflow states. Card titles in the source file still read “Report Name” — flagged in the PR; no clean alternative in the repo.*
+*Imaging grid with draft, in-review, and completed states.*
 
-### Business Impact
-- Peer-review marketplace as a designed monetization path
-- Built upon MinoHealth's [clinical evaluation research](https://arxiv.org/abs/2211.00644)
-- Featured in the [official minoHealth launch announcement](https://www.minohealth.ai/blog/introducing-moremi-collaborate-generative-ai-powered-telemedicine-and-teleradiology) (May 2025)
+The collaboration layer shipped: project folders, sharing, centralized reports, and a peer-review path. The work builds on minoHealth's [clinical evaluation research](https://arxiv.org/abs/2211.00644) and is described in the [launch announcement](https://www.minohealth.ai/blog/introducing-moremi-collaborate-generative-ai-powered-telemedicine-and-teleradiology) from May 2025.
 
-### Design System Impact
-The component library established during this project now powers the entire MinoHealth product suite. Patterns for AI-human collaboration are being applied across the Moremi platform ecosystem, building on the foundational UX work from the [core Moremi AI platform](/case-studies/moremi-ai-multimodal-medical-platform).
+Shared review, sharing, and reporting patterns meant later features could reuse the same components. The collaboration layer extends the existing chat rather than asking clinicians to learn a separate tool.
 
----
-
-## Key Learnings
-
-1. **Design systems pay for themselves:** Shared review, sharing, and reporting patterns meant later features reused the same components.
-2. **Monetization through expertise:** The reviewer marketplace was designed so peer review could become a product path, not only a cost.
-3. **Integrate, don't replace:** Extend the existing AI chat rather than forcing a new tool.
-
-**Related work:** [Moremi AI](/case-studies/moremi-ai-multimodal-medical-platform) — the clinical platform this collaboration layer sits on. [Varve](/case-studies/varve) — design systems that ship as production code.
+Related work: [Moremi AI](/case-studies/moremi-ai-multimodal-medical-platform), the clinical platform this layer sits on. [Varve](/case-studies/varve), design systems that ship as production code.

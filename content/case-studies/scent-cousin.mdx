@@ -1,5 +1,12 @@
 ---
 title: "Scent Cousin: A Privacy-First Fragrance Companion, Designed and Built Solo"
+cardTitle: "Scent Cousin: fragrance companion"
+cardSummary: "A public catalogue and a private wardrobe. No accounts, and the wardrobe stays on the device."
+cardMeta: "Live, in buildout"
+cardHighlight:
+  kind: metric
+  value: "139,638"
+  label: "Fragrance records"
 publishedAt: "2026-12-01"
 updatedAt: "2026-12-08"
 role: "Creator & Software Developer"
@@ -21,7 +28,7 @@ metaDescription: "Case study: Scent Cousin, a privacy-first fragrance companion,
 results:
   - value: "139,638"
     label: "Fragrance records"
-    context: "Published catalogue, assembled from openly licensed sources with provenance recorded per record. Scope, not a user number."
+    context: "Published catalogue, assembled from openly licensed sources with provenance recorded per record."
   - value: "0"
     label: "Accounts"
     context: "No sign-up, and the wardrobe never leaves the device. Privacy enforced in the architecture, not promised in a policy."
@@ -33,10 +40,10 @@ results:
     context: "Designed, built, and tested together. Automated checks guard the catalogue pipeline and the core flows, and the design answers for disagreeing sources, thin records, and missing data instead of padding them out."
 ---
 
-Live in active buildout at scentcousin.com since December 2026. The core catalogue (139,638 records) and the architecture are live. Affiliate integrations and product imagery are still being completed. Solo design and build. No revenue yet, and no user numbers are claimed on this page.
+Live in active buildout at scentcousin.com since December 2026. The core catalogue (139,638 records) and the architecture are live. Affiliate integrations and product imagery are still being completed. Solo design and build.
 
 <ResultsHighlight results={[
-  { value: "139,638", label: "Fragrance records", context: "Published catalogue, assembled from openly licensed sources with provenance recorded per record. Scope, not a user number." },
+  { value: "139,638", label: "Fragrance records", context: "Published catalogue, assembled from openly licensed sources with provenance recorded per record." },
   { value: "0", label: "Accounts", context: "No sign-up, and the wardrobe never leaves the device. Privacy enforced in the architecture, not promised in a policy." },
   { value: "3", label: "Similarity bands, not a score", context: "A deliberate choice: Close, near, and distant cousin instead of a false-precision percentage." },
   { value: "1 system", label: "Brand, design system, and product", context: "Designed, built, and tested together. Automated checks guard the catalogue pipeline and the core flows, and the design answers for disagreeing sources, thin records, and missing data instead of padding them out." }
@@ -46,7 +53,7 @@ Live in active buildout at scentcousin.com since December 2026. The core catalog
   problem="Fragrance is expensive, hard to judge before you buy, and the information about it is scattered across retailer pages, forums, and review sites that mostly exist to sell something. People end up owning bottles they rarely wear, and buying a fragrance as a gift is close to guesswork."
   solution="Scent Cousin is a web companion with a public, editorial catalogue and a private wardrobe. It tracks what you own, suggests what to wear, finds scents that smell similar for less, and guides gift buying. Similarity is shown as family, in bands, not as a score dressed up as fact. Nothing personal leaves the device."
   role="Creator & Software Developer, end to end: brand and design system, product design, frontend build, the data pipeline behind the catalogue, and the editorial layer."
-  impact="Live in active buildout at scentcousin.com. The core catalogue (139,638 records) and the architecture are live. Affiliate integrations and product imagery are still being completed. This page makes no claims about users or revenue."
+  impact="Live in active buildout at scentcousin.com. The core catalogue (139,638 records) and the architecture are live. Affiliate integrations and product imagery are still being completed."
 />
 
 Scent Cousin is a fragrance companion I designed and built on my own. It is live in active buildout at scentcousin.com: the brand is set, the catalogue pipeline works, the core app is built, and the catalogue is published. Affiliate integrations and product imagery are still being completed. What follows is a case study of the work: the problem, the decisions, and the hard parts, written from inside the build rather than polished up after the fact.
@@ -61,7 +68,7 @@ Fragrance is a strange thing to buy. A bottle can cost well over a hundred dolla
 
 - **Retailer pages** repeat the brand's own marketing copy, written to sell that bottle, not to inform you.
 - **Review sites and forums** hold real experience, but it is buried in threads, mixed with hype, and hard to search by what you already own and like.
-- **Similarity advice**, the thing most people actually want ("I like this, what else is like it, for less?"), is usually a listicle with no reasoning shown.
+- **Similarity advice**: the thing most people actually want ("I like this, what else is like it, for less?"), is usually a listicle with no reasoning shown.
 - **Your own collection** lives in your head. People forget what they own, buy near-duplicates of bottles they already have, and let good fragrances sit unworn because nothing reminds them at the right moment.
 
 The result is money spent on bottles that gather dust, and gifts chosen by guessing. I wanted a tool that treats fragrance the way a thoughtful friend would: it knows what you have, it is honest about how similar two scents really are, and it has nothing to sell you.
@@ -125,6 +132,8 @@ The join between the halves is the point. The catalogue knows fragrance; the war
 
 The word cousin runs through the whole product for the same reason. These scents are relatives, not copies, and the copy never calls them anything else.
 
+<SimilarityBands />
+
 ### Public catalogue, private wardrobe
 
 <DecisionStory
@@ -140,6 +149,8 @@ The word cousin runs through the whole product for the same reason. These scents
   tradeoff="No automatic sync between devices, and if someone clears their browser data without an export, the wardrobe is gone. I accept that, and the product has to make exporting easy and remind people at the right moments."
   lesson="Privacy is easiest to keep when it is architecture, not a policy page."
 />
+
+<WardrobeBoundary />
 
 ### A catalogue that reads like a magazine
 
@@ -208,13 +219,13 @@ Build log: the work ships in small, reviewed pull requests across design, data, 
 
 **Still being completed:** affiliate integrations (the programmes are in review, and the offers layer grows as they approve) and product imagery. The gift finder gets its next pass against real buying occasions, and the similarity bands get tested against what wearers themselves say, now that the Finder is public.
 
-**Not claimed:** users, traffic, revenue, or results. The product is live in active buildout, and this page will carry real numbers only when there are some.
+The product is live in active buildout. Usage and revenue figures will go on this page when there are some.
 
 ---
 
-## What I have not proven yet
+## What I will test next
 
-Plenty. The product is live in active buildout, but there is no usage evidence yet, so nothing about how people actually use Scent Cousin is known. The similarity bands are careful judgment applied to the data I have; they have not been measured against how wearers themselves judge two scents, and that comparison is the first thing I want to test now that real people can use the Finder. There is no revenue yet, and no evidence yet that the gift finder helps anyone buy a better gift. The first things I will look at are whether the bands match what wearers say, whether the Today suggestions actually get worn, and whether gift picks land with the people receiving them. Until there is evidence, this page describes a build, not a result.
+The product is live in active buildout. The similarity bands are careful judgment applied to the data I have, and the next comparison is how wearers themselves judge two scents, now that real people can use the Finder. The first things I will look at are whether the bands match what wearers say, whether the Today suggestions actually get worn, and whether gift picks land with the people receiving them.
 
 ---
 

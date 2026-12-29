@@ -1,140 +1,124 @@
 'use client';
 
 import { useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
+import { DemoShell } from '@/components/case-studies/DemoShell';
+import { HutchFrame, hutchChoice, hutchPrimary, hutchQuiet } from './HutchFrame';
 
 const TASKS = [
-  { id: 'week', label: 'Plan my week' },
-  { id: 'files', label: 'Tidy my files' },
-];
-
-const LOCAL_STEPS = [
-  'Hutch makes its own folder.',
-  'It looks for Ollama.',
-  'It downloads a small starter model that suits the computer\'s memory: Qwen3 4B when there is enough, otherwise Qwen3 1.7B.',
-  'It connects the model with the same tested call as the full setup, then sends the chosen task.',
-  'While the model runs locally, nothing typed leaves the computer.',
-];
-
-const FALLBACKS = [
-  'Install Ollama',
-  'Use a free Groq key',
-  'Use an AI service the person already pays for',
+  { id: 'week', label: 'Plan my week', detail: 'Reads the notes in your Hutch folder and drafts your week.' },
+  { id: 'files', label: 'Tidy my files', detail: 'Hutch plans how to sort a messy folder and moves nothing until you agree.' },
 ];
 
 export default function QuickStartFlow() {
   const [task, setTask] = useState('week');
-  const [started, setStarted] = useState(false);
   const [ollama, setOllama] = useState(true);
-  const reduce = useReducedMotion();
+  const [enoughMemory, setEnoughMemory] = useState(true);
+  const [step, setStep] = useState(-1);
   const chosen = TASKS.find((item) => item.id === task);
 
-  return (
-    <div className="w-full max-w-3xl mx-auto my-12 p-6 md:p-8 rounded-2xl border border-border bg-card shadow-xl">
-      <div className="mb-6">
-        <h3 className="font-bold text-lg">Pick one thing to try first</h3>
-        <p className="text-sm text-muted-foreground">
-          Someone who has not connected an AI yet opens on a quick start. Choose a starting point, then press Start.
-        </p>
-      </div>
+  const localSteps = [
+    'Hutch makes its own folder.',
+    'It looks for Ollama.',
+    enoughMemory
+      ? 'It downloads Qwen3 4B, the starter model for a computer with enough memory.'
+      : 'It downloads Qwen3 1.7B, the starter model when memory is tighter.',
+    `It connects the model with the same tested call as the full setup, then sends the chosen task: ${chosen.label}.`,
+    'While the model runs locally, nothing typed leaves the computer.',
+  ];
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-        {TASKS.map((item) => {
-          const selected = item.id === task;
-          return (
+  const started = step >= 0;
+  const done = ollama && step >= localSteps.length - 1;
+
+  return (
+    <DemoShell
+      title="Pick one thing to try first"
+      intro="Someone who has not connected an AI yet opens on a quick start. Choose a starting point, then press Start."
+    >
+      <HutchFrame title="Setup">
+        <p className="text-lg font-semibold">Welcome to Hutch</p>
+        <p className="mt-1 text-sm text-[#d4d4d8]">Hutch asks before it changes anything.</p>
+
+        <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+          {TASKS.map((item) => (
             <button
               key={item.id}
               type="button"
-              aria-pressed={selected}
-              onClick={() => {
-                setTask(item.id);
-                setStarted(false);
-              }}
-              className={`rounded-xl border p-4 text-left transition-colors focus:outline-none focus:ring-2 focus:ring-ring ${
-                selected
-                  ? 'border-primary bg-primary/10'
-                  : 'border-border bg-background hover:bg-secondary/40'
-              }`}
+              aria-pressed={item.id === task}
+              onClick={() => { setTask(item.id); setStep(-1); }}
+              className={hutchChoice(item.id === task)}
             >
-              <span className="font-semibold text-sm">{item.label}</span>
+              <span className="block font-semibold">{item.label}</span>
+              <span className="mt-1 block text-xs font-normal text-[#d4d4d8]">{item.detail}</span>
             </button>
-          );
-        })}
-      </div>
+          ))}
+        </div>
 
-      <label className="flex items-center gap-2 mb-4 text-sm text-foreground/85">
-        <input
-          type="checkbox"
-          checked={ollama}
-          onChange={(event) => {
-            setOllama(event.target.checked);
-            setStarted(false);
-          }}
-          className="h-4 w-4 rounded border-border text-primary focus:ring-ring"
-        />
-        Ollama is installed
-      </label>
+        <div className="mt-3 space-y-2">
+          <label className="flex min-h-[44px] items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              checked={ollama}
+              onChange={(event) => { setOllama(event.target.checked); setStep(-1); }}
+              className="h-5 w-5 accent-[#34d399]"
+            />
+            Ollama is installed
+          </label>
+          <label className="flex min-h-[44px] items-center gap-2 text-sm">
+            <input
+              type="checkbox"
+              checked={enoughMemory}
+              onChange={(event) => { setEnoughMemory(event.target.checked); setStep(-1); }}
+              className="h-5 w-5 accent-[#34d399]"
+            />
+            The computer has enough memory for Qwen3 4B
+          </label>
+        </div>
 
-      <div className="flex flex-wrap gap-3 mb-5">
-        <button
-          type="button"
-          onClick={() => setStarted(true)}
-          className="px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold shadow hover:bg-primary/90 transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
-        >
-          Start
-        </button>
-        <button
-          type="button"
-          onClick={() => setStarted(false)}
-          className="px-4 py-2 rounded-lg border border-border text-sm font-medium hover:bg-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2"
-        >
-          Reset
-        </button>
-      </div>
+        <div className="mt-3 flex flex-col gap-2 sm:flex-row">
+          <button type="button" className={`${hutchPrimary()} w-full sm:w-auto`} onClick={() => setStep(0)}>
+            Start: {chosen.label}
+          </button>
+          <button type="button" className={hutchQuiet()} onClick={() => setStep(-1)}>
+            Reset
+          </button>
+        </div>
 
-      <AnimatePresence mode="wait">
-        {started && (
-          <motion.div
-            key={`${task}-${ollama}`}
-            initial={reduce ? false : { opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduce ? undefined : { opacity: 0 }}
-            className="rounded-xl border border-border bg-background p-4"
-            role="status"
-            aria-live="polite"
-          >
-            <p className="text-sm font-semibold mb-3">Starting: {chosen.label}</p>
-            {ollama ? (
-              <ol className="space-y-2">
-                {LOCAL_STEPS.map((step) => (
-                  <li key={step} className="text-sm text-foreground/85 leading-relaxed pl-4 relative">
-                    <span className="absolute left-0 text-primary" aria-hidden="true">
-                      ▸
-                    </span>
-                    {step}
-                  </li>
-                ))}
-              </ol>
-            ) : (
-              <div className="space-y-3">
-                <p className="text-sm text-foreground/85 leading-relaxed">
-                  If Ollama is not installed, Hutch offers to install it, to use a free Groq key, or to use an AI service the person already pays for.
-                </p>
-                <ul className="space-y-1.5">
-                  {FALLBACKS.map((item) => (
-                    <li key={item} className="text-sm text-foreground/85">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-                <p className="text-sm text-foreground/80 leading-relaxed">
-                  The Groq route needs a sign-in with Google or an email address, but no card, and Hutch says plainly that chats go to Groq while that account is in use.
-                </p>
-              </div>
-            )}
-          </motion.div>
+        {started && ollama && (
+          <ol className="mt-3 space-y-2">
+            {localSteps.map((item, index) => (
+              <li
+                key={item}
+                className={`rounded-lg border px-3 py-2 text-sm ${index === step ? 'border-[#34d399] bg-[#12352b]' : 'border-[#2a2a2e] text-[#d4d4d8]'}`}
+              >
+                {item}
+              </li>
+            ))}
+          </ol>
         )}
-      </AnimatePresence>
-    </div>
+
+        {started && ollama && !done && (
+          <button type="button" className={`${hutchPrimary()} mt-3`} onClick={() => setStep((value) => value + 1)}>
+            Next step
+          </button>
+        )}
+
+        {started && !ollama && (
+          <div className="mt-3 rounded-lg border border-[#2a2a2e] bg-[#161618] p-3 text-sm text-[#e4e4e7]">
+            <p>If Ollama is not installed, Hutch offers three routes: install Ollama, use a free Groq key, or use an AI service the person already pays for.</p>
+            <p className="mt-2 text-[#d4d4d8]">The Groq route needs a sign-in, but no card, and Hutch says that chats go to Groq while that account is in use.</p>
+          </div>
+        )}
+      </HutchFrame>
+
+      <p className="mt-3 text-sm text-foreground" role="status" aria-live="polite">
+        {!started
+          ? 'No task has been started yet.'
+          : !ollama
+            ? 'Ollama is not installed, so Hutch offers another way to connect a model.'
+            : done
+              ? `Quick start finished for ${chosen.label}.`
+              : localSteps[step]}
+      </p>
+    </DemoShell>
   );
 }

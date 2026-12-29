@@ -92,8 +92,7 @@ export default function ComparisonSlider({
         <div className="w-full max-w-5xl mx-auto my-12">
             <div className="mb-6 flex items-center justify-between">
                 <div>
-                    <span className="text-xs font-mono text-primary tracking-widest uppercase">{"// Visual Hierarchy"}</span>
-                    <h3 className="text-xl font-bold text-foreground mt-1">Controlled Chaos</h3>
+                    <h3 className="text-xl font-bold text-foreground mt-1">Scene and HUD</h3>
                     <p className="text-sm text-muted-foreground mt-1">
                         Drag the slider or use arrow keys to compare.
                     </p>

@@ -22,7 +22,7 @@ const NODES = {
     points: [
       'The only channel between the two processes',
       'Every state change crosses as a serialized message',
-      'A truth boundary — anything cached past it can go stale',
+      'A truth boundary, anything cached past it can go stale',
     ],
   },
   webview: {
@@ -75,12 +75,12 @@ export default function ArchitectureExplorer() {
     <div className="w-full max-w-3xl mx-auto my-12 p-6 md:p-8 rounded-2xl border border-border bg-card shadow-xl">
       <div className="mb-6 flex items-end justify-between gap-4 flex-wrap">
         <div>
-          <h3 className="font-bold text-lg">Two processes, one wire</h3>
+          <h3 className="font-bold text-lg">Send a state update</h3>
           <p className="text-sm text-muted-foreground">Tap a piece to see what it owns. Then send a state update across the bridge.</p>
         </div>
         <button onClick={ping}
-          className="px-3 py-1.5 rounded-lg bg-primary text-primary-foreground text-sm font-semibold shadow hover:bg-primary/90 transition-colors focus:outline-none focus:ring-2 focus:ring-ring">
-          Send state update →
+          className="min-h-[44px] px-3 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors focus:outline-none focus:ring-2 focus:ring-ring">
+          Send a state update
         </button>
       </div>
 

@@ -28,8 +28,8 @@ export default function InlineContactForm({ onSuccess }) {
                 className="bg-green-500/10 border border-green-500/20 rounded-xl p-8 text-center"
                 role="status"
             >
-                <FaCheckCircle className="w-12 h-12 text-green-500 mx-auto mb-4" />
-                <h3 className="text-xl font-bold text-foreground mb-2">Message Sent!</h3>
+                <FaCheckCircle className="w-12 h-12 text-green-500 mx-auto mb-4" aria-hidden="true" />
+                <h3 className="text-xl font-bold text-foreground mb-2">Message sent</h3>
                 <p className="text-muted-foreground">Thanks for reaching out. I&apos;ll get back to you within 24 hours.</p>
             </motion.div>
         );
@@ -52,10 +52,13 @@ export default function InlineContactForm({ onSuccess }) {
 
             <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                    <label htmlFor="name" className="sr-only">Name</label>
+                    <label htmlFor="inline-name" className="block text-sm font-medium text-foreground mb-2">Name (required)</label>
                     <input
                         type="text"
-                        id="name"
+                        id="inline-name"
+                        name="name"
+                        aria-required="true"
+                        autoComplete="name"
                         required
                         disabled={status === 'submitting'}
                         className="w-full px-4 py-3 bg-background/50 border border-border/30 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm placeholder:text-muted-foreground/50"
@@ -63,10 +66,13 @@ export default function InlineContactForm({ onSuccess }) {
                     />
                 </div>
                 <div>
-                    <label htmlFor="email" className="sr-only">Email</label>
+                    <label htmlFor="inline-email" className="block text-sm font-medium text-foreground mb-2">Email (required)</label>
                     <input
                         type="email"
-                        id="email"
+                        id="inline-email"
+                        name="email"
+                        aria-required="true"
+                        autoComplete="email"
                         required
                         disabled={status === 'submitting'}
                         className="w-full px-4 py-3 bg-background/50 border border-border/30 rounded-xl focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all text-sm placeholder:text-muted-foreground/50"
@@ -75,9 +81,11 @@ export default function InlineContactForm({ onSuccess }) {
                 </div>
             </div>
             <div>
-                <label htmlFor="message" className="sr-only">Message</label>
+                <label htmlFor="inline-message" className="block text-sm font-medium text-foreground mb-2">Message (required)</label>
                 <textarea
-                    id="message"
+                    id="inline-message"
+                    name="message"
+                    aria-required="true"
                     required
                     rows={4}
                     disabled={status === 'submitting'}
@@ -94,8 +102,8 @@ export default function InlineContactForm({ onSuccess }) {
                     <span className="inline-block w-4 h-4 border-2 border-primary-foreground/30 border-t-primary-foreground rounded-full animate-spin" />
                 ) : (
                     <>
-                        <FaPaperPlane className="w-4 h-4" />
-                        Send Message
+                        <FaPaperPlane className="w-4 h-4" aria-hidden="true" />
+                        Send message
                     </>
                 )}
             </button>

@@ -78,7 +78,7 @@ export default function ContextualCTA({
             viewport={{ once: true }}
         >
             <div className="text-center max-w-2xl mx-auto">
-                <motion.p
+                <motion.h2
                     className="text-2xl md:text-3xl font-bold text-foreground mb-3"
                     initial={{ opacity: 0, y: 10 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -86,7 +86,7 @@ export default function ContextualCTA({
                     viewport={{ once: true }}
                 >
                     {headline}
-                </motion.p>
+                </motion.h2>
                 <motion.p
                     className="text-lg text-muted-foreground mb-8"
                     initial={{ opacity: 0, y: 10 }}
@@ -110,26 +110,29 @@ export default function ContextualCTA({
                         {...(/^https?:\/\//.test(schedulingUrl) ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                         className="group inline-flex items-center justify-center gap-3 btn-primary-enhanced font-semibold px-6 py-3 rounded-xl transition-all duration-300 transform hover:scale-105"
                     >
-                        <FaCalendarAlt className="w-4 h-4" />
+                        <FaCalendarAlt className="w-4 h-4" aria-hidden="true" />
                         Get in touch
-                        <FaArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+                        <FaArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
                     </a>
 
                     {/* Secondary CTA - Email / Inline Form Toggle */}
                     {showEmailOption && (
                         <button
+                            type="button"
+                            aria-expanded={isFormVisible}
+                            aria-controls="inline-contact-form"
                             onClick={() => setIsFormVisible(!isFormVisible)}
                             className="group inline-flex items-center justify-center gap-3 btn-secondary-enhanced font-semibold px-6 py-3 rounded-xl transition-all duration-300 transform hover:scale-105"
                         >
                             {isFormVisible ? (
                                 <>
-                                    <FaTimes className="w-4 h-4" />
-                                    Close Form
+                                    <FaTimes className="w-4 h-4" aria-hidden="true" />
+                                    Close form
                                 </>
                             ) : (
                                 <>
-                                    <FaEnvelope className="w-4 h-4" />
-                                    Send a Message
+                                    <FaEnvelope className="w-4 h-4" aria-hidden="true" />
+                                    Send a message
                                 </>
                             )}
                         </button>
@@ -140,6 +143,7 @@ export default function ContextualCTA({
                 <AnimatePresence>
                     {isFormVisible && (
                         <motion.div
+                            id="inline-contact-form"
                             initial={{ opacity: 0, height: 0, marginTop: 0 }}
                             animate={{ opacity: 1, height: 'auto', marginTop: 32 }}
                             exit={{ opacity: 0, height: 0, marginTop: 0 }}

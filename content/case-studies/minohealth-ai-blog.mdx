@@ -1,7 +1,14 @@
 ---
-title: "A Research Blog for minoHealth AI Labs"
+title: "A research blog for minoHealth AI Labs"
+cardTitle: "minoHealth: research blog"
+cardSummary: "A paper-like research blog I designed so scientific work could be read on a phone."
+cardMeta: "1 month"
+cardHighlight:
+  kind: status
+  value: "Shipped"
+  label: "Research blog"
 publishedAt: "2024-11-14"
-updatedAt: "2026-10-10"
+updatedAt: "2026-12-29"
 role: "UI/UX Designer"
 duration: "1 month"
 status: "shipped"
@@ -13,7 +20,7 @@ tools:
 heroImage: "https://res.cloudinary.com/dov1tv077/image/upload/v1768699686/Screenshot_2026-01-17_17-26-22_gmsphm.png"
 heroImageAlt: "minoHealth AI Labs blog homepage showing the paper-like design and latest research articles"
 summary: "I designed a paper-like research blog for minoHealth AI Labs so scientific work could be read on a phone without turning into a marketing post."
-metaDescription: "UI/UX case study: research blog for minoHealth AI Labs. Paper-like reading layout, category system, and light/dark modes."
+metaDescription: "UI/UX case study: research blog for minoHealth AI Labs. Paper-like reading layout, category system, and light and dark modes."
 results:
   - value: "4.2min"
     label: "Avg. Read Time"
@@ -29,78 +36,51 @@ results:
     confirmed: false
 ---
 
-<CaseStudySummary
-  problem="minoHealth needed a place to publish scientific work that was still readable for investors and clinicians — not a PDF dump and not a marketing blog."
-  solution="A paper-like reading surface: single column, category tags, light/dark modes, and layouts that hold up on a phone."
-  role="UI/UX Designer — research through high-fidelity prototypes and developer handoff."
-  impact="Shipped in a one-month window: paper-like reading, category tags, and light/dark modes."
-/>
+This is the content site for [minoHealth AI Labs](https://www.minohealth.ai), the same company as the [Moremi AI](/case-studies/moremi-ai-multimodal-medical-platform) product work. I designed it in one month so a research post could sit between an academic paper and a blog: readable on a phone, without stripping the substance.
 
-This is the content platform for [minoHealth AI Labs](https://www.minohealth.ai), the same company as the [Moremi AI](/case-studies/moremi-ai-multimodal-medical-platform) product work. I designed it so a research post could sit between an academic paper and a blog — readable on a phone, without stripping the substance.
+## The reading problem
 
----
+Scientific papers are dense and hard to scan. Marketing blogs often drop the substance. The posts needed enough structure for a peer and a layout that still worked on a phone, including on uneven connections.
 
-## Business Constraint
+The brief was to publish the lab's scientific work, keep long posts readable, and give later posts the same layout.
 
-**Bridging the gap between academic paper and blog post.** The content needed scientific rigor for peer review while remaining accessible to the general public.
+## A paper-like reading surface
 
-- **Scientific papers** are dense, text-heavy, and intimidating
-- **Marketing blogs** feel fluffy and lack substance
-- A large share of the audience read on phones, often on uneven connections
-
-<ReadabilityChart />
-
-**Business goals:**
-1. **Establish authority** — position Minohealth as a thought leader in African AI
-2. **Improve readability** — create a distraction-free environment for long-form content
-3. **Scalability** — design a system that grows with increasing publication output
-
----
-
-## Strategic Approach
-
-### 1. The "Paper-Like" Aesthetic
-
-Chose a warm, off-white background (`FAF5EA`) with dark gray text to mimic reading a physical journal — reducing eye strain for long-form technical reading.
-
-- **Headings:** Bold sans-serif in the brand's primary magenta — adds energy without compromising readability
-- **Body:** High x-height sans-serif (Inter) optimized for screen reading at various sizes
+I used a warm off-white background (`#FAF5EA`) with dark gray text, closer to a journal page than a product landing page. Headings use the brand magenta. Body text is Inter.
 
 <PaperToggle />
 
-### 2. Distraction-Free Reading Layout
+## One column, no sidebar
 
-Single-column layout with no sidebar clutter, no trending posts, no ads in peripheral vision. Complex diagrams and code snippets get generous whitespace to breathe.
+The article is a single column. There is no sidebar of trending posts and no ads beside the text. Diagrams and code get room around them.
 
-![Light-mode research article: header, opening paragraphs, and the first figure — cropped to the top of the page](/images/case-studies/minohealth/blog-article-light.webp)
-*Reading experience focused on clarity with ample whitespace and carefully selected typography.*
+![Light-mode research article with the first figure and the MinoChat paragraph under it](/images/case-studies/minohealth/blog-article-figure.webp)
+*A light-mode article, with the first figure and the paragraph under it.*
 
-![Feature Rich Content](https://res.cloudinary.com/dov1tv077/image/upload/v1768699684/Screenshot_2026-01-17_17-27-30_gvtkhr.png)
-*Complex technical features presented clearly within the blog content flow.*
+![Research article with a figure and technical content in the reading column](https://res.cloudinary.com/dov1tv077/image/upload/v1768699684/Screenshot_2026-01-17_17-27-30_gvtkhr.png)
+*A figure and technical content stay inside the same reading column.*
 
-### 3. Clear Categorization System
+## Categories on the index
 
-Robust tagging system prominently displayed above article titles (RESEARCH, NEWS, COMPANY) — enabling visual scanning and immediate content-type identification.
+Tags sit above article titles: Research, News, and Company. The index is a vertical list with a short preview, so a reader can scan without opening every post.
 
-![Blog Index Design](https://res.cloudinary.com/dov1tv077/image/upload/v1768699686/Screenshot_2026-01-17_17-26-22_gmsphm.png)
-*Blog index with vertical list layout, clear category tags and preview snippets for quick scanning.*
+![Blog index with category tags and preview snippets](https://res.cloudinary.com/dov1tv077/image/upload/v1768699686/Screenshot_2026-01-17_17-26-22_gmsphm.png)
+*Blog index with category tags and preview snippets.*
 
-![Mobile Navigation](https://res.cloudinary.com/dov1tv077/image/upload/v1768699686/Screenshot_2026-01-17_17-25-45_fokyue.png)
-*Mobile menu design ensuring easy category access on smaller screens.*
+![Mobile menu for the minoHealth blog](https://res.cloudinary.com/dov1tv077/image/upload/v1768699686/Screenshot_2026-01-17_17-25-45_fokyue.png)
+*Mobile menu, with the same categories available on a small screen.*
 
-### 4. Adaptive Light/Dark Modes
+## Light and dark modes
 
-Seamless switching between viewing modes, ensuring reading comfort in any environment — critical for researchers working extended hours.
+The article can switch between light and dark. The comparison below is the same post in both modes.
 
-<ImageComparison 
-  beforeImage="https://res.cloudinary.com/dov1tv077/image/upload/v1752155976/New_Blog_Details_Light_Mode_g1lqbw.png" 
-  afterImage="https://res.cloudinary.com/dov1tv077/image/upload/v1752155975/New_Blog_Details_Dark_Mode_mcdwov.png" 
-  beforeLabel="Light Mode" 
-  afterLabel="Dark Mode" 
+<ImageComparison
+  beforeImage="/images/case-studies/minohealth/blog-compare-light.webp"
+  afterImage="/images/case-studies/minohealth/blog-compare-dark.webp"
+  beforeLabel="Light mode"
+  afterLabel="Dark mode"
 />
 
----
+The blog shipped as the public writing surface for minoHealth AI Labs.
 
-The blog is the public writing surface for minoHealth AI Labs — scientific enough for peers, readable for everyone else.
-
-**Related work:** [Moremi AI](/case-studies/moremi-ai-multimodal-medical-platform) — the clinical product this blog sits beside. [Varve](/case-studies/varve) — design-to-code on a different surface.
+Related work: [Moremi AI](/case-studies/moremi-ai-multimodal-medical-platform), the clinical product this blog sits beside. [Varve](/case-studies/varve), design-to-code on a different surface.

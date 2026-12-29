@@ -38,14 +38,14 @@ export default function ModelSwitcher() {
     <div className="w-full max-w-3xl mx-auto my-12 p-6 md:p-8 rounded-2xl border border-border bg-card shadow-xl">
       <div className="mb-6">
         <h3 className="font-bold text-lg">Per-tab model selection</h3>
-        <p className="text-sm text-muted-foreground">Each tab is an independent worker. Switch one tab&apos;s model — the others don&apos;t budge — then reload to see the choice persist.</p>
+        <p className="text-sm text-muted-foreground">Each tab is an independent worker. Switch one tab&apos;s model, the others don&apos;t budge, then reload to see the choice persist.</p>
       </div>
 
       {/* Tabs */}
       <div className="flex flex-wrap gap-2 mb-4">
         {tabs.map((tab, i) => (
           <button key={tab.id} onClick={() => setActive(i)}
-            className={`px-3 py-2 rounded-lg text-left border transition-colors focus:outline-none focus:ring-2 focus:ring-ring ${
+            className={`min-h-[44px] px-3 py-2 rounded-lg text-left border transition-colors focus:outline-none focus:ring-2 focus:ring-ring ${
               i === active ? 'border-primary bg-primary/10' : 'border-border hover:bg-secondary'}`}>
             <span className="block text-xs font-semibold">{tab.name}</span>
             <span className="block text-[11px] font-mono text-muted-foreground">{tab.model}</span>
@@ -70,7 +70,7 @@ export default function ModelSwitcher() {
                     const selected = tabs[active].model === m;
                     return (
                       <button key={m} onClick={() => pick(m)}
-                        className={`w-full text-left px-3 py-1.5 rounded-md text-sm font-mono transition-colors focus:outline-none focus:ring-2 focus:ring-ring ${
+                        className={`w-full min-h-[44px] text-left px-3 py-2 rounded-md text-sm font-mono transition-colors focus:outline-none focus:ring-2 focus:ring-ring ${
                           selected ? 'bg-primary text-primary-foreground' : 'hover:bg-secondary'}`}>
                         {m}
                       </button>
@@ -98,13 +98,13 @@ export default function ModelSwitcher() {
             ))}
           </div>
           <button onClick={() => setReloaded(true)}
-            className="mt-4 px-4 py-2 rounded-lg bg-foreground text-background text-sm font-semibold shadow hover:bg-foreground/90 transition-colors focus:outline-none focus:ring-2 focus:ring-ring">
+            className="mt-4 min-h-[44px] px-4 py-2 rounded-lg bg-foreground text-background text-sm font-semibold hover:bg-foreground/90 transition-colors focus:outline-none focus:ring-2 focus:ring-ring">
             Reload window
           </button>
           {reloaded && (
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }}
               className="mt-2 text-[11px] text-emerald-700 dark:text-emerald-400 font-medium">
-              ✓ All three model choices restored from globalState — nothing reverted to a default.
+              ✓ All three model choices restored from globalState, nothing reverted to a default.
             </motion.p>
           )}
         </div>
