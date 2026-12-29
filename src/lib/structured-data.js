@@ -15,8 +15,8 @@ export const personSchema = {
     "name": "Kevin Arthur",
     "givenName": "Kevin",
     "familyName": "Arthur",
-    "jobTitle": "Software Developer & Product Engineer",
-    "description": "Software developer and product engineer who builds React and TypeScript products end to end. Creator of Varve, Hutch, and Scent Cousin. Based in Vancouver, Canada.",
+    "jobTitle": "Software Developer",
+    "description": "Software developer who designs product interfaces and ships them in React and TypeScript. Creator of Varve, Hutch, and Scent Cousin. Based in Vancouver, Canada.",
     "url": BASE_URL,
     "image": toAbsoluteUrl('/images/profile-image.jpg'),
     "sameAs": [
@@ -132,7 +132,7 @@ export function getCaseStudySchema(caseStudy) {
                 "@type": "Offer",
                 "price": "0",
                 "priceCurrency": "USD",
-                "description": "Community Edition — free, no subscription, source-available (FSL-1.1-MIT)"
+                "description": "Community Edition, free, no subscription, source-available (FSL-1.1-MIT)"
             }
         };
     }
@@ -148,7 +148,7 @@ export const websiteSchema = {
     "@type": "WebSite",
     "@id": `${BASE_URL}/#website`,
     "name": "Kevin Arthur Design",
-    "description": "Software developer and product engineer in Vancouver, Canada. I build React and TypeScript products end to end.",
+    "description": "Software developer in Vancouver, Canada. I design product interfaces and ship them in React and TypeScript.",
     "url": BASE_URL,
     "inLanguage": "en-US",
     "author": {
@@ -167,7 +167,7 @@ export const profilePageSchema = {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
     "@id": `${BASE_URL}/#profile`,
-    "name": "Kevin Arthur | Software Developer & Product Engineer",
+    "name": "Kevin Arthur | Software Developer in Vancouver",
     "url": BASE_URL,
     "mainEntity": {
         "@id": `${BASE_URL}/#person`
@@ -176,6 +176,28 @@ export const profilePageSchema = {
         "@id": `${BASE_URL}/#website`
     }
 };
+
+export function getCaseStudiesCollectionSchema(posts = []) {
+    return {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "@id": `${BASE_URL}/case-studies#collection`,
+        "name": "Software Developer Case Studies | Kevin Arthur",
+        "url": `${BASE_URL}/case-studies`,
+        "isPartOf": {
+            "@id": `${BASE_URL}/#website`
+        },
+        "about": {
+            "@id": `${BASE_URL}/#person`
+        },
+        "hasPart": posts.map((post) => ({
+            "@type": "Article",
+            "name": post.title,
+            "url": `${BASE_URL}/case-studies/${post.id}`,
+            "description": post.metaDescription || post.summary
+        }))
+    };
+}
 
 export const varveSoftwareSchema = {
     "@context": "https://schema.org",
@@ -195,7 +217,7 @@ export const varveSoftwareSchema = {
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "USD",
-        "description": "Community Edition — free, no subscription, source-available (FSL-1.1-MIT)"
+        "description": "Community Edition, free, no subscription, source-available (FSL-1.1-MIT)"
     }
 };
 
@@ -204,7 +226,7 @@ export const varveSoftwareSchema = {
 export const workingWithMeFaq = [
     {
         question: 'What roles are you looking for?',
-        answer: 'Software Developer, Full-Stack, Frontend and Product Engineer roles, including work where I design the interface and write the production code.',
+        answer: 'Software developer roles, including full-stack and frontend work, and roles where I design the interface and write the production code.',
     },
     {
         question: 'Where are you based?',
@@ -212,7 +234,7 @@ export const workingWithMeFaq = [
     },
     {
         question: 'What do you build?',
-        answer: 'I build production software, mainly React, TypeScript, and Next.js, and I design the interface when the product needs it. My own products are the proof: Varve, a free local-first design suite, source-available (FSL-1.1-MIT), public beta v0.6.0; Hutch, a desktop assistant still in development that runs locally and asks before it changes files; Scent Cousin, a fragrance companion live in active buildout with a 139,638-record catalogue; and OpenCode Harness, a VS Code client with 13,000+ downloads.',
+        answer: 'I build production software, mainly React, TypeScript, and Next.js, and I design the interface when the product needs it. Recent work includes Varve, a free local-first design suite, source-available (FSL-1.1-MIT), public beta v0.6.0; Hutch, a desktop assistant still in development that runs locally and asks before it changes files; Scent Cousin, a fragrance companion live in active buildout with a 139,638-record catalogue; and OpenCode Harness, a VS Code client with 13,000+ downloads.',
     },
     {
         question: 'How do we start?',
