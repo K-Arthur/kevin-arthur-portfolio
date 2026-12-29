@@ -12,10 +12,8 @@ tools:
   - Figma
   - ZeroClaw
   - Ollama
-heroImage: "/images/case-studies/hutch/desktop-approval.png"
-heroImageAlt: "Hutch desktop app showing an approval card waiting for a write to private-secret.txt, with Approve once and Deny actions"
-cardImage: "/images/case-studies/hutch/desktop-approval.png"
-cardImageAlt: "Hutch desktop app showing an approval card waiting in a private chat"
+heroImage: "/images/case-studies/hutch/hero.png"
+heroImageAlt: "Hutch desktop app in dark mode on the quick start screen, with Plan my week selected, four starting points, the free local starter model note, and a Start button"
 summary: "Hutch is a desktop assistant I designed and built. It runs on Windows and Linux on your own computer, can use a small AI model that runs locally, and stops to ask before it changes your files or sends anything. You can also message it from Telegram, but a reply there can never approve an action."
 metaDescription: "Case study: Hutch, a desktop assistant I designed and built. It runs locally on Windows and Linux, can use a small local AI model, and asks before it changes files or sends anything. Telegram can request work but cannot approve an action. Still in development; nothing is published yet."
 results:
@@ -41,7 +39,7 @@ Hutch is a desktop assistant I designed and built. It runs on Windows and Linux 
 
 > **Source.** The public repo is on [GitHub](https://github.com/K-Arthur/hutch2). Hutch is still in development, and nothing is published yet.
 
-<CaseStudyFigure id="desktop-chat" />
+<CaseStudyFigure id="desktop-chat" width={1440} height={900} />
 
 ## The problem
 
@@ -59,7 +57,7 @@ The first minute is about a task, not about setup. The person stays in charge of
 - **Engineering.** I wrote the Rust code: a local background service, a desktop app built with Tauri, and a terminal app. Hutch runs its agent work on the ZeroClaw engine, which it installs at a pinned version and checks before use.
 - **Testing.** I tested the Windows installers on a cloud Windows machine and the Linux installers on a fresh home folder, and fixed the packaging bug described below.
 
-<CaseStudyFigure id="figma-quick-start" />
+<CaseStudyFigure id="figma-quick-start" width={1440} height={900} />
 
 ## The first run
 
@@ -73,8 +71,8 @@ The full setup also includes a practice approval: a scripted action proposes wri
 
 <QuickStartFlow />
 
-<CaseStudyFigure id="quick-start" />
-<CaseStudyFigure id="practice-approval" />
+<CaseStudyFigure id="quick-start" width={1440} height={900} />
+<CaseStudyFigure id="practice-approval" width={1440} height={900} />
 
 ## Asking first, and why approvals never happen in Telegram
 
@@ -92,8 +90,8 @@ A channel can ask for things. It can never approve one.
 
 <ChannelApprovalDemo />
 
-<CaseStudyFigure id="telegram-refusal" />
-<CaseStudyFigure id="desktop-approval" />
+<CaseStudyFigure id="telegram-refusal" width={1440} height={900} />
+<CaseStudyFigure id="desktop-approval" width={1440} height={900} />
 
 ## A hard bug: the AppImage and the engine check
 
@@ -107,7 +105,7 @@ The fix: the installers now carry ZeroClaw's own release archive, copied byte fo
 
 <EnginePinExplorer />
 
-<CaseStudyFigure id="appimage-setup" />
+<CaseStudyFigure id="appimage-setup" width={1440} height={900} />
 
 ## Results and what I'd do next
 
@@ -115,7 +113,7 @@ Hutch today has the local service, desktop and terminal apps, the approval flow,
 
 Next, I would decide how to sign the Windows downloads, publish a release, and add updates.
 
-<CaseStudyFigure id="linux-checksums" />
+<CaseStudyFigure id="linux-checksums" width={1440} height={900} />
 
 **Explore the project:** the public repo is on [GitHub](https://github.com/K-Arthur/hutch2).
 
