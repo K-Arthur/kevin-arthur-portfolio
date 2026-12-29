@@ -6,6 +6,7 @@
 // when scrolled near the viewport. This keeps them off the initial critical path
 // and is the biggest win for LCP / TBT / TTI on the case-study pages.
 import { ClickableImage } from './ui/ImageLightbox';
+import CaseStudyFigure from './case-studies/CaseStudyFigure';
 import {
   ResultsHighlight,
   ReadabilityChart,
@@ -38,6 +39,12 @@ import {
   ProjectTimeline,
   FailureExplorer,
   DecisionStory,
+  PolicyInbox,
+  ChannelApprovalDemo,
+  QuickStartFlow,
+  EnginePinExplorer,
+  HutchLead,
+  HutchPackagingDecision,
 } from './MdxLazy';
 
 // Custom component to replace the default <img> tag in MDX content
@@ -97,4 +104,11 @@ export const mdxComponents = {
   ProjectTimeline,
   FailureExplorer,
   DecisionStory,
+  CaseStudyFigure,
+  PolicyInbox,
+  ChannelApprovalDemo,
+  QuickStartFlow,
+  EnginePinExplorer,
+  HutchLead,
+  HutchPackagingDecision,
 };

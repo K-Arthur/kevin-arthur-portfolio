@@ -1,0 +1,118 @@
+---
+title: "Hutch: a desktop assistant that asks first"
+publishedAt: "2026-12-29"
+updatedAt: "2026-12-29"
+role: "Creator & Software Developer"
+duration: "In development"
+status: "in-progress"
+industry: "desktop assistant"
+tools:
+  - Rust
+  - Tauri
+  - Figma
+  - ZeroClaw
+  - Ollama
+summary: "Hutch is a desktop assistant I designed and built. It runs on Windows and Linux on your own computer, can use a small AI model that runs locally, and stops to ask before it changes your files or sends anything. You can also message it from Telegram, but a reply there can never approve an action."
+metaDescription: "Case study: Hutch, a desktop assistant I designed and built. It runs locally on Windows and Linux, can use a small local AI model, and asks before it changes files or sends anything. Telegram can request work but cannot approve an action. Still in development; nothing is published yet."
+results:
+  - value: "Ask first"
+    label: "Before files or sends"
+    context: "Policy can allow, deny, or park an action for a person to decide."
+  - value: "Local"
+    label: "Windows and Linux"
+    context: "Optional small model on the computer via Ollama."
+  - value: "Never"
+    label: "Telegram approvals"
+    context: "A channel can ask for things. It can never approve one."
+  - value: "In progress"
+    label: "Nothing published yet"
+    context: "Installers exist. No public release yet."
+---
+
+<HutchLead />
+
+*Kevin Arthur, Creator & Software Developer, Vancouver, Canada*
+
+Hutch is a desktop assistant I designed and built. It runs on Windows and Linux on your own computer, can use a small AI model that runs locally, and stops to ask before it changes your files or sends anything. You can also message it from Telegram, but a reply there can never approve an action.
+
+> **Source.** The public repo is on [GitHub](https://github.com/K-Arthur/hutch2). Hutch is still in development, and nothing is published yet.
+
+<CaseStudyFigure id="desktop-chat" />
+
+## The problem
+
+Many assistants ask for an account, sometimes a card, and setup screens full of words like "provider" and "API key" before they help. For someone who just wants to plan a week or tidy a folder, that is a wall.
+
+I wanted the first minute with Hutch to be about a task, not about setup, and I wanted the person to stay in charge of anything that changes their files or leaves their computer.
+
+<PrincipleCallout>
+The first minute is about a task, not about setup. The person stays in charge of anything that changes their files or leaves their computer.
+</PrincipleCallout>
+
+## My role
+
+- **Design.** I designed the screens in Figma, including the quick start, and the desktop app is built from that file.
+- **Engineering.** I wrote the Rust code: a local background service, a desktop app built with Tauri, and a terminal app. Hutch runs its agent work on the ZeroClaw engine, which it installs at a pinned version and checks before use.
+- **Testing.** I tested the Windows installers on a cloud Windows machine and the Linux installers on a fresh home folder, and fixed the packaging bug described below.
+
+<CaseStudyFigure id="figma-quick-start" />
+
+## The first run
+
+On the desktop, someone who has not connected an AI yet opens on a quick start. They pick one thing to try first, such as "Plan my week" or "Tidy my files", and press Start.
+
+Hutch then makes its own folder, looks for Ollama, and downloads a small starter model that suits the computer's memory: Qwen3 4B when there is enough, otherwise Qwen3 1.7B. It connects the model with the same tested call as the full setup, then sends the chosen task. While the model runs locally, nothing typed leaves the computer.
+
+If Ollama is not installed, Hutch offers to install it, to use a free Groq key, or to use an AI service the person already pays for. The Groq route needs a sign-in with Google or an email address, but no card, and Hutch says plainly that chats go to Groq while that account is in use.
+
+The full setup also includes a practice approval: a scripted action proposes writing a file in a temporary folder, the real policy engine parks it, and the person decides it in the real approval inbox before their first real task.
+
+<QuickStartFlow />
+
+<CaseStudyFigure id="quick-start" />
+<CaseStudyFigure id="practice-approval" />
+
+## Asking first, and why approvals never happen in Telegram
+
+Every action an assistant proposes goes through a policy check that can allow it, deny it, or park it for approval. When the Hutch folder is set up, it is added to the allowed paths with automatic approval turned off, so writes inside it wait for a yes. A new send always needs a person. Paying, signing and deleting are refused outright by the tool path, even if the policy check would allow them.
+
+<PolicyInbox />
+
+People can message their own Telegram bot to start or steer work. Approvals are different. If a job is waiting for a decision and the reply looks like one, such as "yes", "approve" or "ok", Hutch refuses it, records the refusal, and answers that approvals are decided on the Hutch desktop or phone approval surface. Any other message sent while the job waits is refused too, so a channel reply can never be taken as the decision. Only the paired Telegram account is listened to at all.
+
+The reason is in the design: channels are request surfaces. The Channels settings page says it in one line: "A channel can ask for things. It can never approve one." A phone decision must also carry a valid signature from a paired device.
+
+<PrincipleCallout>
+A channel can ask for things. It can never approve one.
+</PrincipleCallout>
+
+<ChannelApprovalDemo />
+
+<CaseStudyFigure id="telegram-refusal" />
+<CaseStudyFigure id="desktop-approval" />
+
+## A hard bug: the AppImage and the engine check
+
+Hutch checks the engine's size and SHA-256 hash against pinned values and refuses anything that does not match.
+
+When I packaged the Linux AppImage, the engine stopped starting. The AppImage builder rewrites every program file it bundles, patching library paths. That changed the engine's size, the pin no longer matched, and Hutch refused to run it. The check was doing its job; the packaging step was the problem.
+
+The fix: the installers now carry ZeroClaw's own release archive, copied byte for byte, which the packagers leave untouched. On first launch the desktop app finds that archive and passes it to the background service. The service checks the archive against its pinned hash, unpacks only the engine into a fresh folder, checks the engine's size and hash as before, installs it and starts it. Any mismatch stops with a plain error. The Linux .deb and AppImage were then built and run on Ubuntu 24.04 from a fresh home folder: the service started, the engine was checked, installed and started, and setup opened.
+
+<HutchPackagingDecision />
+
+<EnginePinExplorer />
+
+<CaseStudyFigure id="appimage-setup" />
+
+## Results and what I'd do next
+
+Hutch today has the local service, desktop and terminal apps, the approval flow, Telegram as a request channel, and Linux and Windows installers that carry everything needed to start. It is still in development, and nothing is published yet.
+
+Next, I would decide how to sign the Windows downloads, publish a release, and add updates.
+
+<CaseStudyFigure id="linux-checksums" />
+
+**Explore the project:** the public repo is on [GitHub](https://github.com/K-Arthur/hutch2).
+
+**Related work:** [Varve](/case-studies/varve): a local-first design suite I designed and shipped in code. [OpenCode Harness](/case-studies/opencode-harness): a VS Code client where the interface has to tell the truth. [Scent Cousin](/case-studies/scent-cousin): a privacy-first companion with no accounts.

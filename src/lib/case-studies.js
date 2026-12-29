@@ -8,6 +8,7 @@ const postsDirectory = path.join(process.cwd(), 'content', 'case-studies');
 // Strategic ordering: Flagship work first, then supporting, then concepts
 const STRATEGIC_ORDER = [
   'varve',                                   // Featured: software flagship, public beta v0.6.0, source-available (FSL-1.1-MIT)
+  'hutch',                                   // Own product: desktop assistant in development, local-first, asks first
   'scent-cousin',                            // Own product: live in active buildout at scentcousin.com
   'moremi-ai-multimodal-medical-platform',  // Product design for clinical-AI tools
   'opencode-harness',                        // Engineering flagship: deterministic AI dev tool

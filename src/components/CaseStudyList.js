@@ -35,8 +35,8 @@ const CaseStudyList = ({ posts }) => {
                 <CursorTrigger type="view" text="View">
                   <Link href={`/case-studies/${id}`} className="block">
                     {/* Hero Image */}
-                    {cardSrc && (
-                      <div className="relative w-full aspect-[16/9] overflow-hidden">
+                    <div className="relative w-full aspect-[16/9] overflow-hidden">
+                      {cardSrc ? (
                         <CloudinaryImage
                           src={cardSrc}
                           alt={cardAlt}
@@ -48,6 +48,18 @@ const CaseStudyList = ({ posts }) => {
                           className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
                           sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 600px"
                         />
+                      ) : (
+                        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-primary/10 via-muted/20 to-secondary/10 px-8 text-center">
+                          <span className="text-3xl md:text-5xl font-bold tracking-tight text-foreground/50 text-balance">
+                            {title.split(':')[0]}
+                          </span>
+                          {role && (
+                            <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">
+                              {role}
+                            </span>
+                          )}
+                        </div>
+                      )}
                         <div className="absolute inset-0 bg-gradient-to-t from-card via-card/20 to-transparent" />
                         
                         {/* Status Badge - Responsive positioning and sizing */}
@@ -83,8 +95,7 @@ const CaseStudyList = ({ posts }) => {
                             </span>
                           )}
                         </div>
-                      </div>
-                    )}
+                    </div>
                     
                     {/* Content - Responsive padding */}
                     <div className="p-4 sm:p-6 md:p-8">

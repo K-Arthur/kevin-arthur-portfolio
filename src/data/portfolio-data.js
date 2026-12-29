@@ -94,6 +94,18 @@ export const education = [
 export const professionalExperience = [
   {
     role: 'Creator & Software Developer',
+    company: 'Hutch',
+    location: 'Vancouver, Canada',
+    period: 'In development',
+    description: 'I designed and built Hutch, a desktop assistant that runs on Windows and Linux on your own computer, can use a small local AI model, and stops to ask before it changes files or sends anything. Telegram can request work but cannot approve an action. Still in development; nothing is published yet.',
+    highlights: [
+      'Design in Figma and Rust/Tauri engineering',
+      'Approvals never happen in Telegram',
+      'Linux and Windows installers tested',
+    ],
+  },
+  {
+    role: 'Creator & Software Developer',
     company: 'Varve',
     location: 'Vancouver, Canada',
     period: 'Jun 2026 – Present',
@@ -156,7 +168,7 @@ export const professionalExperience = [
 export const expertiseAreas = [
   {
     title: 'Software & Product Engineering',
-    description: 'Shipping React, TypeScript, and Next.js products end to end — and, on Varve, a Rust/WebAssembly engine — including the interface, not just handing off mocks.',
+    description: 'Shipping React, TypeScript, and Next.js products end to end — and, on Varve, a Rust/WebAssembly engine — including the interface, not just handing off mocks. On Hutch, a local desktop assistant in Rust and Tauri.',
     caseStudyId: 'varve',
   },
   {
