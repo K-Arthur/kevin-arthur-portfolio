@@ -109,7 +109,7 @@ export default function StickyCTA({
                         {/* Dismiss Button */}
                         <button
                             onClick={handleDismiss}
-                            className="absolute -top-2 -right-2 w-11 h-11 bg-card border border-border/50 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted transition-colors shadow-lg"
+                            className="absolute -top-2 -right-2 z-20 w-11 h-11 bg-card border border-border/50 rounded-full flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted transition-colors shadow-lg"
                             aria-label="Dismiss contact options"
                         >
                             <FaTimes className="w-3 h-3" />
@@ -118,7 +118,7 @@ export default function StickyCTA({
                         {/* CTA Button */}
                         <a
                             href={schedulingUrl}
-                            className="group flex w-full shadow-lg items-center justify-center gap-3 btn-primary-enhanced font-bold text-base px-5 py-3 rounded-xl transition-all duration-300 transform hover:scale-[1.02]"
+                            className="group relative z-10 flex w-full shadow-lg items-center justify-center gap-3 btn-primary-enhanced font-bold text-base px-5 py-3 pr-12 rounded-xl transition-all duration-300 transform hover:scale-[1.02]"
                         >
                             <FaEnvelope className="w-5 h-5" />
                             Get in touch

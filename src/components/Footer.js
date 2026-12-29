@@ -2,6 +2,7 @@
 
 import { FaLinkedin, FaGithub, FaBehanceSquare, FaEnvelope } from '@/lib/icons';
 import { usePathname } from 'next/navigation';
+import Link from 'next/link';
 import FooterLeadMagnet from './FooterLeadMagnet';
 
 const socialLinks = [
@@ -41,7 +42,7 @@ const Footer = ({ transparent = false, showLeadMagnet = false }) => {
 
   // Calculate exact height based on what's shown to prevent layout shift
   // Without lead magnet: ~120px, with lead magnet: ~280px
-  const footerHeight = (showLeadMagnet && !hideLeadMagnet && !transparent) ? 'h-[280px]' : 'h-[120px]';
+  const footerHeight = (showLeadMagnet && !hideLeadMagnet && !transparent) ? 'min-h-[280px]' : 'min-h-[160px]';
 
   return (
     <footer
@@ -59,6 +60,13 @@ const Footer = ({ transparent = false, showLeadMagnet = false }) => {
 
       <div className="container-responsive py-12 pb-36 md:pb-12">
         <div className="flex flex-col items-center gap-6">
+          <nav aria-label="Footer" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm">
+            <Link href="/about" className="min-h-[44px] inline-flex items-center text-muted-foreground hover:text-primary transition-colors">About</Link>
+            <Link href="/case-studies" className="min-h-[44px] inline-flex items-center text-muted-foreground hover:text-primary transition-colors">Case studies</Link>
+            <Link href="/contact" className="min-h-[44px] inline-flex items-center text-muted-foreground hover:text-primary transition-colors">Contact</Link>
+            <Link href="/lab" className="min-h-[44px] inline-flex items-center text-muted-foreground hover:text-primary transition-colors">Lab</Link>
+          </nav>
+
           {/* Social Links */}
           <nav aria-label="Social media links" className="flex gap-6">
             {socialLinks.map((link) => {
