@@ -130,7 +130,7 @@ export default async function CaseStudyPage({ params }) {
                         Concept Project
                       </span>
                     ) : isInProgress ? (
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 rounded-full">
+                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-sky-500/10 text-sky-800 dark:text-sky-300 border border-sky-500/20 rounded-full">
                         <FaHammer className="w-3.5 h-3.5" />
                         In Development
                       </span>

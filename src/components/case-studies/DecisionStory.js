@@ -49,9 +49,9 @@ export default function DecisionStory({
               {options.length > 0 && (
                 <div>
                   <span className="font-semibold text-foreground block mb-1">Options Considered</span>
-                  <ul className="space-y-1 mt-1">
+                  <ul className="space-y-1 mt-1 list-none pl-0">
                     {options.map((opt, i) => (
-                      <li key={i} className="flex items-start gap-2 text-foreground/80">
+                      <li key={i} className="flex items-start gap-2 text-foreground/80 !pl-0 before:!content-none">
                         <span className="text-muted-foreground mt-0.5" aria-hidden="true">•</span>
                         <span className="leading-relaxed">{opt}</span>
                       </li>

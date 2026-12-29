@@ -16,13 +16,14 @@ export const personSchema = {
     "givenName": "Kevin",
     "familyName": "Arthur",
     "jobTitle": "Software Developer & Product Engineer",
-    "description": "Software developer and product engineer who builds React and TypeScript products end to end. Creator of Varve and Scent Cousin. Based in Vancouver, Canada.",
+    "description": "Software developer and product engineer who builds React and TypeScript products end to end. Creator of Varve, Hutch, and Scent Cousin. Based in Vancouver, Canada.",
     "url": BASE_URL,
     "image": toAbsoluteUrl('/images/profile-image.jpg'),
     "sameAs": [
         "https://www.linkedin.com/in/kevinoarthur/",
         "https://www.behance.net/arthurkevin",
         "https://github.com/K-Arthur",
+        "https://github.com/K-Arthur/hutch2",
         "https://varve.studio",
         "https://scentcousin.com"
     ],
@@ -108,6 +109,17 @@ export function getCaseStudySchema(caseStudy) {
         "articleSection": "Case Studies",
         "inLanguage": "en-US"
     };
+
+    if (caseStudy.id === 'hutch') {
+        schema.mentions = {
+            "@type": "SoftwareApplication",
+            "name": "Hutch",
+            "applicationCategory": "DesktopApplication",
+            "operatingSystem": "Windows, Linux",
+            "url": "https://github.com/K-Arthur/hutch2",
+            "description": "Desktop assistant that runs locally and asks before it changes files or sends anything. Still in development; nothing published yet."
+        };
+    }
 
     if (caseStudy.industry === 'creative-tools' && caseStudy.id === 'varve') {
         schema.mentions = {
@@ -200,7 +212,7 @@ export const workingWithMeFaq = [
     },
     {
         question: 'What do you build?',
-        answer: 'I build production software, mainly React, TypeScript, and Next.js, and I design the interface when the product needs it. My own products are the proof: Varve, a free local-first design suite, source-available (FSL-1.1-MIT), public beta v0.6.0; Scent Cousin, a fragrance companion live in active buildout with a 139,638-record catalogue; and OpenCode Harness, a VS Code client with 13,000+ downloads.',
+        answer: 'I build production software, mainly React, TypeScript, and Next.js, and I design the interface when the product needs it. My own products are the proof: Varve, a free local-first design suite, source-available (FSL-1.1-MIT), public beta v0.6.0; Hutch, a desktop assistant still in development that runs locally and asks before it changes files; Scent Cousin, a fragrance companion live in active buildout with a 139,638-record catalogue; and OpenCode Harness, a VS Code client with 13,000+ downloads.',
     },
     {
         question: 'How do we start?',

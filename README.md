@@ -2,7 +2,7 @@
 
 Source code for [kevinarthur.design](https://www.kevinarthur.design),
 a portfolio showcasing product design, design engineering, and
-case studies for Varve, OpenCode Harness, and client work.
+case studies for Varve, Hutch, OpenCode Harness, and client work.
 
 ## What this site demonstrates
 

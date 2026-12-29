@@ -30,15 +30,15 @@ export const metadata = {
     default: 'Kevin Arthur | Software Developer & Product Engineer',
     template: '%s | Kevin Arthur Design'
   },
-  description: 'Software developer and product engineer in Vancouver, Canada. I design, build and ship React and TypeScript products: Varve, Scent Cousin and OpenCode Harness (13,000+ downloads).',
-  keywords: ['Software Developer', 'Product Engineer', 'Full-Stack', 'Frontend Engineer', 'React', 'TypeScript', 'Next.js', 'Vancouver', 'Canada', 'Varve', 'Scent Cousin'],
+  description: 'Software developer and product engineer in Vancouver, Canada. I design, build and ship React and TypeScript products: Varve, Hutch, Scent Cousin and OpenCode Harness (13,000+ downloads).',
+  keywords: ['Software Developer', 'Product Engineer', 'Full-Stack', 'Frontend Engineer', 'React', 'TypeScript', 'Next.js', 'Vancouver', 'Canada', 'Varve', 'Hutch', 'Scent Cousin'],
   metadataBase: new URL(siteUrl),
   alternates: {
     canonical: './',
   },
   openGraph: {
     title: 'Kevin Arthur | Software Developer & Product Engineer',
-    description: 'Software developer and product engineer in Vancouver, Canada. I design, build and ship React and TypeScript products: Varve, Scent Cousin and OpenCode Harness (13,000+ downloads).',
+    description: 'Software developer and product engineer in Vancouver, Canada. I design, build and ship React and TypeScript products: Varve, Hutch, Scent Cousin and OpenCode Harness (13,000+ downloads).',
     url: '/',
     siteName: 'Kevin Arthur Design',
     locale: 'en_US',

@@ -27,12 +27,20 @@ function SceneLoadingFallback() {
 }
 
 const SELECTED_WORK_IDS = [
+  'hutch',
   'scent-cousin',
   'moremi-ai-multimodal-medical-platform',
   'opencode-harness',
 ];
 
 const CARD_EXTRAS = {
+  hutch: {
+    summary: 'Hutch is a desktop assistant I designed and built. It runs on Windows and Linux on your own computer, can use a small AI model that runs locally, and stops to ask before it changes your files or sends anything.',
+    proof: 'A Telegram reply can never approve an action. Channels can ask. They cannot approve.',
+    extraLinks: [
+      { href: 'https://github.com/K-Arthur/hutch2', label: 'Source' },
+    ],
+  },
   'scent-cousin': {
     summary: 'Scent Cousin is a privacy-first fragrance companion I designed and built. Live in active buildout at scentcousin.com: the core catalogue (139,638 records) and architecture are up, while affiliate integrations and product imagery are still being completed.',
     proof: 'Every catalogue record is licence-checked and keeps its source, so anything a page claims can be traced back to where it came from.',
@@ -141,7 +149,7 @@ export default function HomeClient({ posts }) {
 
             <div className="space-y-6 animate-hero-fade" style={{ animationDelay: '0.1s' }}>
               <p className="text-lg md:text-xl lg:text-2xl text-muted-enhanced max-w-3xl mx-auto leading-relaxed font-light">
-                I created Varve in June 2026: a free, local-first design suite, source-available (FSL-1.1-MIT). Its React/TypeScript editor runs on a Rust/WebAssembly engine, and the public beta is v0.6.0. I also built Scent Cousin, live in active buildout at scentcousin.com — the core catalogue (139,638 records) and architecture are up, and affiliate integrations and product imagery are still being completed. Before that I owned product design for clinical-AI tools at minoHealth AI Labs.
+                I created Varve in June 2026: a free, local-first design suite, source-available (FSL-1.1-MIT). Its React/TypeScript editor runs on a Rust/WebAssembly engine, and the public beta is v0.6.0. I am also building Hutch, a desktop assistant that runs locally on Windows and Linux and asks before it changes your files. I also built Scent Cousin, live in active buildout at scentcousin.com: the core catalogue (139,638 records) and architecture are up, and affiliate integrations and product imagery are still being completed. Before that I owned product design for clinical-AI tools at minoHealth AI Labs.
               </p>
               <p className="text-base md:text-lg text-muted-enhanced max-w-3xl mx-auto leading-relaxed">
                 Open to remote roles.
@@ -199,10 +207,10 @@ export default function HomeClient({ posts }) {
             <div className="mb-12 md:mb-16 animate-fade-in-up text-center lg:text-left">
               <p className="text-sm font-semibold tracking-widest text-primary uppercase mb-4">Selected work</p>
               <h2 id="selected-work-heading" className="text-3xl md:text-5xl font-bold text-foreground mb-4">
-                Shipped work, one in active buildout
+                Shipped work, plus work still in development
               </h2>
               <p className="text-base md:text-lg text-muted-enhanced max-w-3xl leading-relaxed">
-                Scent Cousin is my own fragrance product, live in active buildout at scentcousin.com: the core catalogue (139,638 records) and architecture are up, while affiliate integrations and product imagery are still being completed. Product design for clinical AI at minoHealth came from my time there as Product Designer. A VS Code client for the opencode agent has been downloaded more than 13,000 times.
+                Hutch is a desktop assistant still in development: local on Windows and Linux, and it asks before it changes files or sends anything. Scent Cousin is my own fragrance product, live in active buildout at scentcousin.com: the core catalogue (139,638 records) and architecture are up, while affiliate integrations and product imagery are still being completed. Product design for clinical AI at minoHealth came from my time there as Product Designer. A VS Code client for the opencode agent has been downloaded more than 13,000 times.
               </p>
             </div>
 
