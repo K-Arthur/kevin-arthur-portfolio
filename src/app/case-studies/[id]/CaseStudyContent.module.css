@@ -130,13 +130,6 @@
   color: #fecaca;
 }
 
-.caseStudyContent :global(.hutch-chrome) button {
-  color: #f4f4f5;
-}
-
-.caseStudyContent :global(.hutch-chrome) button.bg-\[\#34d399\] {
-  color: #052e22;
-}
 
 /* Base list styles */
 .caseStudyContent ul,
