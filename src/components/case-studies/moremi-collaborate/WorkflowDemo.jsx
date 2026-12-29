@@ -67,7 +67,7 @@ export default function WorkflowDemo() {
         <div className="w-full max-w-3xl mx-auto my-12 pt-8 pb-4 px-4 bg-muted/10 border border-border/50 rounded-2xl select-none">
             <div className="text-center mb-8">
                 <h3 className="font-semibold text-lg text-foreground">Move a case between stages</h3>
-                <p className="text-sm text-foreground/80">Drag the example case, or use the buttons. This is a walkthrough of the review board, not live patient data.</p>
+                <p className="text-sm text-foreground/80">Drag the example case, or use the buttons.</p>
             </div>
 
             <DndContext onDragEnd={handleDragEnd}>

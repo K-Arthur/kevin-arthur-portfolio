@@ -17,7 +17,7 @@ export default function ConfidenceSimulator() {
     <section className="not-prose my-8 rounded-2xl border border-border bg-card p-4 sm:p-5">
       <h3 className="text-lg font-semibold text-foreground">Confidence on the diagnostic view</h3>
       <p className="mt-1 text-sm text-foreground/80">
-        Example only. Move the slider to see how the screen changes when the score drops. This is not a real scan.
+        Example only. Move the slider to see how the screen changes when the score drops.
       </p>
 
       <div className="mt-4 rounded-xl border border-border bg-background p-4">

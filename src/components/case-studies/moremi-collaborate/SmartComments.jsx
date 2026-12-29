@@ -23,7 +23,7 @@ export default function SmartComments() {
     <section className="not-prose my-8 rounded-2xl border border-border bg-card p-4 sm:p-5">
       <h3 className="text-lg font-semibold text-foreground">Comment on a finding</h3>
       <p className="mt-1 text-sm text-foreground/80">
-        Walkthrough of the commenting pattern. Add a note, open it, or remove it. This is not a live report.
+        Walkthrough of the commenting pattern. Add a note, open it, or remove it.
       </p>
 
       <ul className="mt-4 space-y-2">

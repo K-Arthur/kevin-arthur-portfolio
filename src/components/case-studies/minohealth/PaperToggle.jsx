@@ -12,7 +12,7 @@ export default function PaperToggle() {
         <div>
           <h3 className="text-lg font-semibold text-foreground">Reading preview</h3>
           <p className="mt-1 text-sm leading-relaxed text-foreground/80">
-            A sample column. This is not a published minoHealth article.
+            A sample column in the blog reading layout.
           </p>
         </div>
         <div className="flex flex-wrap gap-2" role="group" aria-label="Reading layout">

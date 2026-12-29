@@ -10,7 +10,7 @@ export default function HeatmapToggle() {
     <section className="not-prose my-8 rounded-2xl border border-border bg-card p-4 sm:p-5">
       <h3 className="text-lg font-semibold text-foreground">Show where the model looked</h3>
       <p className="mt-1 text-sm text-foreground/80">
-        Example overlay on a chest X-ray. The heatmap is a design illustration, not a model result.
+        Example overlay on a chest X-ray, drawn as a design illustration.
       </p>
       <div className="relative mx-auto mt-4 aspect-[4/5] w-full max-w-sm overflow-hidden rounded-xl bg-black">
         <Image

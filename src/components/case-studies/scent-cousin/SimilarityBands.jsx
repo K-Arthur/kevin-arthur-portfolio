@@ -97,7 +97,7 @@ export default function SimilarityBands() {
   return (
     <DemoShell
       title="Try the three similarity bands"
-      intro="Pick a scent you like. The Finder groups relatives into bands and names the shared notes and the differences. It does not show a match percentage. These bottles are examples for the walkthrough, not a live catalogue lookup."
+      intro="Pick a scent you like. The Finder groups relatives into bands and names the shared notes and the differences. These bottles are examples for the walkthrough."
     >
       <p className="text-sm font-semibold text-foreground">A scent you already like</p>
       <div className="mt-2 flex flex-wrap gap-2" role="group" aria-label="Reference scent">
