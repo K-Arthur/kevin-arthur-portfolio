@@ -73,9 +73,9 @@ export default function StalenessSimulator() {
       </div>
 
       <div className="flex flex-col sm:flex-row gap-4">
-        <Bar title="❌ Cached local" pct={cachedPct} tokens={cached} tone="bad"
-          note={drift > 0 ? `off by ${drift}%` : 'looks fine…'} />
-        <Bar title="✅ Active re-derivation" pct={realPct} tokens={real} tone="good" note="live truth" />
+        <Bar title="Cached local" pct={cachedPct} tokens={cached} tone="bad"
+          note={drift > 0 ? `off by ${drift}%` : 'matches for now'} />
+        <Bar title="Re-derived from live state" pct={realPct} tokens={real} tone="good" note="live fill" />
       </div>
 
       {drift > 0 && (
@@ -89,15 +89,15 @@ export default function StalenessSimulator() {
 
       <div className="mt-6 flex flex-wrap gap-3">
         <button onClick={send}
-          className="px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold shadow hover:bg-primary/90 transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
+          className="min-h-[44px] px-4 py-2 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
           Send a message
         </button>
         <button onClick={reload}
-          className="px-4 py-2 rounded-lg bg-foreground text-background text-sm font-semibold shadow hover:bg-foreground/90 transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
+          className="min-h-[44px] px-4 py-2 rounded-lg bg-foreground text-background text-sm font-semibold hover:bg-foreground/90 transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
           Reload window
         </button>
         <button onClick={reset}
-          className="px-4 py-2 rounded-lg border border-border text-sm font-medium hover:bg-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
+          className="min-h-[44px] px-4 py-2 rounded-lg border border-border text-sm font-medium text-foreground hover:bg-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2">
           Reset
         </button>
       </div>

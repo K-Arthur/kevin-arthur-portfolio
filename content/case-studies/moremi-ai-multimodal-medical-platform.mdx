@@ -1,5 +1,5 @@
 ---
-title: "Product Design for Clinical-AI Tools at minoHealth"
+title: "Product design for clinical AI tools at minoHealth"
 cardTitle: "Moremi AI: clinical tools at minoHealth"
 cardSummary: "I owned product design for Moremi AI, including clinical workflows and states for when the model was unsure."
 cardMeta: "Nov 2023 to May 2025"
@@ -8,9 +8,9 @@ cardHighlight:
   value: "68% to 94%"
   label: "Task completion"
 publishedAt: "2024-11-18"
-updatedAt: "2026-12-01"
+updatedAt: "2026-12-29"
 role: "Product Designer"
-duration: "Nov 2023 – May 2025 (about 18 months)"
+duration: "Nov 2023 to May 2025, about 18 months"
 status: "shipped"
 industry: "healthtech"
 tools:
@@ -21,8 +21,8 @@ tools:
   - Maze
 heroImage: "https://res.cloudinary.com/dov1tv077/image/upload/v1752155990/Welcome_screen_uwdoot.png"
 heroImageAlt: "Desktop Moremi chat welcome screen: minoHealth sidebar, New chat, and Examples / Capabilities / Limitations cards above a message composer"
-summary: "I owned product design for Moremi AI, minoHealth's multimodal clinical-AI platform. I redesigned the information architecture around clinical workflows, designed explicit uncertainty states, and built a WCAG 2.2-oriented system that clinicians could use on phones as well as desktops."
-metaDescription: "Product design case study: Moremi AI at minoHealth AI Labs, where I owned product design for a multimodal clinical-AI platform. Clinical workflows, AI-uncertainty UI, and a WCAG 2.2-oriented system. Company product context is labelled separately."
+summary: "I owned product design for Moremi AI, minoHealth's multimodal clinical AI platform. I redesigned the information architecture around clinical workflows, designed explicit uncertainty states, and built a component system aimed at WCAG 2.2 that clinicians could use on phones as well as desktops."
+metaDescription: "Product design case study: Moremi AI at minoHealth AI Labs, where I owned product design for a multimodal clinical AI platform. Clinical workflows, uncertainty states, and a component system aimed at WCAG 2.2."
 results:
   - value: "68% to 94%"
     label: "Task completion"
@@ -44,102 +44,64 @@ results:
     context: "With 15 contextual inquiries across Accra, Lagos, and Nairobi"
   - value: "18 mo"
     label: "Product design"
-    context: "Nov 2023 – May 2025"
+    context: "Nov 2023 to May 2025"
 ---
 
-<ResultsHighlight results={[
-  { value: "68% to 94%", label: "Task completion", context: "From A/B tests of user-facing design variants for the initial interface while building Moremi AI v1, task completion rose from 68% to 94%." },
-  { value: "23", label: "Clinician interviews", context: "With 15 contextual inquiries across Accra, Lagos, and Nairobi" },
-  { value: "18 mo", label: "Product design", context: "Nov 2023 – May 2025" }
-]} />
+I was Product Designer at minoHealth AI Labs from November 2023 to May 2025, about 18 months. I owned product design for Moremi AI: the clinical interface, the uncertainty states, and the design system. I did not train the diagnostic model, and the company's commercial results are not mine.
 
-<CaseStudySummary
-  problem="Clinicians needed diagnostic AI on the devices they actually use, often smartphones on intermittent 3G, and they needed to know when the model was unsure. Desktop-centric, model-centric tools hid uncertainty and broke rural workflows."
-  solution="I designed a clinical-first information architecture, traffic-light uncertainty states with a human override, offline-capable progressive loading, and a shared component system aimed at WCAG 2.2."
-  role="Product Designer. I owned the product design of the platform from concept through a design system used in production React/TypeScript."
-  impact="The system stayed usable for specialists and for rural clinicians with basic digital literacy."
-/>
-
-I was **Product Designer** at minoHealth AI Labs from **November 2023 to May 2025** (about 18 months). I owned product design for Moremi AI, the clinical interface, the uncertainty model, and the design system, not the diagnostic model and not the company's commercial results.
-
----
+In A/B tests of the initial interface, task completion rose from 68% to 94%. That figure is from those tests of the user-facing design, not from the model.
 
 ## The design problem
 
 Clinicians think in patients and diagnoses, not models and algorithms. The first versions of the product were organized the other way around.
 
-**Before:** Models → Algorithms → Results
-**After:** Patients → Diagnose → Review → Report
+Before: models, then algorithms, then results.
 
-That shift came from 23 clinician interviews and 15 contextual inquiries across Accra, Lagos, and Nairobi. It is the most important IA decision I made on the project.
+After: patients, then diagnose, then review, then report.
 
-The second problem was trust. In healthcare, uncertainty is information. If the UI only shows a diagnosis, it is lying by omission.
+That shift came from 23 clinician interviews and 15 contextual inquiries across Accra, Lagos, and Nairobi. It is the main information-architecture decision I made on the project.
 
----
+The second problem was trust. In healthcare, uncertainty is information. If the screen only shows a diagnosis, it leaves out how sure the model is.
 
-## Design work
+Ghana had fewer than 80 radiologists for 33 million people. The interface had to work for a specialist and for a rural clinician, on a phone, when the network dropped.
 
-### 1. Clinical-first information architecture
+## Clinical-first information architecture
 
 I restructured navigation and the primary dashboard around the clinical loop: open a patient, read the study, review the model, write the report. Technical model controls moved out of the default path.
 
-### 2. Designing for AI uncertainty
+## Designing for uncertainty
+
+Research said the first question was always how confident the model was, so the score sits at the top of the diagnostic view. Below 80% confidence, the interface shifts to review: amber indicators, and a specialist consult before proceed. Green, amber, and red states are meant to be readable at a glance. Every recommendation has a "Clinician disagrees" action.
 
 <ConfidenceSimulator />
 
-- **Confidence first.** Research said the first question was always *"How confident is the AI?"*, so the score sits at the top of the diagnostic view.
-- **Low-confidence mode.** Below 80% confidence, the interface shifts to review: amber indicators, specialist consult prompted before proceed.
-- **Traffic-light states.** Green / amber / red, readable in a time-critical glance.
-- **Human override.** Every recommendation has a "Clinician disagrees" action. The model augments; it does not replace.
+## Phone and offline use
 
-### 3. Offline-first, phone-first
-
-The platform had to work in a teaching hospital *and* a rural clinic on 3G. I designed skeleton loading that mirrors the three-stage response (image processing → inference → confidence), offline sync for the diagnostic core, and layouts that hold up on a phone.
+The platform had to work in a teaching hospital and a rural clinic on 3G. I designed skeleton loading that follows the three-stage response (image processing, inference, confidence), offline sync for the diagnostic core, and layouts that hold up on a phone.
 
 <HeatmapToggle />
 
-### 4. Multimodal diagnostic surface
+## The diagnostic view
 
-One dashboard for imaging, patient context, and AI analysis: side-by-side original vs annotated image, heatmaps for focus areas, plain-language explanations.
+One dashboard holds imaging, patient context, and the model output: the original image beside the annotated image, heatmaps for focus areas, and a plain-language explanation. I designed that surface. I did not produce the model's accuracy figures, so this page does not show them.
 
-<AccuracyGraph />
+## Report generation
 
-### 5. Report generation as a designed workflow
-
-I designed the report flow as a human-reviewed template system, generate, edit, export, not a dump of model text. Multi-language templates (English, Swahili, French, Yoruba) and print-friendly PDF were part of the same handoff.
+I designed the report flow as a human-reviewed template: generate, edit, export. It is not a dump of model text. Templates in English, Swahili, French, and Yoruba, and a print-friendly PDF, were part of the same handoff.
 
 ![Desktop report flow: chest x-ray on the canvas, findings list, and a message composer, lorem report panel cropped out](/images/case-studies/moremi/report-generation.webp)
 *Report generation as a human-reviewed workflow. Placeholder copy on the unused report pane was cropped out.*
 
-### 6. Design system
+## Design system
 
-I built a modular component library in Figma targeted at **WCAG 2.2**: then translated it into a production React/TypeScript library so the Figma system and the React library shared states, not screenshots.
-
----
-
-## About the company and product
-
-The figures below are **minoHealth / Moremi product and company context**. They are not my personal results. I designed the interface those clinicians used; I did not train the model or close the revenue.
-
-| Context | Figure | Whose |
-|--------|--------|--------|
-| Report time (product claim) | 45 min → 3 min | Company / product |
-| Facilities at launch (2024) | 500+ across Ghana, Nigeria, Kenya | Company |
-| Platform revenue (2024) | $2.9M annual | Company |
-| Later footprint | 50+ countries; 30 imaging modalities | Company, after my tenure |
-| Media | CNN coverage of the platform; CEO Darlington Akogo named to Forbes 30 Under 30 (Class of 2025) | Company / CEO, not my award |
-| Publications / M&A interest | Peer-reviewed papers; M&A offer (April 2025) | Company |
-
-Ghana had fewer than 80 radiologists for 33 million people. That constraint shaped the design: the UI had to work for a specialist *and* for a rural nurse, on a phone, when the network dropped.
-
-The design system I left is still the foundation those later markets sit on. That is the part of the scale story that is mine: the IA, the uncertainty states, and the components, not the AUC, the revenue, or the press.
-
----
+I built a modular component library in Figma aimed at WCAG 2.2, then translated it into a production React and TypeScript library so the Figma system and the React library shared states.
 
 ## What I learned
 
-1. **Uncertainty is a first-class UI state.** Designing the low-confidence path mattered more than polishing the happy path.
-2. **Clinical IA beats model IA.** If the nav says "Models," you have already lost the clinician.
-3. **Offline is a Day-1 design problem.** You cannot bolt connectivity onto a desktop-only mental model.
+Uncertainty has to be a real screen state. The low-confidence path mattered more than polishing the happy path.
 
-**Related work:** [Moremi Collaborate](/case-studies/moremi-collaborate), the peer-review and project-collaboration surface on the same platform. [Varve](/case-studies/varve), the design-engineering work I do now, from research and Figma to production React and TypeScript.
+If the navigation says "Models," the clinician is already working against the tool.
+
+Offline use has to be designed from the first layout. A desktop-only mental model does not survive a dropped connection.
+
+Related work: [Moremi Collaborate](/case-studies/moremi-collaborate), the peer-review and project-collaboration surface on the same platform. [Varve](/case-studies/varve), design and engineering I do now, from research and Figma to production React and TypeScript.

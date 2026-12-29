@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { DemoShell, choiceClass, quietButtonClass } from '@/components/case-studies/DemoShell';
+import { DemoShell } from '@/components/case-studies/DemoShell';
+import { HutchFrame, hutchPrimary, hutchQuiet } from './HutchFrame';
 
 const LOOKS_LIKE_DECISION = new Set(['yes', 'approve', 'ok']);
 
@@ -38,63 +39,78 @@ export default function ChannelApprovalDemo() {
       title="Channels can ask. They cannot approve."
       intro="A channel is a request surface. Send a Telegram reply while a job waits, then decide it on the desktop."
     >
-      <div className="grid gap-3 md:grid-cols-2">
-        <form onSubmit={sendTelegram} className="rounded-xl border border-border bg-background p-3">
-          <p className="text-sm font-semibold text-foreground">Telegram</p>
-          <label htmlFor="hutch-telegram-reply" className="mt-2 block text-sm text-foreground">
-            Reply while the job waits
-          </label>
-          <input
-            id="hutch-telegram-reply"
-            value={draft}
-            onChange={(event) => setDraft(event.target.value)}
-            className="mt-1 w-full min-h-[44px] px-3 rounded-lg border border-border bg-card text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            autoComplete="off"
-          />
-          <button type="submit" className={`${choiceClass(true)} mt-2 w-full`}>
-            Send reply
-          </button>
-        </form>
+      <div className="grid gap-3 lg:grid-cols-2">
+        <div className="overflow-hidden rounded-2xl border border-[#2a2a2e] bg-[#0e1621] text-[#f4f4f5]">
+          <div className="border-b border-[#2a2a2e] px-3 py-2 text-sm font-semibold">Hutch Demo</div>
+          <div className="space-y-2 p-3">
+            <p className="max-w-[90%] rounded-2xl rounded-tl-sm bg-[#2b5278] px-3 py-2 text-sm">
+              Use the shell tool to run a command.
+            </p>
+            <p className="max-w-[95%] rounded-2xl bg-[#182533] px-3 py-2 text-sm text-[#e4e4e7]">
+              Action waiting for approval. Decide on the Hutch desktop or phone approval surface.
+            </p>
+            {telegram && (
+              <p className="max-w-[95%] rounded-2xl bg-[#182533] px-3 py-2 text-sm text-[#e4e4e7]">
+                {telegram === 'decision'
+                  ? 'Approvals are decided on the Hutch desktop or phone approval surface, not in this channel. Nothing was approved.'
+                  : 'That message was refused. A channel reply cannot be taken as the decision.'}
+              </p>
+            )}
+            <form onSubmit={sendTelegram} className="pt-1">
+              <label htmlFor="hutch-telegram-reply" className="block text-sm text-[#e4e4e7]">
+                Reply while the job waits
+              </label>
+              <input
+                id="hutch-telegram-reply"
+                value={draft}
+                onChange={(event) => setDraft(event.target.value)}
+                className="mt-1 w-full min-h-[44px] rounded-lg border border-[#3f3f46] bg-[#0c0c0e] px-3 text-sm text-[#f4f4f5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#34d399]"
+                autoComplete="off"
+              />
+              <button type="submit" className={`${hutchPrimary()} mt-2 w-full`}>
+                Send reply
+              </button>
+            </form>
+          </div>
+        </div>
 
-        <div className="rounded-xl border border-border bg-background p-3">
-          <p className="text-sm font-semibold text-foreground">Desktop approval</p>
-          <p className="mt-1 text-sm text-foreground/80">The parked action waits here.</p>
-          <div className="mt-3 flex gap-2">
-            <button type="button" className={choiceClass(true)} onClick={() => setDesktop('approve')}>
-              Approve
+        <HutchFrame title="Approvals">
+          <p className="text-sm text-[#d4d4d8]">The parked action waits here. A channel cannot decide it.</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button type="button" className={hutchPrimary()} onClick={() => setDesktop('approve')}>
+              Approve once
             </button>
-            <button type="button" className={quietButtonClass()} onClick={() => setDesktop('deny')}>
+            <button type="button" className={hutchQuiet()} onClick={() => setDesktop('deny')}>
               Deny
             </button>
           </div>
-        </div>
-      </div>
-
-      <div className="mt-3 rounded-xl border border-border bg-background p-3">
-        <p className="text-sm font-semibold text-foreground">Phone approval</p>
-        <p className="mt-1 text-sm text-foreground/80">A phone decision must also carry a valid signature from a paired device.</p>
-        <label className="mt-2 flex items-center gap-2 text-sm text-foreground min-h-[44px]">
-          <input
-            type="checkbox"
-            checked={phoneSigned}
-            onChange={(event) => setPhoneSigned(event.target.checked)}
-            className="h-5 w-5"
-          />
-          Paired device signature is present
-        </label>
-        <button
-          type="button"
-          className={`${quietButtonClass()} mt-2`}
-          onClick={() => setPhone(phoneSigned ? 'accepted' : 'refused')}
-        >
-          Decide on the phone
-        </button>
+          <div className="mt-4 border-t border-[#2a2a2e] pt-3">
+            <p className="text-sm font-semibold">Phone approval</p>
+            <p className="mt-1 text-sm text-[#d4d4d8]">A phone decision must carry a valid signature from a paired device.</p>
+            <label className="mt-2 flex min-h-[44px] items-center gap-2 text-sm">
+              <input
+                type="checkbox"
+                checked={phoneSigned}
+                onChange={(event) => setPhoneSigned(event.target.checked)}
+                className="h-5 w-5 accent-[#34d399]"
+              />
+              Paired device signature is present
+            </label>
+            <button
+              type="button"
+              className={`${hutchQuiet()} mt-2`}
+              onClick={() => setPhone(phoneSigned ? 'accepted' : 'refused')}
+            >
+              Decide on the phone
+            </button>
+          </div>
+        </HutchFrame>
       </div>
 
       <p className="mt-3 text-sm text-foreground" role="status" aria-live="polite">{status}</p>
       <button
         type="button"
-        className={`${quietButtonClass()} mt-3`}
+        className="mt-3 inline-flex min-h-[44px] items-center rounded-lg border border-border bg-background px-3 py-2 text-sm font-medium text-foreground"
         onClick={() => {
           setDraft('yes');
           setTelegram(null);

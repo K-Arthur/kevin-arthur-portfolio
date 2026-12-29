@@ -1,5 +1,5 @@
 ---
-title: "OpenCode Harness: Engineering a Deterministic AI Development Interface"
+title: "OpenCode Harness: a VS Code client that re-derives its UI from live state"
 cardTitle: "OpenCode Harness: VS Code client"
 cardSummary: "A VS Code client for the opencode agent. The interface re-derives from live state on every change."
 cardMeta: "2026 to present"
@@ -8,9 +8,9 @@ cardHighlight:
   value: "13,378"
   label: "Open VSX downloads"
 publishedAt: "2026-06-22"
-updatedAt: "2026-10-10"
-role: "Lead Engineer & Product Designer"
-duration: "2026 – Present · Ongoing (beta)"
+updatedAt: "2026-12-29"
+role: "Creator & Software Developer"
+duration: "2026 to present, ongoing beta"
 status: "shipped"
 industry: "developer-tools"
 tools:
@@ -22,235 +22,152 @@ tools:
   - esbuild
 heroImage: "/images/case-studies/opencode-harness/overview-ide.png"
 heroImageAlt: "OpenCode Harness inside a full VS Code window, TypeScript editor showing the state-persistence code beside the docked OpenCode chat panel with model selection and live context"
-summary: "An open-source VS Code client I built for the opencode AI agent, full chat, real diff review, and several sessions running in tabs. The hard part wasn't the features; it was hunting down 'Silent Staleness', a bug where the data was right under the hood but the UI quietly trusted stale, cached values. The fix was rebuilding the interface around live state that re-derives on every change and persists to ExtensionContext.globalState."
-metaDescription: "Engineering case study: OpenCode Harness, a VS Code client I built for the opencode agent. Active re-derivation kills Silent Staleness. 13,378 Open VSX downloads (Dec 2026) and 16 GitHub stars (Oct 2026). 6,000+ automated tests."
+summary: "An open-source VS Code client I built for the opencode AI agent: chat, diff review, and several sessions in tabs. The hard part was a bug I called Silent Staleness. The data was right, but the UI trusted cached values. The fix was to re-derive the interface from live state on every change and persist that state to ExtensionContext.globalState."
+metaDescription: "Engineering case study: OpenCode Harness, a VS Code client I built for the opencode agent. The UI re-derives from live state. 13,378 Open VSX downloads (Dec 2026), 16 GitHub stars (Oct 2026), and 6,000+ automated tests."
 results:
   - value: "13,378"
     label: "Downloads (Dec 2026)"
-    context: "Open VSX · MIT licensed"
+    context: "Open VSX, MIT licensed"
   - value: "16"
     label: "GitHub stars (Oct 2026)"
     context: "As of Oct 2026"
   - value: "6,000+"
-    label: "Automated Tests"
-    context: "Unit, integration, contract & visual layers, github.com/K-Arthur/opencode-harness/tree/master/tests"
+    label: "Automated tests"
+    context: "Unit, integration, contract, and visual layers"
   - value: "121"
-    label: "Contract-Verified Surfaces"
-    context: "50 commands · 20 keybindings · 51 settings"
+    label: "Contract-verified surfaces"
+    context: "50 commands, 20 keybindings, 51 settings"
   - value: "18"
-    label: "Visual Regression Gates"
+    label: "Visual regression gates"
     context: "Playwright snapshot suites guarding the webview"
 ---
 
-<ResultsHighlight results={[
-  { value: "13,378", label: "Downloads (Dec 2026)", context: "Open VSX · MIT licensed" },
-  { value: "16", label: "GitHub stars (Oct 2026)", context: "As of Oct 2026" },
-  { value: "6,000+", label: "Automated Tests", context: "Unit, integration, contract & visual layers" },
-  { value: "121", label: "Contract-Verified Surfaces", context: "50 commands · 20 keybindings · 51 settings" }
-]} />
+OpenCode Harness is an open-source VS Code extension I built. It wraps the [opencode](https://opencode.ai) CLI agent in a chat panel, a side-by-side diff viewer, and several sessions in tabs. It starts the agent's server and talks to it over an HTTP SDK, so tool calls, diffs, subagents, and reasoning stay inside the editor.
 
-<CaseStudySummary
-  problem="I built this to live inside my editor all day, which meant the people using it, starting with me, would notice the instant the UI lied. And it did lie, in a way I started calling 'Silent Staleness'. The data underneath was correct, but the interface kept trusting cached values and start-up snapshots that never refreshed. Features looked wired; some were quietly dead."
-  solution="I rebuilt the state pipeline around one simple rule I now call Active Re-Derivation: the UI never trusts a cached local, it rebuilds itself from live state on every change, then writes that truth down to ExtensionContext.globalState. I paired that with strict CSS containment so the layout can't deform when fonts scale or text flips to RTL, and a wall of automated tests so these dead wires can't quietly creep back."
-  role="Lead Engineer & Product Designer. I designed and built all of it solo: the host/webview split, the IPC bridge, the state-persistence layer, the accessibility work, and the contract + visual testing framework."
-  impact="Shipped a free, open-source VS Code client with multiple concurrent AI sessions, 75+ models, and a UI I can actually trust, backed by 6,000+ automated tests in the public tests directory. Silent Staleness went from an invisible production risk to a loud, repeatable test failure."
-/>
+Source is on [GitHub](https://github.com/K-Arthur/opencode-harness). You can install it from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=koarthur.opencode-harness) or [Open VSX](https://open-vsx.org/extension/koarthur/opencode-harness). It is MIT licensed.
 
-OpenCode Harness is an open-source VS Code extension I built to wrap the [opencode](https://opencode.ai) CLI agent in a real graphical client, a chat panel, a proper side-by-side diff viewer, and several sessions running in tabs at once. It starts the agent's server for you and talks to it over an HTTP SDK, so the whole agentic loop, tool calls, diffs, subagents, reasoning, lives inside the editor instead of scrolling past in a terminal you keep flipping back to.
-
-> **Open source**: read the code on [GitHub](https://github.com/K-Arthur/opencode-harness) or install it from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=koarthur.opencode-harness) or [Open VSX](https://open-vsx.org/extension/koarthur/opencode-harness). Everything described below is in the public repo.
-
-> **Current stats**: 13,378 downloads on Open VSX (Dec 2026) and 16 GitHub stars (Oct 2026). [6,000+ automated tests](https://github.com/K-Arthur/opencode-harness/tree/master/tests) (6,220 `it`/`test` calls in the public repo). The extension tracks the opencode SDK closely, so these numbers move fast.
-
-I'm going to skip the feature tour. What's actually worth your time is the story of one specific, maddening class of bug I had to chase down, and the architecture change that finally put it to rest.
-
----
+As of the dates on this page: 13,378 downloads on Open VSX (Dec 2026), 16 GitHub stars (Oct 2026), and [6,000+ automated tests](https://github.com/K-Arthur/opencode-harness/tree/master/tests). Those counts move.
 
 ## Why I built it
 
-Honestly, this started as a tool for myself. I was living in the opencode CLI all day and kept hitting the same friction: scrolling back through older chat items was painful, re-reading or reviewing a long response in a terminal was clumsy, and I was forever bouncing between the CLI and my editor (VS Codium) just to actually *look* at the code the agent was changing. I wanted the diff review in the same window. I wanted to do all my work in one place instead of paying a context-switch tax all day long.
+I was using the opencode CLI all day. Scrolling back through older chat items was painful, reviewing a long response in a terminal was clumsy, and I kept switching to the editor to look at the code the agent was changing. I wanted the diff review in the same window.
 
-So I built the GUI I wished already existed, and then it kept growing. When people started asking for voice input, I added a fully local voice mode. Piece by piece it became something that gives me more granular control than the CLI exposes on its own, with plenty more I still want to add. It's a client over the same opencode server, so it can't do anything the agent itself can't, but it can make all of it far nicer to actually live in.
+I built the client I wanted, then added a local voice mode when people asked for voice input. It is a client over the same opencode server, so it cannot do anything the agent itself cannot do.
 
-That origin is exactly why the quality bar turned out to be so unforgiving. Most web apps get to be a little bit wrong, a button that lags a frame, a counter that's stale until the next refresh, and people just shrug. Developer tools don't get that grace. The folks using them write software for a living; they're the most likely to notice, the most likely to distrust, and the most likely to uninstall the moment the interface tells them something untrue.
+A developer tool gets less slack than a typical web app. If the context-usage bar says 40% and the real number is 80%, an engineer notices.
 
-<PrincipleCallout>
-In a developer tool, the UI is not a view of the truth, it _is_ the contract. A passing data layer is not a passing feature.
-</PrincipleCallout>
-
-That standard raised the bar for OpenCode Harness in three ways:
-
-- **It runs inside the IDE.** The chat panel lives in a sandboxed webview docked next to a real editor. It has to survive window reloads, theme changes, font resizing, and RTL languages without flinching.
-- **It's stateful and long-lived.** Sessions run concurrently, by default 5 simultaneous streams across up to 20 open tabs, with up to 50 sessions stored and restored after a reload. Each has its own model and history. State has to persist across reloads, not reset to a hopeful default.
-- **It's judged by experts.** When the context-usage bar says 40% and the real number is 80%, an engineer notices. Trust, once broken, doesn't come back.
+The chat panel lives in a sandboxed webview beside the editor. It has to survive window reloads, theme changes, font resizing, and right-to-left languages. Sessions run concurrently: by default 5 streams across up to 20 open tabs, with up to 50 sessions stored and restored after a reload. Each session has its own model and history.
 
 ![OpenCode Harness inside a full VS Code window, the state-persistence code open in the editor beside the docked OpenCode chat panel](/images/case-studies/opencode-harness/overview-ide.png)
-*OpenCode Harness docked inside VS Code, beside the very `globalState` persistence code this case study is about: per-tab model selection, session controls, and live context, all of which must reflect live state, not a cached snapshot.*
+*OpenCode Harness docked inside VS Code, beside the globalState persistence code. Model selection, session controls, and live context have to reflect current state.*
 
----
+## Two processes, one bridge
 
-## 2. The Architecture of an Extension
+A VS Code extension is two programs with a hard process boundary.
 
-Here's the thing most people don't realize about a VS Code extension: it isn't one program, it's two, separated by a hard process boundary. Once that clicked for me, everything else about this bug made sense.
+The extension host runs in Node.js. It owns the file system, starts `opencode serve`, holds the SDK client, and is the only side that can touch `ExtensionContext.globalState`.
 
-- **The Extension Host** runs in **Node.js**. It owns the file system, spawns the `opencode serve` process, holds the SDK client, and is the only side that can touch `ExtensionContext.globalState` (the durable key-value store that survives reloads).
-- **The Webview Panel** runs in an **isolated DOM**: effectively a sandboxed browser iframe. It owns rendering. It has _no_ direct access to Node, the file system, or persisted storage.
+The webview panel runs in an isolated DOM. It owns rendering. It has no direct access to Node, the file system, or persisted storage.
 
-The two halves can only talk through an **asynchronous `postMessage` IPC bridge**. Every state change, every render, every persisted byte crosses that wire as a serialized message.
+The two halves talk through an asynchronous `postMessage` bridge. Every state change and every persisted value crosses that wire as a message.
 
 <ArchitectureExplorer />
 
-The backend follows a deliberate **thin-orchestrator pattern**: `ChatProvider` delegates to focused services (`TabManager`, `StreamCoordinator`, `MessageRouter`, `SessionDiffHandler`) rather than accumulating logic. That separation matters for the bug hunt ahead, when state is owned by many small services and rendered across a process boundary, it's dangerously easy for one side to hold a value the other side has already moved past.
+The backend is a thin orchestrator. `ChatProvider` delegates to `TabManager`, `StreamCoordinator`, `MessageRouter`, and `SessionDiffHandler`. When state is owned by several services and rendered across a process boundary, one side can hold a value the other side has already moved past.
 
-<PrincipleCallout>
-A process boundary is a truth boundary. Anything cached on the far side of an async wire is a stale value waiting to happen.
-</PrincipleCallout>
+## Silent Staleness
 
----
+I called the bug Silent Staleness because nothing throws. The wire from the source to the UI can be intact, the component renders, and no error fires. One of two things has failed:
 
-## 3. The Engineering Challenge: Exposing the Dead-Wire Bug
+1. The read path trusts a cached local. A value was captured at initialization and read forever after.
+2. The write path is dead. A user action changed state in the UI, but the change never reached storage, so the next reload drops it.
 
-I started calling it **Silent Staleness**. The pattern is insidious precisely because nothing throws.
+Either way the feature works once, looks correct, and then drifts.
 
-Picture the data plumbing as a circuit. The wire from the source to the UI is intact, values flow, the component renders, no error fires. But one of two things has quietly failed:
+### The context-usage bar
 
-1. **The read path trusts a cached local.** A value was captured once at initialization and then read forever after, even as the underlying system state moved on.
-2. **The write path is dead.** A user action mutated state in the UI, but the mutation never triggered its serialization, so on the next reload, or the next re-render from authoritative state, the change evaporates.
-
-Either way the symptom is the same and maddening: **it works once, looks correct, and silently drifts.** No stack trace. No red console. Just a slow erosion of trust.
-
-Here's where it actually bit, across real features:
-
-### The context-usage bar that froze at init
-
-The context-fill indicator was computed once when a session opened and then cached in a local variable. As the conversation grew, the *real* fill climbed, but the bar kept reporting the initialization snapshot. The plumbing was perfect; the displayed number was a lie.
+The context-fill indicator was computed once when a session opened and then cached. As the conversation grew, the real fill climbed, but the bar kept reporting the first snapshot.
 
 <StalenessSimulator />
 
-### The model selector that didn't persist
+### The model selector
 
-Switching a tab's model updated the in-memory UI immediately, so it _looked_ wired. But for some paths the selection never reached the write path down to `globalState`. Reload the window and the tab reverted to a stale default, the choice was real in the DOM and dead on disk.
+Switching a tab's model updated the in-memory UI, so it looked wired. On some paths the selection never reached `globalState`. Reload the window and the tab reverted to a default.
 
 <ModelSwitcher />
 
-### Chat-panel and RTL toggles that reset on reload
+### Layout toggles
 
-The RTL/LTR text-direction toggle and chat-panel layout preferences are pure UI state, exactly the kind of thing a user sets once and expects to stick. When the serialization step was missing, every reload re-derived from a default-LTR snapshot instead of the user's actual last choice.
+The right-to-left toggle and chat-panel layout preferences are UI state a person sets once and expects to keep. When the serialization step was missing, every reload restored a default left-to-right snapshot.
 
-> **The diagnosis:** Every one of these had working data underneath. The defect was never in the *plumbing*, it was in trusting a cached value (dead read) or failing to fire the persist step (dead write). You cannot test your way out of this with data-layer tests alone, because the data layer passes. The lie lives at the UI/persistence seam.
+The data underneath was working. The defect was trusting a cached value, or failing to persist a change. Data-layer tests alone do not catch that, because the data layer passes.
 
----
+## The fix
 
-## 4. The Structural Remediation
+The fix had two parts: stop the layout from deforming, and stop the state from lying.
 
-The fix had two fronts: stop the **layout** from deforming, and stop the **state** from lying.
+### Layout under font and direction changes
 
-### 4a. Layout containment: surviving font and RTL scaling shifts
+The webview has to render while the chat font size changes from 8 to 32px, while it inherits editor fonts, and while the text direction flips to right-to-left. Long unbroken tokens such as file paths, URLs, and hashes can blow out their containers.
 
-The webview has to render correctly while the user changes the chat font size (8–32px), inherits arbitrary editor fonts, and flips the entire text direction to RTL. Without strict containment, long unbroken tokens, file paths, URLs, hashes, minified diff lines, blow out their containers and deform the layout the moment scaling changes.
-
-The remedy was strict CSS encapsulation built on design tokens, with aggressive wrapping as a hard guarantee rather than a hope:
+The layout uses design tokens, `min-width: 0` so flex and grid children can shrink, `overflow-wrap: anywhere` so a long token wraps, and logical `start` and `end` instead of `left` and `right`. Visual tests `diff-wrapping.spec.ts` and `chat-context-usage.spec.ts` guard this.
 
 ```css
-/* Tokenized, contained, and wrap-anywhere, so no single
-   long token can deform the panel under font/RTL scaling. */
 .message-body,
 .tool-output,
 .diff-line {
-  min-width: 0;                 /* let flex/grid children actually shrink */
-  overflow-wrap: anywhere;      /* break inside long unbreakable tokens */
+  min-width: 0;
+  overflow-wrap: anywhere;
   word-break: break-word;
   font-size: var(--chat-font-size);
   font-family: var(--chat-font-family, var(--vscode-editor-font-family));
 }
 
-[dir="rtl"] .message-body { text-align: start; } /* logical, not physical */
+[dir="rtl"] .message-body { text-align: start; }
 ```
 
-The principle is *logical* layout, `start`/`end` instead of `left`/`right`, `min-width: 0` so containers can shrink, and `overflow-wrap: anywhere` so a 200-character token never wins a fight with its container. This is guarded directly by visual tests (`diff-wrapping.spec.ts`, `chat-context-usage.spec.ts`).
+### Re-derive from live state
 
-### 4b. Active Re-Derivation: the state architecture that doesn't lie
+The UI does not trust a cached local. On every relevant signal it rebuilds from live state, then writes that state to `globalState`. Storage is the source of truth. The DOM is a projection of it.
 
-This is the heart of the fix. I deleted the assumption that a cached local is ever trustworthy and replaced it with a one-directional discipline:
+![Before and after: the Silent Staleness flow caches at init and lets the write path die, so the UI drifts; the re-derivation flow derives from live state, serializes to globalState, and renders from that state](/images/case-studies/opencode-harness/state-rederivation.svg)
 
-<PrincipleCallout title="Architectural Principle, Active Re-Derivation">
-The UI never trusts a cached local. On every relevant signal it re-derives its components from live system state, then serializes that derived truth down to `globalState`. Storage is the single source of truth; the DOM is a projection of it.
-</PrincipleCallout>
+Reads re-derive. The context-usage bar, quota, and cost are recomputed from live values on each update and on resume. The status strip restores the last valid persisted fill.
 
-![Before and after: the Silent Staleness flow caches at init and lets the write path die, so the UI drifts silently; the Active Re-Derivation flow derives from live state, serializes to globalState, and renders from that derived truth, with mutations and reloads feeding back into live state](/images/case-studies/opencode-harness/state-rederivation.svg)
+Writes are required. Model per tab, text direction, panel state, and observed token and cost usage each have a serialization step into `globalState`. If you can change it, it persists.
 
-Concretely, this meant:
-
-- **Reads re-derive.** The context-usage bar, quota, and cost are recomputed from live values on each update and on resume, the status strip restores the last *valid* persisted fill rather than re-rendering an init snapshot.
-- **Writes are contracts.** Every user-mutable preference, model per tab, RTL direction, panel state, observed token/cost usage, has a guaranteed serialization step into `globalState`. If you can change it, it persists, full stop.
-- **Persistence is hardened.** State is serialized through a defined shape (a *state contract*) so a window reload reconstructs the exact session picture, quota, cost, context fill, and per-tab model, instead of resetting to defaults.
+State is serialized through a defined shape, so a window reload reconstructs quota, cost, context fill, and per-tab model.
 
 <DiffReviewDemo />
 
 ![Inside the editor: the OpenCode panel running a coding session next to the StreamCoordinator source that renders each chunk from live stream state](/images/case-studies/opencode-harness/workflow-ide.png)
-*The real thing, in context: the agentic loop on the left, the code that streams it on the right. Each tool call, edit, and result is a projection of live state, not a one-time cached render.*
+*A coding session beside the code that streams it. Each tool call, edit, and result is rendered from live state.*
 
----
+## Keeping the bug from returning
 
-## 5. Preventing Future Regressions
+Silent Staleness does not throw, so the tests have to catch what a person misses.
 
-Killing the bug once is not the job. The job is making it *impossible to silently reintroduce.* Silent Staleness slips past humans because it never throws, so the test wall had to catch exactly the things humans miss.
+Every command, keybinding, and setting is declared in `package.json`. Contract tests check that the manifest and the implementation agree across 121 declared surfaces: 50 commands, 20 keybindings, and 51 settings.
 
-### Contract testing of `package.json`
+A message-contract suite (`message-contract.test.ts`) and a round-trip test check that every message shape on the host and webview wire serializes and deserializes without dropping a field.
 
-Every command, keybinding, and setting an extension exposes is declared in `package.json`. A surface declared but not wired (or wired but not declared) is a dead wire by definition. Contract tests assert the manifest and the implementation agree across all **121 declared surfaces**:
+Eighteen Playwright snapshot suites photograph the webview in known states and fail the build on unexpected pixel drift. That is 170+ visual assertions, including:
 
-- **50 commands**: each declared command resolves to a real handler.
-- **20 keybindings**: each binding points to a registered command.
-- **51 settings**: each setting is read by the code that claims to honor it.
-
-### Structural validation loops & message-contract tests
-
-The IPC bridge is a serialization seam, the exact place stale or malformed state hides. A dedicated message-contract suite (`message-contract.test.ts`) and a round-trip test assert that every message shape that crosses the host↔webview wire serializes and deserializes losslessly, so the webview can never silently drop a field the host sent.
-
-### UI state checkpoints (visual regression)
-
-Eighteen Playwright snapshot suites photograph the webview in known states and fail the build on unexpected pixel drift, 170+ visual assertions directly targeting the features Silent Staleness attacked:
-
-- `chat-context-usage.spec.ts`, the usage bar reflects live fill, not an init snapshot.
-- `diff-wrapping.spec.ts`, long tokens wrap; no container deformation under scaling.
-- `revert.spec.ts`, `messages.spec.ts`, `subagent-panel.spec.ts`, `webview-contract.spec.ts`, and more, each pins a UI state that must re-derive correctly.
+- `chat-context-usage.spec.ts`, the usage bar reflects live fill.
+- `diff-wrapping.spec.ts`, long tokens wrap under scaling.
+- `revert.spec.ts`, `messages.spec.ts`, `subagent-panel.spec.ts`, and `webview-contract.spec.ts`, each pinning a UI state that must re-derive.
 
 ![A real tool-execution session in the OpenCode panel beside the renderer that re-derives each tool card from its live call record](/images/case-studies/opencode-harness/tools-ide.png)
-*Exactly the kind of UI state the visual snapshots pin: tool cards, statuses, and outputs that must re-render correctly from live state every time.*
+*Tool cards, statuses, and outputs that the visual snapshots pin.*
 
 <TestWall />
 
-> **The outcome:** Silent Staleness went from an invisible, untyped, untestable production risk to a loud, repeatable, automated failure. A dead wire now turns the build red.
+A dead wire now fails the build.
 
----
+## What shipped
 
-## Engineering Outcomes
+The client runs multiple concurrent sessions, can select from 75+ models per tab, and persists session state across reloads. Touch targets are at least 24×24px, with high-contrast presets, keyboard navigation, focus traps, and `prefers-reduced-motion`.
 
-| Dimension | Result | Detail |
-|---|---|---|
-| **State architecture** | Active Re-Derivation | UI re-derives from live state, serializes to `globalState`; storage is the single source of truth |
-| **Layout robustness** | Zero deformation under scaling | Tokenized CSS + `overflow-wrap: anywhere` + logical layout, guarded by visual tests |
-| **Test coverage** | 6,000+ automated tests | Unit, integration, contract, round-trip, and 18 visual regression suites |
-| **Contract surface** | 121 verified surfaces | 50 commands · 20 keybindings · 51 settings asserted against the manifest |
-| **Concurrency** | 5 streams · 20 tabs · 50 sessions | Independent tabs, each with its own model, mode, and persisted history |
-| **Reach** | 75+ models | Per-tab selection across Claude, GPT, Gemini, and dozens more |
-| **Adoption** | 13,378 Open VSX downloads (Dec 2026) | 16 GitHub stars · as of Oct 2026 |
-| **Accessibility** | WCAG-aligned | 24×24px touch targets (WCAG 2.5.5), high-contrast presets, full keyboard nav, focus traps, `prefers-reduced-motion` |
+The source is on [GitHub](https://github.com/K-Arthur/opencode-harness). The extension is on the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=koarthur.opencode-harness) and [Open VSX](https://open-vsx.org/extension/koarthur/opencode-harness).
 
----
-
-## Key Learnings
-
-1. **A passing data layer is not a passing feature.** The most dangerous bugs are the ones that never throw. Silent Staleness lived entirely at the UI/persistence seam, where data-layer tests are blind.
-2. **Re-derive, don't cache.** Caching a value across an async process boundary is a stale value waiting to happen. Treating durable storage as the single source of truth, and the DOM as a disposable projection, made the interface deterministic.
-3. **If you can change it, it must persist.** Every user-mutable affordance needs a guaranteed write path. A toggle that doesn't survive reload isn't a feature; it's a dead wire wearing a feature's clothes.
-4. **Make the invisible loud.** The real win wasn't the fix, it was the contract and visual test wall that converts this entire class of defect into a red build before it can ever ship.
-
-> **The takeaway:** If there's one thing I carried out of this, it's that building software people can actually trust is less about piling on features and more about refusing to let the interface lie, even quietly, even once. Swapping fragile cached locals for an architecture that re-derives from live state turned a tool that *looked* wired into one I can prove actually is.
-
----
-
-**Explore the project:** the full source is on [GitHub](https://github.com/K-Arthur/opencode-harness) (MIT licensed), and the extension is live on the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=koarthur.opencode-harness) and [Open VSX](https://open-vsx.org/extension/koarthur/opencode-harness).
-
-**Related work:** [Hutch](/case-studies/hutch): a desktop assistant that asks before it changes files or sends anything. [Varve](/case-studies/varve), the same design-to-code loop on a local-first design suite. [Scent Cousin](/case-studies/scent-cousin), the same loop again, on a privacy-first fragrance companion. [Moremi AI](/case-studies/moremi-ai-multimodal-medical-platform), designing for uncertainty in a different domain.
+Related work: [Hutch](/case-studies/hutch), a desktop assistant that asks before it changes files or sends anything. [Varve](/case-studies/varve), a local-first design suite. [Scent Cousin](/case-studies/scent-cousin), a privacy-first fragrance companion. [Moremi AI](/case-studies/moremi-ai-multimodal-medical-platform), designing for uncertainty in a different domain.

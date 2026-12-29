@@ -66,6 +66,7 @@ const CaseStudyList = ({ posts }) => {
                 <CursorTrigger type="view" text="View">
                   <Link
                     href={`/case-studies/${id}`}
+                    aria-label={`Read the ${title} case study`}
                     className="flex h-full flex-col focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
                   >
                     <div className="relative w-full aspect-[16/10] overflow-hidden bg-muted/30">
@@ -114,7 +115,7 @@ const CaseStudyList = ({ posts }) => {
                         {meta ? <span> · {meta}</span> : null}
                       </p>
                       <span className="mt-auto inline-flex items-center gap-2 text-primary font-semibold text-sm pt-1">
-                        Read the {title} case study
+                        Read the case study
                         <FaArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </span>
                     </div>

@@ -4,25 +4,25 @@ import { motion } from 'framer-motion';
 
 const principles = [
     {
-        title: "Minimize Cognitive Load",
+        title: "Keep cognitive load low",
         icon: "🧠",
         front: "Players must process combat decisions in <100ms. Every UI element competes for attention.",
         back: "Solution: Use progressive disclosure. Show only critical info (health, energy) persistently. Surface secondary data (combo meter, item wheel) only when contextually relevant."
     },
     {
-        title: "Maximize Contrast, Always",
+        title: "Keep contrast high",
         icon: "👁️",
         front: "Game environments are chaotic. Explosions, effects, and enemies create visual noise.",
         back: "Solution: All HUD elements use a minimum 4.5:1 contrast ratio against a semi-transparent dark backing. Text is always white or neon-bright on a guaranteed dark surface."
     },
     {
-        title: "Respect 'Reduce Motion'",
+        title: "Respect reduce motion",
         icon: "♿",
         front: "Flashy animations are cool, but can trigger discomfort or seizures for some players.",
         back: "Solution: All non-essential animations (glitch effects, pulsing glows) check the player's accessibility settings and gracefully degrade to static states if 'reduce motion' is enabled."
     },
     {
-        title: "Fitts's Law for Menus",
+        title: "Large menu targets",
         icon: "🎯",
         front: "Menu navigation with a controller is different from mouse. Edge-detection matters less.",
         back: "Solution: Design large, clearly separated touch/click targets. Menu items have generous padding (min 48px height). Focus states are visually obvious (neon glow + scale)."
@@ -85,8 +85,7 @@ export default function DesignPrincipleCards() {
 
             <div className="w-full max-w-4xl mx-auto relative z-10">
                 <div className="mb-8 text-center">
-                    <span className="text-xs font-mono text-primary tracking-widest uppercase dark:text-[#FF4081]">{"// UX Framework"}</span>
-                    <h3 className="text-xl font-bold text-foreground mt-1">Player-First Design Principles</h3>
+                    <h3 className="text-xl font-bold text-foreground mt-1">Rules that kept the HUD readable</h3>
                     <p className="text-sm text-muted-foreground mt-2 max-w-xl mx-auto">
                         The guiding rules that kept this UI legible at 0ms reaction time. Hover or tap each card to see the solution.
                     </p>

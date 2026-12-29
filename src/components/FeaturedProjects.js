@@ -31,7 +31,7 @@ export function FeaturedProjects({ posts = [], titleAs: TitleTag = 'h2', priorit
                             isEven ? "lg:flex-row" : "lg:flex-row-reverse"
                         )}>
                             <div className="w-full lg:w-3/5 relative">
-                                <Link href={`/case-studies/${post.id}`} className="block relative w-full overflow-hidden rounded-2xl md:rounded-[2rem] bg-card border border-white/5 transition-[border-color,box-shadow] duration-500 group-hover:border-primary/30 group-hover:shadow-2xl group-hover:shadow-primary/10 p-2 sm:p-3">
+                                <Link href={`/case-studies/${post.id}`} aria-label={`Read the ${title} case study`} className="block relative w-full overflow-hidden rounded-2xl md:rounded-[2rem] bg-card border border-white/5 transition-[border-color,box-shadow] duration-500 group-hover:border-primary/30 group-hover:shadow-2xl group-hover:shadow-primary/10 p-2 sm:p-3">
 
                                     {post.status === 'in-progress' && (
                                         <div className="absolute top-4 right-4 md:top-6 md:right-6 z-20">
@@ -91,7 +91,7 @@ export function FeaturedProjects({ posts = [], titleAs: TitleTag = 'h2', priorit
                                 </div>
 
                                 <div className="space-y-3">
-                                    <Link href={`/case-studies/${post.id}`} className="group-hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md">
+                                    <Link href={`/case-studies/${post.id}`} aria-label={`Read the ${title} case study`} className="group-hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md">
                                         <TitleTag className="text-2xl md:text-3xl font-bold leading-[1.15] text-balance text-foreground">
                                             {title}
                                         </TitleTag>
@@ -118,7 +118,7 @@ export function FeaturedProjects({ posts = [], titleAs: TitleTag = 'h2', priorit
                                         href={`/case-studies/${post.id}`}
                                         className="inline-flex items-center gap-2 text-primary font-semibold text-base hover:text-primary/80 transition-colors group/link"
                                     >
-                                        Read the {title} case study
+                                        Read the case study
                                         <FaArrowRight className="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-1" aria-hidden="true" />
                                     </Link>
                                     {post.extraLinks?.map((link) => (

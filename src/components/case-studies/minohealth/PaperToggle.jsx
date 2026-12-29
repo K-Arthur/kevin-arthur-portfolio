@@ -21,18 +21,20 @@ export default function PaperToggle() {
 
             <div className="bg-secondary/30 backdrop-blur-sm p-4 flex items-center justify-between border-b border-border/50">
                 <div className="flex items-center gap-3">
-                    <span className="text-sm font-medium text-foreground">Reading Experience Simulator</span>
+                    <span className="text-sm font-medium text-foreground">Reading layout</span>
                 </div>
                 <div className="flex items-center gap-3">
                     <span className={`text-xs font-medium transition-colors ${!isPaperMode ? 'text-primary' : 'text-muted-foreground'}`}>Digital</span>
                     <button
                         onClick={() => setPaperMode(!isPaperMode)}
-                        className={`relative inline-flex h-7 w-12 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${isPaperMode ? 'bg-primary' : 'bg-muted-foreground/30'}`}
-                        aria-label="Toggle paper mode"
+                        type="button"
+                        className={`relative inline-flex h-11 w-14 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${isPaperMode ? 'bg-primary' : 'bg-muted-foreground/30'}`}
+                        aria-pressed={isPaperMode}
+                        aria-label="Show the paper reading layout"
                     >
                         <span className={`${isPaperMode ? 'translate-x-6' : 'translate-x-1'} inline-block h-5 w-5 transform rounded-full bg-white shadow-sm transition-transform duration-300`} />
                     </button>
-                    <span className={`text-xs font-medium transition-colors ${isPaperMode ? 'text-primary' : 'text-muted-foreground'}`}>Print/Paper</span>
+                    <span className={`text-xs font-medium transition-colors ${isPaperMode ? 'text-primary' : 'text-foreground/70'}`}>Paper</span>
                 </div>
             </div>
 
@@ -54,19 +56,19 @@ export default function PaperToggle() {
                 {/* Content */}
                 <div className={`relative z-10 p-8 md:p-12 transition-all duration-700`}>
                     <div className="max-w-xl mx-auto space-y-6" data-paper-mode={isPaperMode ? "true" : "false"}>
-                        <motion.h4
+                        <motion.p
                             layout
                             className={`text-2xl md:text-3xl font-bold leading-tight ${isPaperMode ? 'font-serif tracking-tight' : 'font-sans tracking-tight text-foreground'}`}
                         >
-                            Redefining Research Communication
-                        </motion.h4>
+                            A sample research post
+                        </motion.p>
 
                         <motion.div layout className={`space-y-4 text-base md:text-lg leading-relaxed ${isPaperMode ? 'font-serif' : 'font-sans text-foreground'}`}>
                             <p>
-                                Scientific discovery moves faster than the publication cycle. We needed a platform that honored the rigor of academic research while embracing the immediacy of the digital age.
+                                This sample shows the reading column, the type, and the spacing. It is not a published minoHealth article.
                             </p>
                             <p>
-                                By reducing visual noise and prioritizing typography, we created an environment where complex ideas can be absorbed without distraction.
+                                Switch to paper to see the warmer background and the serif sample.
                             </p>
                         </motion.div>
 
@@ -76,7 +78,7 @@ export default function PaperToggle() {
                                 animate={{ opacity: 1, y: 0 }}
                                 className="inline-block px-3 py-1 border border-[#C2185B] text-[#C2185B] text-xs font-bold uppercase tracking-wider mt-4"
                             >
-                                Research Highlight
+                                Research
                             </motion.div>
                         )}
                     </div>

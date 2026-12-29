@@ -32,7 +32,7 @@ export const recognition = [
     type: 'impact',
     value: '100,000+',
     label: 'HealthLink records',
-    context: 'Clinical data work kept error rates below 0.3%',
+    context: 'Clinical data coordination at HealthLink',
     confirmed: true,
   },
   {
@@ -47,6 +47,13 @@ export const recognition = [
     value: 'v0.6.0',
     label: 'Varve public beta',
     context: 'Released 3 Nov 2026 for Linux, macOS, and Windows',
+    confirmed: true,
+  },
+  {
+    type: 'impact',
+    value: '68% to 94%',
+    label: 'Moremi task completion',
+    context: 'A/B tests of the initial interface, from the Moremi case study',
     confirmed: true,
   },
 ];

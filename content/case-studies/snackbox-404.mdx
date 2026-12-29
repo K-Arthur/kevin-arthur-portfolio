@@ -1,7 +1,7 @@
 ---
 title: "SnackBox 404: a gamified error page"
 publishedAt: "2024-08-15"
-updatedAt: "2026-10-10"
+updatedAt: "2026-12-29"
 role: "UI/UX Designer"
 duration: "1-week sprint"
 status: "shipped"
@@ -19,81 +19,51 @@ heroImage: "https://res.cloudinary.com/dov1tv077/image/upload/v1752156006/SnackB
 summary: "A one-week 404 for SnackBox: candy-face recovery moment, a clear escape, and secondary paths."
 results:
   - value: "32%"
-    label: "Bounce Rate Drop"
+    label: "Bounce rate drop"
     context: "404 pages, 2 weeks post-launch"
     confirmed: false
   - value: "45%"
-    label: "More Search Usage"
+    label: "More search usage"
     context: "Error page recovery"
     confirmed: false
   - value: "1 week"
-    label: "Design Sprint"
+    label: "Design sprint"
     context: "Concept to handoff"
-
 ---
 
-<CaseStudySummary
-  problem="A generic 404 was dumping traffic from outdated newsletter links. SnackBox’s candy brand had no error-state playbook."
-  solution="A brand-aligned 404: candy-face recovery moment, a visible Go Back control, search, and a shop path."
-  role="Solo UI/UX Designer, research, design, a small prototype test, and developer handoff in a one-week sprint."
-  impact="Shipped in a one-week sprint: candy-face recovery, a visible Go Back control, and secondary paths."
-/>
+SnackBox needed a 404 that matched the candy brand instead of a stock error. In a one-week solo sprint I designed the page below. This page is a draft. The bounce and search figures in the project notes are unconfirmed, so they are not shown here.
 
-SnackBox needed a 404 that matched the candy brand instead of a stock error. In a **one-week solo sprint** I designed the page below.
+## The constraint
 
----
+The sprint was one week, solo, with no brand guidelines for error states. Outdated newsletter links were sending people to broken pages. The candy brand had no error-state pattern.
 
-## Business Constraint
+I designed against three outcomes: give people a way off the 404, point them to search or a category, and keep the candy brand on the error page.
 
-**1 week. Solo design. Zero brand guidelines for error states.** Outdated newsletter links were driving traffic to broken pages at scale, every bounced user represented lost revenue. SnackBox's playful, candy-inspired brand had no playbook for error handling.
+## What I looked at
 
-A 404 can be a dead end or a micro-moment. Success criteria I designed against:
-1. Cut 404 bounce
-2. Get people onto search or category paths
-3. Keep the candy brand in the error state
+Heatmaps and session recordings from Hotjar and Google Analytics showed people scrolling past generic error copy, landing confused, and often skipping the browser back button. Most expected a home link or search.
 
----
+I also looked at error pages from other shops and subscription services. The useful ones offered a way back into the catalogue.
 
-## Strategic Approach
+## The page
 
-### Research: Understanding the Drop-Off
+Four decisions shaped the design:
 
-**Behavioral analysis (Hotjar + Google Analytics):**
-- Heatmaps showed people scrolling past generic error copy
-- Session recordings showed confusion on 404 landings
-- Many users skipped the browser back button
-- Most expected a home link or search
-
-**Competitive audit:** Reviewed error pages from top e-commerce and subscription services. Best-in-class 404s converted frustration into discovery opportunities.
-
-### Design Strategy: Frustration → Delight
-
-Four principles drove the design:
-
-1. **Emotional Recovery**: candy-face "reaction" creating an immediate empathy moment
-2. **Clear Escape**: a visible "GO BACK →" button as the primary recovery path
-3. **Secondary Paths**: search bar + "Shop Bestsellers" for users who want to continue shopping
-4. **Interactive Delight**: a gamified element to reset the user's mood
+1. A candy-face reaction, so the miss is acknowledged.
+2. A visible Go back button as the main recovery path.
+3. Search and a Shop bestsellers path for people who want to keep looking.
+4. A small game on the page, kept secondary to the escape.
 
 <Interactive404Game />
 
-### Visual Execution
-
 <CandyFace />
 
-- **Image:** Gummy candies arranged into a surprised "face"
-- **404 Treatment:** Oversized "4" characters in white with hot-pink drop-shadows; the "0" replaced by a candy bowl
-- **CTA Button:** Outlined hot-pink "GO BACK →" with hover animation
-- **Micro-interactions:** Gentle bounce on candy-face (runs once to avoid distraction), button pulse on load
+The image is gummy candies arranged as a surprised face. The 404 uses oversized white 4 characters with hot-pink shadows, and the 0 is a candy bowl. The Go back control is an outlined hot-pink button. The candy-face bounce runs once.
 
-### Validation
+## Prototype check
 
-**Prototype test:**
-- Iterated: larger mobile hit-area, drop-shadow, animation runs once
+I tested a prototype and changed three things: a larger mobile hit area, a drop shadow, and animation that runs once.
 
----
+A short page still needs a designed way out: say what happened, offer a path, and stay on brand.
 
-### Key takeaway
-Small pages still need a designed recovery path. The same pattern, acknowledge the miss, offer a way out, stay on-brand, applies beyond 404s.
-
-**Related work:** [Varve](/case-studies/varve), production design-engineering. This page is a thin micro-case kept as draft.
+Related work: [Varve](/case-studies/varve). This page is a thin draft.

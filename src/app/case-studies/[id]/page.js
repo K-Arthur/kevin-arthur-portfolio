@@ -128,7 +128,7 @@ export default async function CaseStudyPage({ params }) {
                     {isConcept ? (
                       <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 rounded-full">
                         <FaFlask className="w-3.5 h-3.5" aria-hidden="true" />
-                        Concept project
+                        Concept
                       </span>
                     ) : isInProgress ? (
                       <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-sky-500/10 text-sky-800 dark:text-sky-300 border border-sky-500/20 rounded-full">
@@ -143,7 +143,7 @@ export default async function CaseStudyPage({ params }) {
                     ) : (
                       <span className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 rounded-full">
                         <FaRocket className="w-3.5 h-3.5" aria-hidden="true" />
-                        Shipped product
+                        Shipped
                       </span>
                     )}
                     {postData.industry && (

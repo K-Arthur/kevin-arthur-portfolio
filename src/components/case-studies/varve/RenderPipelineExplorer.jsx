@@ -19,7 +19,7 @@ export default function RenderPipelineExplorer() {
       title="The IR-replay pipeline"
       intro="A native GPU surface cannot live in the webview. The engine emits a compact draw list, and the editor replays it."
     >
-      <ol className="grid gap-2 sm:grid-cols-4">
+      <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
         {STAGES.map((item, index) => (
           <li key={item.id} className="relative">
             <button

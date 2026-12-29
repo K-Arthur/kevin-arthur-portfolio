@@ -67,8 +67,8 @@ export default function DiffReviewDemo() {
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex items-center gap-3">
             <span className="text-sm font-medium text-emerald-700 dark:text-emerald-400">✓ Applied via WorkspaceEdit · checkpoint saved</span>
             <button onClick={reset}
-              className="ml-auto px-3 py-1.5 rounded-lg border border-border text-sm font-medium hover:bg-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-ring">
-              ↩ Roll back
+              className="ml-auto min-h-[44px] px-3 py-2 rounded-lg border border-border text-sm font-medium text-foreground hover:bg-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-ring">
+              Roll back
             </button>
           </motion.div>
         )}
@@ -76,7 +76,7 @@ export default function DiffReviewDemo() {
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex items-center gap-3">
             <span className="text-sm font-medium text-muted-foreground">Discarded, the file was never modified.</span>
             <button onClick={reset}
-              className="ml-auto px-3 py-1.5 rounded-lg border border-border text-sm font-medium hover:bg-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-ring">
+              className="ml-auto min-h-[44px] px-3 py-2 rounded-lg border border-border text-sm font-medium text-foreground hover:bg-secondary transition-colors focus:outline-none focus:ring-2 focus:ring-ring">
               Reset
             </button>
           </motion.div>

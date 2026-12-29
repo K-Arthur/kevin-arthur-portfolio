@@ -20,7 +20,7 @@ const CaseStudySummary = ({ problem, solution, role, impact }) => {
           <p className="text-muted-foreground text-base leading-relaxed">{role}</p>
         </div>
         <div>
-          <p className="font-semibold text-primary mb-2 text-sm">Business impact</p>
+          <p className="font-semibold text-primary mb-2 text-sm">What changed</p>
           <p className="text-muted-foreground text-base leading-relaxed font-medium">{impact}</p>
         </div>
       </div>

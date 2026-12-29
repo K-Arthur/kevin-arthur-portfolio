@@ -46,6 +46,7 @@ export default function ImageComparison({ beforeImage, afterImage, beforeLabel =
     }, []);
 
     return (
+      <>
         <div
             ref={containerRef}
             className="relative w-full aspect-video rounded-xl overflow-hidden cursor-crosshair select-none my-12 border border-border shadow-2xl"
@@ -97,8 +98,21 @@ export default function ImageComparison({ beforeImage, afterImage, beforeLabel =
             </div>
 
             {/* Labels */}
-            <span className="absolute top-6 left-6 bg-black/50 text-white px-4 py-1.5 rounded-full text-sm font-bold backdrop-blur-md z-10 border border-white/10">{beforeLabel}</span>
-            <span className="absolute top-6 right-6 bg-black/50 text-white px-4 py-1.5 rounded-full text-sm font-bold backdrop-blur-md z-10 border border-white/10">{afterLabel}</span>
+            <span className="absolute top-6 left-6 bg-black/70 text-white px-4 py-1.5 rounded-full text-sm font-medium z-10">{beforeLabel}</span>
+            <span className="absolute top-6 right-6 bg-black/70 text-white px-4 py-1.5 rounded-full text-sm font-medium z-10">{afterLabel}</span>
         </div>
+        <label htmlFor="blog-mode-compare" className="mt-3 block text-sm font-medium text-foreground">
+          Compare light and dark
+        </label>
+        <input
+            id="blog-mode-compare"
+            type="range"
+            min="0"
+            max="100"
+            value={Math.round(sliderPosition)}
+            onChange={(event) => setSliderPosition(Number(event.target.value))}
+            className="mt-2 h-11 w-full accent-primary"
+        />
+    </>
     );
 }
